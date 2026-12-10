@@ -953,146 +953,148 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "les pierres et les coups de bâtons sont douloureux, mais pas autant que de voir votre propre peuple se tourner contre vous. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ", 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Chaque membre du groupe gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": "."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous parvenez à leur échapper. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "les pierres et les coups de bâtons sont douloureux, mais pas autant que de voir votre propre peuple se tourner contre vous. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ", 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": "et 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rep",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Chaque membre du groupe gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": "."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous parvenez à leur échapper. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": "et 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rep",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous leur donnez une bonne leçon. Un peu trop bonne, peut-être. Vous n’arrêtez de les tabasser que lorsque l’un d’entre eux gît dans une mare de sang. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": "et perd 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rep",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous leur donnez une bonne leçon. Un peu trop bonne, peut-être. Vous n’arrêtez de les tabasser que lorsque l’un d’entre eux gît dans une mare de sang. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et perd 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "."
+                    }
+                  ]
                 }
               ]
             },
@@ -2993,159 +2995,15 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous ne comprenez rien à toutes les règles dépassées qui gouvernent ce type de commerce. Vous faites des erreurs de débutant et votre interlocuteur s’estime lésé. Une dispute s’ensuit et vous êtes expulsé de la foire. Votre contrat est confisqué pour payer votre amende. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Vous passez pour le reste de la journée. Gagnez le statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Parjure ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "». Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "c’est plus compliqué qu’il n’y paraît. Après des heures de négociations ardues, vous parvenez tout juste à tirer votre épingle du jeu. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Exp ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "et perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Placez un pion Temps dans ce lieu. Fin de l’ex- ploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "à force de baratin et de sourires forcés, vous parvenez à revendre votre contrat à un vieux seigneur naïf venu du sud. Il est particulièrement volubile et vous apprenez bientôt qu’il prévoit de déclarer une guerre perdue d’avance à un voisin bien plus puissant que lui. Le jeune homme que vous lui offrez va sûrement y laisser la vie.",
-                  "italic": true
-                }
-              ]
-            },
-            {
               "type": "choices",
               "items": [
                 {
                   "runs": [
                     {
                       "t": "text",
-                      "v": "Faites affaire malgré tout ",
+                      "v": "1-4 ",
                       "bold": true,
                       "italic": true
-                    },
-                    {
-                      "t": "text",
-                      "v": "– chaque membre du groupe gagne 1 "
-                    },
-                    {
-                      "t": "text",
-                      "v": "Exp ",
-                      "bold": true
-                    },
-                    {
-                      "t": "text",
-                      "v": "et 1"
-                    },
-                    {
-                      "t": "icon",
-                      "id": "terreur",
-                      "label": "Terreur"
-                    },
-                    {
-                      "t": "text",
-                      "v": ". Gagnez 3 "
-                    },
-                    {
-                      "t": "text",
-                      "v": "Rich",
-                      "bold": true
-                    },
-                    {
-                      "t": "text",
-                      "v": ". Placez un pion Temps dans ce lieu, puis fin de l’exploration."
-                    }
-                  ]
-                },
-                {
-                  "runs": [
-                    {
-                      "t": "text",
-                      "v": "Annulez la transaction ",
-                      "bold": true
                     },
                     {
                       "t": "text",
@@ -3153,21 +3011,12 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "après ça, plus personne ne voudra faire affaire avec vous ! ",
+                      "v": "vous ne comprenez rien à toutes les règles dépassées qui gouvernent ce type de commerce. Vous faites des erreurs de débutant et votre interlocuteur s’estime lésé. Une dispute s’ensuit et vous êtes expulsé de la foire. Votre contrat est confisqué pour payer votre amende. ",
                       "italic": true
                     },
                     {
                       "t": "text",
-                      "v": "Gagnez 1 "
-                    },
-                    {
-                      "t": "text",
-                      "v": "Exp",
-                      "bold": true
-                    },
-                    {
-                      "t": "text",
-                      "v": ". Gagnez le statut « "
+                      "v": "Vous passez pour le reste de la journée. Gagnez le statut « "
                     },
                     {
                       "t": "text",
@@ -3176,7 +3025,159 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "». Fin de l‘exploration."
+                      "v": "». Fin de l’exploration."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "c’est plus compliqué qu’il n’y paraît. Après des heures de négociations ardues, vous parvenez tout juste à tirer votre épingle du jeu. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Exp ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "et perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Placez un pion Temps dans ce lieu. Fin de l’ex- ploration."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "à force de baratin et de sourires forcés, vous parvenez à revendre votre contrat à un vieux seigneur naïf venu du sud. Il est particulièrement volubile et vous apprenez bientôt qu’il prévoit de déclarer une guerre perdue d’avance à un voisin bien plus puissant que lui. Le jeune homme que vous lui offrez va sûrement y laisser la vie.",
+                      "italic": true
+                    }
+                  ],
+                  "subitems": [
+                    {
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "Faites affaire malgré tout ",
+                          "bold": true,
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "– chaque membre du groupe gagne 1 "
+                        },
+                        {
+                          "t": "text",
+                          "v": "Exp ",
+                          "bold": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "et 1"
+                        },
+                        {
+                          "t": "icon",
+                          "id": "terreur",
+                          "label": "Terreur"
+                        },
+                        {
+                          "t": "text",
+                          "v": ". Gagnez 3 "
+                        },
+                        {
+                          "t": "text",
+                          "v": "Rich",
+                          "bold": true
+                        },
+                        {
+                          "t": "text",
+                          "v": ". Placez un pion Temps dans ce lieu, puis fin de l’exploration."
+                        }
+                      ]
+                    },
+                    {
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "Annulez la transaction ",
+                          "bold": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "– "
+                        },
+                        {
+                          "t": "text",
+                          "v": "après ça, plus personne ne voudra faire affaire avec vous ! ",
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "Gagnez 1 "
+                        },
+                        {
+                          "t": "text",
+                          "v": "Exp",
+                          "bold": true
+                        },
+                        {
+                          "t": "text",
+                          "v": ". Gagnez le statut « "
+                        },
+                        {
+                          "t": "text",
+                          "v": "Parjure ",
+                          "bold": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "». Fin de l‘exploration."
+                        }
+                      ]
                     }
                   ]
                 }
@@ -3507,50 +3508,50 @@ export const JOURNAL_DATA = {
                       "t": "text",
                       "v": ". Ensuite :"
                     }
+                  ],
+                  "subitems": [
+                    {
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "Si vous "
+                        },
+                        {
+                          "t": "text",
+                          "v": "avez ",
+                          "bold": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "le statut « "
+                        },
+                        {
+                          "t": "text",
+                          "v": "Connaissance Calcinée ",
+                          "bold": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "», allez à l’entrée 5."
+                        }
+                      ]
+                    },
+                    {
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "Sinon, allez à :"
+                        }
+                      ],
+                      "dial": {
+                        "type": "dial",
+                        "src": "/journal-assets/dials/dial_p12_c1_428.png",
+                        "alt": "Combinaison de cadrans à déchiffrer"
+                      }
+                    }
                   ]
                 }
               ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "le statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Connaissance Calcinée ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», allez à l’entrée 5."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Sinon, allez à :"
-                }
-              ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p12_c1_428.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
             }
           ]
         },
@@ -4055,7 +4056,7 @@ export const JOURNAL_DATA = {
                   "runs": [
                     {
                       "t": "text",
-                      "v": "Préparez des cordes et des pitons et avancez avec une ex-Préparez des cordes et des pitons et avancez avec une ex trême prudence ",
+                      "v": "Préparez des cordes et des pitons et avancez avec une extrême prudence ",
                       "bold": true
                     },
                     {
@@ -4254,95 +4255,98 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "il vous met KO et vous abandonne aux limites de sa propriété. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": "."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "il vous met KO et vous abandonne aux limites de sa pro-il vous met KO et vous abandonne aux limites de sa pro priété. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": "et 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": "."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous lui donnez une leçon qui lui coûte quelques dents. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Exp ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "et 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Quel que soit le résultat, fin de l’exploration. Insérez un pion Temps dans un cadran que vous réglez sur 3 et placez-le dans ce lieu. Quand le cadran atteint 0, défaussez-le."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous lui donnez une leçon qui lui coûte quelques dents. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Exp ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "et 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Quel que soit le résultat, fin de l’exploration. Insérez un pion Temps dans un cadran que vous réglez sur 3 et placez-le dans ce lieu. Quand le cadran atteint 0, défaussez-le."
+                    }
+                  ]
                 }
               ]
             }
@@ -4525,59 +4529,59 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": ": "
+                      "v": ":"
+                    }
+                  ],
+                  "subitems": [
+                    {
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "1-5 ",
+                          "bold": true,
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "– "
+                        },
+                        {
+                          "t": "text",
+                          "v": "le forgeron vous prend la main dans le sac. ",
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "Allez à l’entrée 3."
+                        }
+                      ]
                     },
                     {
-                      "t": "text",
-                      "v": "1-5 ",
-                      "bold": true,
-                      "italic": true
-                    },
-                    {
-                      "t": "text",
-                      "v": "– "
-                    },
-                    {
-                      "t": "text",
-                      "v": "le forgeron vous prend la main dans le sac. ",
-                      "italic": true
-                    },
-                    {
-                      "t": "text",
-                      "v": "Allez à l’entrée 3."
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "6+ ",
+                          "bold": true,
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "– gagnez la carte Secret "
+                        },
+                        {
+                          "t": "text",
+                          "v": "27",
+                          "bold": true,
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": ". Fin de l’exploration."
+                        }
+                      ]
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
                 },
-                {
-                  "t": "text",
-                  "v": "– gagnez la carte Secret "
-                },
-                {
-                  "t": "text",
-                  "v": "27",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "choices",
-              "items": [
                 {
                   "runs": [
                     {
@@ -4689,176 +4693,177 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1 "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". C’est insultant ! ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Lancez un dé en ajoutant votre "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "agression",
+                      "label": "Agression"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et votre "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "empathie",
+                      "label": "Empathie / Charisme"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Si vous obtenez au moins 5, allez à l’entrée 3. Sinon, fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Le forgeron vous fait dégager manu militari",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Lancez un dé en ajoutant votre "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "agression",
+                      "label": "Agression"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et votre "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "empathie",
+                      "label": "Empathie / Charisme"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Si vous obtenez au moins 8, allez à l’entrée 3. Sinon, récupérez vos 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": ". C’est insultant ! ",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "3 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Le forgeron réfléchit à votre offre",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Lancez un dé. Si vous obtenez au moins 4, gagnez la carte Secret "
+                    },
+                    {
+                      "t": "text",
+                      "v": "27",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Sinon, récupérez vos 3 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Lancez un dé en ajoutant votre "
-                },
-                {
-                  "t": "icon",
-                  "id": "agression",
-                  "label": "Agression"
-                },
-                {
-                  "t": "text",
-                  "v": "et votre "
-                },
-                {
-                  "t": "icon",
-                  "id": "empathie",
-                  "label": "Empathie / Charisme"
-                },
-                {
-                  "t": "text",
-                  "v": ". Si vous obtenez au moins 5, allez à l’entrée 3. Sinon, fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Le forgeron vous fait dégager manu militari",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Lancez un dé en ajoutant votre "
-                },
-                {
-                  "t": "icon",
-                  "id": "agression",
-                  "label": "Agression"
-                },
-                {
-                  "t": "text",
-                  "v": "et votre "
-                },
-                {
-                  "t": "icon",
-                  "id": "empathie",
-                  "label": "Empathie / Charisme"
-                },
-                {
-                  "t": "text",
-                  "v": ". Si vous obtenez au moins 8, allez à l’entrée 3. Sinon, récupérez vos 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "3 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". "
-                },
-                {
-                  "t": "text",
-                  "v": "Le forgeron réfléchit à votre offre",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Lancez un dé. Si vous obtenez au moins 4, gagnez la carte Secret "
-                },
-                {
-                  "t": "text",
-                  "v": "27",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Sinon, récupérez vos 3 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "et plus. "
-                },
-                {
-                  "t": "text",
-                  "v": "Le forgeron soupire. Cela fait déjà un moment qu’il songe à prendre sa retraite. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Gagnez la carte Secret "
-                },
-                {
-                  "t": "text",
-                  "v": "27",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "et plus. "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Le forgeron soupire. Cela fait déjà un moment qu’il songe à prendre sa retraite. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez la carte Secret "
+                    },
+                    {
+                      "t": "text",
+                      "v": "27",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -4877,101 +4882,103 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-9 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-9 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "la surface rouillée s’effrite sous vos doigts et vous faites une chute terrible",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Chaque membre du groupe perd 4"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et gagne 1 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "10-13 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous glissez plusieurs fois et vous vous coupez en maints endroits avant d’atteindre le sommet. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Si cette carte Lieu ne contient pas de pion Quête, allez à l’entrée 14. Si elle en contient un, allez à l’entrée 6."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "la surface rouillée s’effrite sous vos doigts et vous faites une chute terrible",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Chaque membre du groupe perd 4"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": "et gagne 1 "
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "10-13 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous glissez plusieurs fois et vous vous coupez en maints endroits avant d’atteindre le sommet. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1 "
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Si cette carte Lieu ne contient pas de pion Quête, allez à l’entrée 14. Si elle en contient un, allez à l’entrée 6."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "14+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "une escalade parfaite ! ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Si cette carte Lieu ne contient pas de pion Quête, allez à l’entrée 14. Si elle en contient un, allez à l’entrée 6."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "14+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une escalade parfaite ! ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Si cette carte Lieu ne contient pas de pion Quête, allez à l’entrée 14. Si elle en contient un, allez à l’entrée 6."
+                    }
+                  ]
                 }
               ]
             }
@@ -5601,182 +5608,181 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "de vieux ossements. De la poterie brisée. Rien de valeur. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "2 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une bête étrange qui bondit de la brume sème la panique chez les mineurs. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe qui possède 0"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "agression",
+                      "label": "Agression"
+                    },
+                    {
+                      "t": "text",
+                      "v": " perd 1 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "de vieux ossements. De la poterie brisée. Rien de valeur. ",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "quelques babioles des Précurseurs que vous pouvez revendre. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "2 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une épaisse brume vous entoure et un chant de deuil vous transperce les tympans. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– v"
+                    },
+                    {
+                      "t": "text",
+                      "v": "ous tombez nez à nez avec une créature de cauchemar qui erre parmi les tumulus. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Piochez une carte Rencontre violette et résolvez-la. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "une bête étrange qui bondit de la brume sème la panique chez les mineurs. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe qui possède 0"
-                },
-                {
-                  "t": "icon",
-                  "id": "agression",
-                  "label": "Agression"
-                },
-                {
-                  "t": "text",
-                  "v": " perd 1 "
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "3 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "quelques babioles des Précurseurs que vous pouvez revendre. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Gagnez 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "une épaisse brume vous entoure et un chant de deuil vous transperce les tympans. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– v"
-                },
-                {
-                  "t": "text",
-                  "v": "ous tombez nez à nez avec une créature de cauchemar qui erre parmi les tumulus. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Piochez une carte Rencontre violette et résolvez-la. Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous atteignez le cœur des tumulus et vous vous arrêtez, bouche bée. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 3."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous atteignez le cœur des tumulus et vous vous arrêtez, bouche bée. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 3."
+                    }
+                  ]
                 }
               ]
             }
@@ -6873,98 +6879,99 @@ export const JOURNAL_DATA = {
           "id": "9",
           "blocks": [
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-5 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "votre requête rend les habitants de Blanc-Lichen fous de rage ! Des insultes sont échangées et vous en venez aux mains.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 8."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "les habitants de Blanc-Lichen vous évitent. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Fin de l’explo- ration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "votre requête rend les habitants de Blanc-Lichen fous de rage ! Des insultes sont échangées et vous en venez aux mains.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 8."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6-7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "les habitants de Blanc-Lichen vous évitent. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Fin de l’explo- ration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "certains sont suffisamment touchés par vos problèmes pour partager leurs maigres biens avec vous. Si ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "vous n’avez "
-                },
-                {
-                  "t": "text",
-                  "v": "pas ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 4e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Pillard ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "», gagnez 1 objet au hasard et la 4e partie de ce statut. Fin de l’exploration"
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "certains sont suffisamment touchés par vos problèmes pour partager leurs maigres biens avec vous. Si ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous n’avez "
+                    },
+                    {
+                      "t": "text",
+                      "v": "pas ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 4e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Pillard ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», gagnez 1 objet au hasard et la 4e partie de ce statut. Fin de l’exploration"
+                    }
+                  ]
                 }
               ]
             }
@@ -8023,79 +8030,81 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-2 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-2 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "un groupe de patients aliénés vous accule dans un corridor sans issue. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p21_c1_544.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "3-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "des prêtres vous surprennent en train de fouiner dans les chambres des malades. À présent, ils ne peuvent plus vous laisser quitter l’île. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 6."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "un groupe de patients aliénés vous accule dans un corridor sans issue. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à :"
-                }
-              ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p21_c1_544.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "3-4 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "des prêtres vous surprennent en train de fouiner dans les chambres des malades. À présent, ils ne peuvent plus vous laisser quitter l’île. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 6."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous parvenez à descendre dans les sous-sols sans vous faire repérer. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 3."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous parvenez à descendre dans les sous-sols sans vous faire repérer. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 3."
+                    }
+                  ]
                 }
               ]
             }
@@ -8532,88 +8541,91 @@ export const JOURNAL_DATA = {
           "id": "12",
           "blocks": [
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "le temps passe et vos plans meurent dans l’œuf. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Tous les membres du groupe passent pour le reste de la journée. Lors de la journée suivante, ils doivent tous retourner à l’entrée 6 de l’Hospice Insulaire ("
+                    },
+                    {
+                      "t": "text",
+                      "v": "109",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ") avant d’effectuer la moindre action. Notez-le afin de vous en souvenir."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "le temps passe et vos plans meurent dans l’œuf. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Tous les membres du groupe passent pour le reste de la journée. Lors de la journée suivante, ils doivent tous retourner à l’entrée 6 de l’Hospice Insulaire ("
-                },
-                {
-                  "t": "text",
-                  "v": "109",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ") avant d’effectuer la moindre action. Notez-le afin de vous en souvenir."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous parvenez enfin à crocheter les portes, à tromper la vigilance des gardes et à vous échapper. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Exp",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Replacez les figurines des personnages sur la carte Lieu "
-                },
-                {
-                  "t": "text",
-                  "v": "109 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "« "
-                },
-                {
-                  "t": "text",
-                  "v": "Hospice Insulaire ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "». Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous parvenez enfin à crocheter les portes, à tromper la vigilance des gardes et à vous échapper. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Exp",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Replacez les figurines des personnages sur la carte Lieu "
+                    },
+                    {
+                      "t": "text",
+                      "v": "109 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "« "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Hospice Insulaire ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "». Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -9071,92 +9083,94 @@ export const JOURNAL_DATA = {
           "id": "10",
           "blocks": [
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une créature étrange lèche et suçote les buissons couverts de limon. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Piochez 2 rencontres violettes et résolvez celle dotée de la valeur la plus basse. Après ce combat, fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une créature de cauchemar vous tend une embuscade. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Piochez 2 rencontres violettes et résolvez celle dotée de la valeur la plus élevée. Après ce combat, fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "une créature étrange lèche et suçote les buissons couverts de limon. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Piochez 2 rencontres violettes et résolvez celle dotée de la valeur la plus basse. Après ce combat, fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5-7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "une créature de cauchemar vous tend une embuscade. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Piochez 2 rencontres violettes et résolvez celle dotée de la valeur la plus élevée. Après ce combat, fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "au centre de Larvebois, vous découvrez une clairière isolée. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 7e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Rencontres Étranges ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», fin de l’exploration. Sinon, allez à l’entrée 9."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "au centre de Larvebois, vous découvrez une clairière isolée. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 7e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rencontres Étranges ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», fin de l’exploration. Sinon, allez à l’entrée 9."
+                    }
+                  ]
                 }
               ]
             }
@@ -9452,50 +9466,53 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 4."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– allez à l’entrée 4."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 3e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Rêves et Prophéties ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», allez à l’entrée 10. Sinon, allez à l’entrée 8."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 3e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rêves et Prophéties ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», allez à l’entrée 10. Sinon, allez à l’entrée 8."
+                    }
+                  ]
                 }
               ]
             }
@@ -10634,120 +10651,126 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "0-1 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "0-1 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "un des invités est fou de rage. Il vous provoque en duel. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Cherchez la rencontre grise « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chevalier Errant ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "» (difficulté 3) et ré- solvez-la."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "2 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "votre pingrerie n’éveille que quelques soupirs méprisants. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Allez à l’entrée 5."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "un des invités est fou de rage. Il vous provoque en duel. ",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "3-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "votre offre est adéquate. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 5."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Cherchez la rencontre grise « "
-                },
-                {
-                  "t": "text",
-                  "v": "Chevalier Errant ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "» (difficulté 3) et ré- solvez-la."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "2 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "votre pingrerie n’éveille que quelques soupirs méprisants. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rep",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Allez à l’entrée 5."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "3-4 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "votre offre est adéquate. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 5. "
-                },
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "votre générosité est époustouflante. Les gens vous prennent pour l’un des chevaliers incognito. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 3 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rep ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 5."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "votre générosité est époustouflante. Les gens vous prennent pour l’un des chevaliers incognito. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 3 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 5."
+                    }
+                  ]
                 }
               ]
             }
@@ -12670,68 +12693,71 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous vous perdez dans ce dédale de racines, de planches et de ponts suspendus. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Ensuite, piochez une rencontre verte et résolvez-la. Si un membre du groupe est désormais à 0"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ", allez à l’entrée 4. Sinon, retournez au début de cette entrée."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous vous perdez dans ce dédale de racines, de planches et de ponts suspendus. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": ". Ensuite, piochez une rencontre verte et résolvez-la. Si un membre du groupe est désormais à 0"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": ", allez à l’entrée 4. Sinon, retournez au début de cette entrée."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous parvenez à traverser la première partie de la gorge. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 6."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous parvenez à traverser la première partie de la gorge. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 6."
+                    }
+                  ]
                 }
               ]
             }
@@ -12994,42 +13020,45 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "Crâne : ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Crâne : ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "… un groupe de villageois égarés. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Piochez une rencontre bleue et résolvez-la. Ensuite, fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "… un groupe de villageois égarés. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Piochez une rencontre bleue et résolvez-la. Ensuite, fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Graal : ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "… un animal sauvage de la forêt. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Piochez une rencontre verte et résolvez-la. Ensuite, fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Graal : ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "… un animal sauvage de la forêt. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Piochez une rencontre verte et résolvez-la. Ensuite, fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -13726,101 +13755,103 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "les gens se retournent brusquement contre vous, vous accusant d’être un espion à la solde de Camelot ! ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Cherchez la rencontre bleue « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Fausse Accusation ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "» (difficulté 3) et résolvez-la. Quel que soit le résultat, placez un pion Quête dans ce lieu. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "ils ne sont pas convaincus. Ils vous chassent et reprennent le siège. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Placez un pion Quête dans ce lieu. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "les gens se retournent brusquement contre vous, vous accusant d’être un espion à la solde de Camelot ! ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Cherchez la rencontre bleue « "
-                },
-                {
-                  "t": "text",
-                  "v": "Fausse Accusation ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "» (difficulté 3) et résolvez-la. Quel que soit le résultat, placez un pion Quête dans ce lieu. Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5-7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "ils ne sont pas convaincus. Ils vous chassent et reprennent le siège. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rep",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Placez un pion Quête dans ce lieu. Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "cela prend du temps, mais vous parvenez à les convaincre de quitter le temple. La foule réduit rapidement au silence les derniers mécontents. Les gens commencent à se disperser, la plupart prenant la direction du Bourg, vers l’est. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Exp",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Retirez le cadran de ce lieu, ainsi que tout pion Quête qui s’y trouve. Ensuite, allez à l’entrée 5."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "cela prend du temps, mais vous parvenez à les convaincre de quitter le temple. La foule réduit rapidement au silence les derniers mécontents. Les gens commencent à se disperser, la plupart prenant la direction du Bourg, vers l’est. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Exp",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Retirez le cadran de ce lieu, ainsi que tout pion Quête qui s’y trouve. Ensuite, allez à l’entrée 5."
+                    }
+                  ]
                 }
               ]
             }
@@ -14036,7 +14067,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Une foule déchaînée s’est rassemblée autour du temple. La plu-Une foule déchaînée s’est rassemblée autour du temple. La plu- part des gens sont contaminés par la mort rouge. Les gerçures sanguinolentes qui couvrent leur corps ne trompent pas. Ils dressent de grands bûchers le long des murs et certains ont même construit un bélier à l’aide d’un vieux tronc d’arbre. Leurs vociférations vous apprennent qu’ils sont venus déloger le seigneur Gauvain, l’un des chevaliers de la Table Ronde. Ils affirment qu’il a secrètement tenté de fuir Camelot en empor-affirment qu’il a secrètement tenté de fuir Camelot en empor- tant le fourreau sacré d’Excalibur capable, selon la légende, de guérir n’importe quelle blessure et d’arrêter tout saignement. Tous les malades de l’île estiment que le fourreau devrait leur revenir. Ils sont fous de rage à l’encontre des chevaliers qui ont gardé la relique sous clé pendant tant d’années",
+                  "v": "Une foule déchaînée s’est rassemblée autour du temple. La plupart des gens sont contaminés par la mort rouge. Les gerçures sanguinolentes qui couvrent leur corps ne trompent pas. Ils dressent de grands bûchers le long des murs et certains ont même construit un bélier à l’aide d’un vieux tronc d’arbre. Leurs vociférations vous apprennent qu’ils sont venus déloger le seigneur Gauvain, l’un des chevaliers de la Table Ronde. Ils affirment qu’il a secrètement tenté de fuir Camelot en emportant le fourreau sacré d’Excalibur capable, selon la légende, de guérir n’importe quelle blessure et d’arrêter tout saignement. Tous les malades de l’île estiment que le fourreau devrait leur revenir. Ils sont fous de rage à l’encontre des chevaliers qui ont gardé la relique sous clé pendant tant d’années",
                   "italic": true
                 },
                 {
@@ -14161,7 +14192,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Les nuages de Wyrd tourbillonnants semblent prêts à l’en-Les nuages de Wyrd tourbillonnants semblent prêts à l’en- gloutir tout entier.",
+                  "v": "Les nuages de Wyrd tourbillonnants semblent prêts à l’engloutir tout entier.",
                   "italic": true
                 }
               ]
@@ -16592,50 +16623,53 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous glissez et tombez ! ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 2 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous glissez et tombez ! ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 2 "
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 6."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 6."
+                    }
+                  ]
                 }
               ]
             }
@@ -17055,63 +17089,65 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-5 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– Rien ne se passe, allez à l’entrée 3."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– Rien ne se passe, allez à l’entrée 3."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Le sol tremble brièvement. Cela n’augure rien de bon. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 3."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p41_c0_458.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 }
               ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "Le sol tremble brièvement. Cela n’augure rien de bon. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 3."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à :"
-                }
-              ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p41_c0_458.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
             }
           ]
         },
@@ -20655,59 +20691,62 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-5 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous chutez dans les flots bouillonnants, évitant par miracle les écueils effilés. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 4"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et 4"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous chutez dans les flots bouillonnants, évitant par mi-vous chutez dans les flots bouillonnants, évitant par mi racle les écueils effilés. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 4"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": "et 4"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 9."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 9."
+                    }
+                  ]
                 }
               ]
             }
@@ -21651,38 +21690,36 @@ export const JOURNAL_DATA = {
                       "t": "text",
                       "v": "») – allez à l’entrée 20."
                     }
-                  ],
-                  "subitems": [
+                  ]
+                },
+                {
+                  "runs": [
                     {
-                      "runs": [
-                        {
-                          "t": "text",
-                          "v": "Narrez l’histoire détaillée de votre incroyable périple ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "(perdez 2"
-                        },
-                        {
-                          "t": "icon",
-                          "id": "energie",
-                          "label": "Énergie"
-                        },
-                        {
-                          "t": "text",
-                          "v": ", requiert le statut « "
-                        },
-                        {
-                          "t": "text",
-                          "v": "Vents du Wyrd ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "») – allez à l’entrée 7."
-                        }
-                      ]
+                      "t": "text",
+                      "v": "Narrez l’histoire détaillée de votre incroyable périple ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "(perdez 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ", requiert le statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Vents du Wyrd ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "») – allez à l’entrée 7."
                     }
                   ]
                 }
@@ -23490,82 +23527,84 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-6 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous glissez sur une pierre recouverte d’algues et vous dégringolez le long de la pente. Au bout d’une trentaine de secondes de terreur, vous arrivez au fond, meurtri et épuisé.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 6"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ", moins sa "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "courage",
+                      "label": "Courage"
+                    },
+                    {
+                      "t": "text",
+                      "v": ", et moins 2 s’il possède l’objet « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Équipement d’Aventurier ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "». Allez ensuite à l’entrée 10."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous glissez sur une pierre recouverte d’algues et vous dégringolez le long de la pente. Au bout d’une trentaine de secondes de terreur, vous arrivez au fond, meurtri et épuisé.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 6"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ", moins sa "
-                },
-                {
-                  "t": "icon",
-                  "id": "courage",
-                  "label": "Courage"
-                },
-                {
-                  "t": "text",
-                  "v": ", et moins 2 s’il possède l’objet « "
-                },
-                {
-                  "t": "text",
-                  "v": "Équipement d’Aventurier ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "». Allez ensuite à l’entrée 10."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "la pente est couverte de boue et d’algues, mais votre prudence vous permet d’éviter tout accident. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 10."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "la pente est couverte de boue et d’algues, mais votre prudence vous permet d’éviter tout accident. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 10."
+                    }
+                  ]
                 }
               ]
             }
@@ -23584,116 +23623,117 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-2 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-2 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous essayez de trouver des traces ou d’autres signes d’activité animale, mais en vain. Vous ne réussissez qu’à perdre votre temps. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "3-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous entendez du bruit derrière vous. Vous n’êtes plus vraiment certain d’être le chasseur ou la proie. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Résolvez une rencontre verte. Ensuite, fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous essayez de trouver des traces ou d’autres signes d’activité animale, mais en vain. Vous ne réussissez qu’à perdre votre temps. ",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "de petites touffes de fourrure brune vous mènent jusqu’à un terrier. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Trouvez et résolvez la rencontre verte « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Lièvre des Clairières ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "» (difficulté 1). Ensuite, fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "3-4 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous entendez du bruit derrière vous. Vous n’êtes plus vraiment certain d’être le chasseur ou la proie. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Résolvez une rencontre verte. Ensuite, fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "de petites touffes de fourrure brune vous mènent jusqu’à un terrier. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Trouvez et résolvez la rencontre verte « "
-                },
-                {
-                  "t": "text",
-                  "v": "Lièvre des Clairières ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "» (difficulté 1). Ensuite, fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "l’écorce d’un petit arbre a récemment été arrachée. Y au- rait-il un cerf dans les parages ? ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Trouvez et résolvez la rencontre verte « "
-                },
-                {
-                  "t": "text",
-                  "v": "Élan Royal ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "» (difficulté 1). Ensuite, fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "l’écorce d’un petit arbre a récemment été arrachée. Y au- rait-il un cerf dans les parages ? ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Trouvez et résolvez la rencontre verte « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Élan Royal ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "» (difficulté 1). Ensuite, fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -25615,92 +25655,94 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous ne faites que vous épuiser. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous trouvez quelques objets de valeur. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous ne faites que vous épuiser. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5-7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous trouvez quelques objets de valeur. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "sous les débris, vous découvrez une échoppe à demi ensevelie. Vous y trouvez quelques babioles encore en état. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 6."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "sous les débris, vous découvrez une échoppe à demi ensevelie. Vous y trouvez quelques babioles encore en état. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 6."
+                    }
+                  ]
                 }
               ]
             }
@@ -26722,83 +26764,81 @@ export const JOURNAL_DATA = {
                       "t": "text",
                       "v": "chacune. Remélangez les autres dans le paquet. Fin de l’exploration."
                     }
-                  ],
-                  "subitems": [
+                  ]
+                },
+                {
+                  "runs": [
                     {
-                      "runs": [
-                        {
-                          "t": "text",
-                          "v": "Vendez du matériel ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "– défaussez un nombre de cartes Objet de votre choix et gagnez 1 "
-                        },
-                        {
-                          "t": "text",
-                          "v": "Rich ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "pour chacune. Effectuez en- suite un autre choix."
-                        }
-                      ]
+                      "t": "text",
+                      "v": "Vendez du matériel ",
+                      "bold": true
                     },
                     {
-                      "runs": [
-                        {
-                          "t": "text",
-                          "v": "Faites pression sur un marchand ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "(requiert la carte Secret "
-                        },
-                        {
-                          "t": "text",
-                          "v": "9",
-                          "bold": true,
-                          "italic": true
-                        },
-                        {
-                          "t": "text",
-                          "v": ") – allez à :"
-                        }
-                      ]
+                      "t": "text",
+                      "v": "– défaussez un nombre de cartes Objet de votre choix et gagnez 1 "
                     },
                     {
-                      "runs": [
-                        {
-                          "t": "text",
-                          "v": "Quittez le marché ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "– si vous "
-                        },
-                        {
-                          "t": "text",
-                          "v": "avez ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "la 3e et la 4e partie du statut « "
-                        },
-                        {
-                          "t": "text",
-                          "v": "Égarés et Déchus ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "», allez à l’entrée 20. Sinon, allez à l’entrée 7."
-                        }
-                      ]
+                      "t": "text",
+                      "v": "Rich ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "pour chacune. Effectuez en- suite un autre choix."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Faites pression sur un marchand ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "(requiert la carte Secret "
+                    },
+                    {
+                      "t": "text",
+                      "v": "9",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ") – allez à :"
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Quittez le marché ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 3e et la 4e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Égarés et Déchus ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», allez à l’entrée 20. Sinon, allez à l’entrée 7."
                     }
                   ]
                 }
@@ -27393,50 +27433,53 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-6 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "des gardes vous surprennent en train de fouiner derrière le trône et vous ramènent fermement vers la fête. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "des gardes vous surprennent en train de fouiner derrière le trône et vous ramènent fermement vers la fête. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rep",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 22."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 22."
+                    }
+                  ]
                 }
               ]
             }
@@ -28480,139 +28523,135 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-2 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-2 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "les murs semblent se refermer sur vous. Vous étouffez. Vous rebroussez précipitamment chemin, mais vous vous égarez dans ce labyrinthe. Quand vous retrouvez enfin la sortie, transpirants et secoués, le soleil est déjà couché. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et passe pour le reste de la journée. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "3-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous vous égarez dans ce dédale de couloirs sinueux éprouvant pour les nerfs. Vous perdez votre temps. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et perd 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "les murs semblent se refermer sur vous. Vous étouffez.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Vous rebroussez précipitamment chemin, mais vous vous égarez dans ce labyrinthe. Quand vous retrouvez enfin la sortie, transpirants et secoués, le soleil est déjà couché. ",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous arpentez les couloirs jusqu’à finalement ressortir au grand jour, empli de nouvelles connaissances que vous ne sauriez expliquer. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Mag",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": "et passe pour le reste de la journée. Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "3-4 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous vous égarez dans ce dédale de couloirs sinueux éprouvant pour les nerfs. Vous perdez votre temps. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": "et perd 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration. "
-                },
-                {
-                  "t": "text",
-                  "v": "5-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous arpentez les couloirs jusqu’à finalement ressortir au grand jour, empli de nouvelles connaissances que vous ne sauriez expliquer. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Mag",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous finissez par atteindre une immense espace vide ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 7."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous finissez par atteindre une immense espace vide ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 7."
+                    }
+                  ]
                 }
               ]
             }
@@ -29114,30 +29153,28 @@ export const JOURNAL_DATA = {
                       "t": "text",
                       "v": "Fin de l’exploration."
                     }
-                  ],
-                  "subitems": [
+                  ]
+                },
+                {
+                  "runs": [
                     {
-                      "runs": [
-                        {
-                          "t": "text",
-                          "v": "Mettez fin à votre périple et installez-vous ici ",
-                          "bold": true,
-                          "italic": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "– (requiert "
-                        },
-                        {
-                          "t": "text",
-                          "v": "tous les personnages",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": ", cela met fin à la campagne !) – allez à :"
-                        }
-                      ]
+                      "t": "text",
+                      "v": "Mettez fin à votre périple et installez-vous ici ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– (requiert "
+                    },
+                    {
+                      "t": "text",
+                      "v": "tous les personnages",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", cela met fin à la campagne !) – allez à :"
                     }
                   ]
                 }
@@ -31258,130 +31295,120 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-5 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "quelque chose vous attendait, tapi dans les pièces déformées et les couloirs tortueux…",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Piochez et résolvez une rencontre violette. Si vous l’emportez, chaque membre du groupe gagne 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous vous en sortez bien. Durant votre courte expédition, vous découvrez un petit coffre qui devait appartenir à l’une des familles expulsées. Vous êtes récompensé pour vos efforts.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne soit 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", soit 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "quelque chose vous attendait, tapi dans les pièces déformées et les couloirs tortueux…",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Piochez et résolvez une rencontre violette. Si vous l’emportez, chaque membre du groupe gagne 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rep",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6-7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous vous en sortez bien. Durant votre courte expédition, vous découvrez un petit coffre qui devait appartenir à l’une des familles expulsées. Vous êtes récompensé pour vos efforts.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne soit 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ", soit 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rep",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous descendez des escaliers et entrez dans une petite cave.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Le plafond semble ployer vers vous selon un angle étrange, comme s’il suivait vos mouvements. Vous attrapez tout ce que vous pouvez avant de rapidement quitter les lieux. Une des trouvailles est assez intrigante. Mais vous allez la rendre à son propriétaire, n’est-ce pas ? ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Soit gagnez 2 objets non-compagnons, soit chaque membre du groupe gagne 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rep",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous descendez des escaliers et entrez dans une petite cave. Le plafond semble ployer vers vous selon un angle étrange, comme s’il suivait vos mouvements. Vous attrapez tout ce que vous pouvez avant de rapidement quitter les lieux. Une des trouvailles est assez intrigante. Mais vous allez la rendre à son propriétaire, n’est-ce pas ? ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Soit gagnez 2 objets non-compagnons, soit chaque membre du groupe gagne 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -34098,101 +34125,103 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– trouvez et résolvez la rencontre grise « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Foule Déchaînée ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "» (difficulté 4). Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– trouvez et résolvez la rencontre grise « "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– gagnez soit 3 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Nour",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", soit 1 objet, soit 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Foule Déchaînée ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "» (difficulté 4). Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– gagnez soit 3 "
-                },
-                {
-                  "t": "text",
-                  "v": "Nour",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ", soit 1 objet, soit 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– gagnez soit 4 "
-                },
-                {
-                  "t": "text",
-                  "v": "Nour",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ", soit 1 objet, soit 3 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ", soit 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Mag",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– gagnez soit 4 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Nour",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", soit 1 objet, soit 3 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", soit 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Mag",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -34419,111 +34448,113 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-5 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous ne trouvez rien. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6-9 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– si vous n’avez "
+                    },
+                    {
+                      "t": "text",
+                      "v": "pas ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 6e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Trésors Cachés ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», vous découvrez une cachette contenant des joyaux sous le trône. Gagnez 6 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "et la 6e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Trésors Cachés ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "». Ensuite, fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous ne trouvez rien. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6-9 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– si vous n’avez "
-                },
-                {
-                  "t": "text",
-                  "v": "pas ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 6e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Trésors Cachés ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», vous découvrez une cachette contenant des joyaux sous le trône. Gagnez 6 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "et la 6e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Trésors Cachés ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "». Ensuite, fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "10+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la carte Secret "
-                },
-                {
-                  "t": "text",
-                  "v": "7",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ", allez à l’entrée 4. Sinon, fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "10+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la carte Secret "
+                    },
+                    {
+                      "t": "text",
+                      "v": "7",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", allez à l’entrée 4. Sinon, fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -35652,101 +35683,103 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– trouvez et résolvez la rencontre grise « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Foule Déchaînée ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "» (dif- ficulté 4). Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– trouvez et résolvez la rencontre grise « "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– gagnez soit 3 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Nour",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", soit 1 objet, soit 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Foule Déchaînée ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "» (dif- ficulté 4). Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– gagnez soit 3 "
-                },
-                {
-                  "t": "text",
-                  "v": "Nour",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ", soit 1 objet, soit 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– gagnez soit 4 "
-                },
-                {
-                  "t": "text",
-                  "v": "Nour",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ", soit 1 objet, soit 3 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ", soit 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Mag",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– gagnez soit 4 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Nour",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", soit 1 objet, soit 3 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", soit 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Mag",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -36030,201 +36063,206 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-5 – ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-5 – ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous errez le long de galeries chaudes et humides qui vous font penser aux boyaux d’un monstre colossal qui vous aurait dévoré. Des bruits étranges irritent vos sens et vous mettent les nerfs en pelote. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Allez ensuite à l’entrée 5."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous errez le long de galeries chaudes et humides qui vous font penser aux boyaux d’un monstre colossal qui vous aurait dévoré. Des bruits étranges irritent vos sens et vous mettent les nerfs en pelote. ",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "les galeries sont arides et le simple fait de respirer vous dessèche la gorge. Soudain, le tunnel s’élargit et l’air devient plus facilement respirable. Vous voyez un étrange autel, fait d’ossements d’animaux, sans doute construit par les mineurs. Quelque chose y est posé, ressemblant à un cœur humain momifié. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Mag",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Allez ensuite à l’entrée 5."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Gagnez 1"
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "cet endroit est dangereux. Les malheureux aventuriers dont vous venez de découvrir les corps l’ont appris à leurs dépens. Au moins, vous pouvez récupérer un peu de leur matériel… ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Si vous n’avez "
+                    },
+                    {
+                      "t": "text",
+                      "v": "pas ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 8e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Trésors cachés ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», gagnez 1 objet non-compagnon au hasard, 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "et la 8e partie de ce statut. Allez ensuite à l’entrée 5."
+                    }
+                  ]
                 },
                 {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Allez ensuite à l’entrée 5."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "les galeries s’enfoncent de plus en plus profondément dans le sol. Vous arrivez finalement à un endroit où cet ancien puits de mine rejoint quelque chose de beaucoup plus ancien… ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Si vous jouez les chapitres "
+                    },
+                    {
+                      "t": "text",
+                      "v": "6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "à "
+                    },
+                    {
+                      "t": "text",
+                      "v": "7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "ou "
+                    },
+                    {
+                      "t": "text",
+                      "v": "11 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "à "
+                    },
+                    {
+                      "t": "text",
+                      "v": "15",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", allez à l’entrée 3. Si vous jouez le chapitre "
+                    },
+                    {
+                      "t": "text",
+                      "v": "10",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ", allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p83_c1_307.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 }
               ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "– 6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "les galeries sont arides et le simple fait de respirer vous dessèche la gorge. Soudain, le tunnel s’élargit et l’air devient plus facilement respirable. Vous voyez un étrange autel, fait d’ossements d’animaux, sans doute construit par les mineurs. Quelque chose y est posé, ressemblant à un cœur humain mo-Quelque chose y est posé, ressemblant à un cœur humain mo mifié. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Gagnez 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": "et 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Mag",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Allez ensuite à l’entrée 5."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "cet endroit est dangereux. Les malheureux aventuriers dont vous venez de découvrir les corps l’ont appris à leurs dépens. Au moins, vous pouvez récupérer un peu de leur matériel… ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Si vous n’avez "
-                },
-                {
-                  "t": "text",
-                  "v": "pas ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 8e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Trésors cachés ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», gagnez 1 objet non-compagnon au hasard, 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "et la 8e partie de ce statut. Allez ensuite à l’entrée 5."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "les galeries s’enfoncent de plus en plus profondément dans le sol. Vous arrivez finalement à un endroit où cet ancien puits de mine rejoint quelque chose de beaucoup plus ancien… ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Si vous jouez les chapitres "
-                },
-                {
-                  "t": "text",
-                  "v": "6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "à "
-                },
-                {
-                  "t": "text",
-                  "v": "7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "ou "
-                },
-                {
-                  "t": "text",
-                  "v": "11 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "à "
-                },
-                {
-                  "t": "text",
-                  "v": "15",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ", allez à l’entrée 3. Si vous jouez le chapitre "
-                },
-                {
-                  "t": "text",
-                  "v": "10",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ", allez à :"
-                }
-              ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p83_c1_307.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
             },
             {
               "type": "paragraph",
@@ -37026,56 +37064,54 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 – ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 – ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous attirez de plus en plus de regards vitreux. Un vieillard crie en vous montrant du doigt. Les choses pourraient tourner au vinaigre si vous insistez. Fin de l’exploration.",
+                      "italic": true
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous attirez de plus en plus de regards vitreux. Un vieillard crie en vous montrant du doigt. Les choses pourraient tourner au vinaigre si vous insistez. Fin de l’exploration.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "– +5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "une femme mince, portant sur le visage de terribles stigmates rougeâtres, vous invite à prendre le thé. Vous buvez le breuvage à l’odeur infâme, mais étonnamment savoureux, tandis qu’elle vous raconte une histoire. Les gens refusent de parler du monastère par peur d’attirer le mauvais œil. Ils vont même jusqu’à détourner le regard de tout ce qui est rouge, à l’instar des murs du monastère. Elle vous indique qu’il existe, dans le marais, une zone interdite dans laquelle nul ne va jamais et vous explique comment vous y rendre. Vous la remerciez et prenez congé",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Gagnez le statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Itinéraires ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "». Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une femme mince, portant sur le visage de terribles stigmates rougeâtres, vous invite à prendre le thé. Vous buvez le breuvage à l’odeur infâme, mais étonnamment savoureux, tandis qu’elle vous raconte une histoire. Les gens refusent de parler du monastère par peur d’attirer le mauvais œil. Ils vont même jusqu’à détourner le regard de tout ce qui est rouge, à l’instar des murs du monastère. Elle vous indique qu’il existe, dans le marais, une zone interdite dans laquelle nul ne va jamais et vous explique comment vous y rendre. Vous la remerciez et prenez congé",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez le statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Itinéraires ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "». Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -37262,64 +37298,66 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "un pêcheur remarque votre comportement louche et appelle des renforts. Vous êtes reconduit sans ménagement à la sortie du village et jeté dans les eaux fétides du marécage.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "un pêcheur remarque votre comportement louche et appelle des renforts. Vous êtes reconduit sans ménagement à la sortie du village et jeté dans les eaux fétides du marécage.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "Vous pistez un herboriste, puis un simple tisseur de filet puis, au bout du compte, le chef en personne. Tout ce que vous pouvez en conclure, c’est qu’ils ne connaissent pas le temple, ou tout au moins qu’ils ne s’y rendent pas régulièrement. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Vous pistez un herboriste, puis un simple tisseur de filet puis, au bout du compte, le chef en personne. Tout ce que vous pouvez en conclure, c’est qu’ils ne connaissent pas le temple, ou tout au moins qu’ils ne s’y rendent pas régulièrement. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -37338,148 +37376,140 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous avez beau vous montrer prudent, vous tombez dans un trou de boue. Vous avez toutes les peines du monde à vous en extirper. Vous vous sentez épuisé et malade. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous errez dans Noirebourbe pendant de longues heures sans découvrir quoi que ce soit d’intéressant. Sur le chemin du retour, vous vous sentez nauséeux, sans doute à cause des vapeurs toxiques du marais. Vous finissez par perdre connaissance et dérivez, en proie à d’inquiétantes visions. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe passe pour le reste de la journée. Au crépuscule, lisez le cauchemar. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous avez beau vous montrer prudent, vous tombez dans un trou de boue. Vous avez toutes les peines du monde à vous en extirper. Vous vous sentez épuisé et malade. ",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– votre exploration ne donne absolument rien, mais au moins, vous repérez un buisson familier. Vous vous arrêtez pour récolter les feuilles gorgées de sève. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez l’objet « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Feuilles du Voyageur ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "». Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": "et 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous errez dans Noirebourbe pendant de longues heures sans découvrir quoi que ce soit d’intéressant. Sur le chemin du retour, vous vous sentez nauséeux, sans doute à cause des vapeurs toxiques du marais. Vous finissez par perdre connaissance et dérivez, en proie à d’inquiétantes visions. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe passe pour le reste de la journée. Au crépuscule, lisez le cauchemar. Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6-7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– votre exploration ne donne absolument rien, mais au moins, vous repérez un buisson familier. Vous vous arrêtez pour récolter les feuilles gorgées de sève. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Gagnez l’objet « "
-                },
-                {
-                  "t": "text",
-                  "v": "Feuilles du Voyageur ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "». Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– v"
-                },
-                {
-                  "t": "text",
-                  "v": "ous n’en croyez pas vos yeux ! Au bout de seulement quelques heures, vous trouvez de la Queue de Cheval des Marais ! Ses feuilles d’un vert éclatant ressortent dans le paysage morne. Vous rentrez immédiatement préparer un nouveau breuvage. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Gagnez soit l’objet « "
-                },
-                {
-                  "t": "text",
-                  "v": "Essence de Guérison ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», soit l’objet « "
-                },
-                {
-                  "t": "text",
-                  "v": "Bile de Sorcière ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "» (du moment que l’un ou l’autre se trouve dans le paquet Objet)."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– v"
+                    },
+                    {
+                      "t": "text",
+                      "v": "ous n’en croyez pas vos yeux ! Au bout de seulement quelques heures, vous trouvez de la Queue de Cheval des Marais ! Ses feuilles d’un vert éclatant ressortent dans le paysage morne. Vous rentrez immédiatement préparer un nouveau breuvage. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez soit l’objet « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Essence de Guérison ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», soit l’objet « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Bile de Sorcière ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "» (du moment que l’un ou l’autre se trouve dans le paquet Objet). Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -37549,74 +37579,66 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "le marais est vraiment aussi dangereux qu’on le prétend. Vous traversez de dures épreuves avant de parvenir à rentrer, complètement bredouille. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "le marais est vraiment aussi dangereux qu’on le prétend.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Vous traversez de dures épreuves avant de parvenir à rentrer, complètement bredouille. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "Après quelques heures de recherches, vous décidez de rebrousser chemin quand vous remarquez un bras qui sort d’un tas de mousse. Vous examinez l’endroit avec prudence et vous découvrez le cadavre d’un noyé vêtu de haillons. Vous remontez la piste du défunt jusqu’à entrapercevoir l’éclat d’une pierre rougeâtre entre les plantes fanées : le monastère !",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 11."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Après quelques heures de recherches, vous décidez de rebrousser chemin quand vous remarquez un bras qui sort d’un tas de mousse. Vous examinez l’endroit avec prudence et vous découvrez le cadavre d’un noyé vêtu de haillons. Vous remontez la piste du défunt jusqu’à entrapercevoir l’éclat d’une pierre rougeâtre entre les plantes fanées : le monastère !",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 11."
+                    }
+                  ]
                 }
               ]
             }
@@ -38588,50 +38610,53 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-5 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous glissez et le Wyrd vous avale. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 7."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous glissez et le Wyrd vous avale. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 7."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous traversez le pont branlant et tapez à la porte du crannoge. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 1."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous traversez le pont branlant et tapez à la porte du crannoge. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 1."
+                    }
+                  ]
                 }
               ]
             }
@@ -40633,121 +40658,32 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous errez à travers un dédale de ruelles. Soudain, vous entendez du bruit derrière vous…",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Piochez et résolvez une rencontre violette. Ensuite, fin de l’explo- ration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous vous perdez dans le labyrinthe des rues. Vous avez l’impression que cet endroit est plus grand qu’avant. Mais qu’importe : vous êtes là pour le butin ! Vous entrez dans un bâtiment qui semble plus ou moins stable.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 2. "
-                },
-                {
-                  "t": "text",
-                  "v": "6-7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous progressez en passant sous des bâtiments formant des angles impossibles. L’un d’eux s’écroule sous vos yeux avec un grondement sourd.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 5."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "derrière un épais voile de brume, il vous semble distinguer quelque chose d’intéressant.",
-                  "italic": true
-                }
-              ]
-            },
-            {
               "type": "choices",
               "items": [
                 {
                   "runs": [
                     {
                       "t": "text",
-                      "v": "C’est trop risqué. Explorez plutôt les ruines avoisinantes ",
+                      "v": "1-3 ",
                       "bold": true,
                       "italic": true
                     },
                     {
                       "t": "text",
-                      "v": "– allez à l’entrée 5."
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous errez à travers un dédale de ruelles. Soudain, vous entendez du bruit derrière vous…",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Piochez et résolvez une rencontre violette. Ensuite, fin de l’explo- ration."
                     }
                   ]
                 },
@@ -40755,31 +40691,120 @@ export const JOURNAL_DATA = {
                   "runs": [
                     {
                       "t": "text",
-                      "v": "Cela ",
-                      "bold": true
-                    },
-                    {
-                      "t": "text",
-                      "v": "vous "
-                    },
-                    {
-                      "t": "text",
-                      "v": "semble familier. ",
+                      "v": "4-5 ",
                       "bold": true,
                       "italic": true
                     },
                     {
                       "t": "text",
-                      "v": "Vous "
+                      "v": "– "
                     },
                     {
                       "t": "text",
-                      "v": "voulez savoir ce qu’il en est ",
-                      "bold": true
+                      "v": "vous vous perdez dans le labyrinthe des rues. Vous avez l’impression que cet endroit est plus grand qu’avant. Mais qu’importe : vous êtes là pour le butin ! Vous entrez dans un bâtiment qui semble plus ou moins stable.",
+                      "italic": true
                     },
                     {
                       "t": "text",
-                      "v": "– allez à l’entrée 1."
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 2."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous progressez en passant sous des bâtiments formant des angles impossibles. L’un d’eux s’écroule sous vos yeux avec un grondement sourd.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 5."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "derrière un épais voile de brume, il vous semble distinguer quelque chose d’intéressant.",
+                      "italic": true
+                    }
+                  ],
+                  "subitems": [
+                    {
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "C’est trop risqué. Explorez plutôt les ruines avoisinantes ",
+                          "bold": true,
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "– allez à l’entrée 5."
+                        }
+                      ]
+                    },
+                    {
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "Cela ",
+                          "bold": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "vous "
+                        },
+                        {
+                          "t": "text",
+                          "v": "semble familier. ",
+                          "bold": true,
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "Vous "
+                        },
+                        {
+                          "t": "text",
+                          "v": "voulez savoir ce qu’il en est ",
+                          "bold": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "– allez à l’entrée 1."
+                        }
+                      ]
                     }
                   ]
                 }
@@ -42637,92 +42662,94 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous fuyez, en proie à la panique. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une violente douleur vous vrille le crâne, mais vous serez les dents et continuez. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Allez à l’entrée 6."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous fuyez, en proie à la panique. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "une violente douleur vous vrille le crâne, mais vous serez les dents et continuez. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Allez à l’entrée 6."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous parvenez à franchir les premières statues. Vous ignorez combien vous attendent encore. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 6."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous parvenez à franchir les premières statues. Vous ignorez combien vous attendent encore. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 6."
+                    }
+                  ]
                 }
               ]
             }
@@ -42932,49 +42959,53 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": ": "
+                      "v": ":"
+                    }
+                  ],
+                  "subitems": [
+                    {
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "1-3 ",
+                          "bold": true,
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "– allez à l’entrée 3."
+                        }
+                      ]
                     },
                     {
-                      "t": "text",
-                      "v": "1-3 ",
-                      "bold": true,
-                      "italic": true
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "4-5 ",
+                          "bold": true,
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "– allez à l’entrée 7."
+                        }
+                      ]
                     },
                     {
-                      "t": "text",
-                      "v": "– allez à l’entrée 3."
+                      "runs": [
+                        {
+                          "t": "text",
+                          "v": "6+ ",
+                          "bold": true,
+                          "italic": true
+                        },
+                        {
+                          "t": "text",
+                          "v": "– allez à l’entrée 1."
+                        }
+                      ]
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 7."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 1."
                 }
               ]
             }
@@ -43040,92 +43071,94 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous fuyez, en proie à la panique. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous tombez à genoux et rampez en avant, les dents serrées. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Allez à l’entrée 8."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous fuyez, en proie à la panique. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous tombez à genoux et rampez en avant, les dents ser-vous tombez à genoux et rampez en avant, les dents ser rées. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Allez à l’entrée 8."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous parvenez à franchir les statues suivantes. Vous ignorez combien vous attendent encore. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 8."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous parvenez à franchir les statues suivantes. Vous ignorez combien vous attendent encore. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 8."
+                    }
+                  ]
                 }
               ]
             }
@@ -44915,89 +44948,90 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– piochez et résolvez une rencontre bleue. Ensuite, fin de l’explo- ration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– piochez et résolvez une rencontre bleue. Ensuite, fin de l’explo- ration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "2-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "2-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une silhouette solitaire s’approche. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 10."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous rencontrez un marchand ambulant qui ploie sous le poids de son énorme sac à dos ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 9."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "une silhouette solitaire s’approche. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 10."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous rencontrez un marchand ambulant qui ploie sous le poids de son énorme sac à dos ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 9."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "une vieille femme noueuse, assise à l’ombre de la Pierre des Rancunes, vous fait signe d’approcher ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 8."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une vieille femme noueuse, assise à l’ombre de la Pierre des Rancunes, vous fait signe d’approcher ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 8."
+                    }
+                  ]
                 }
               ]
             }
@@ -45435,158 +45469,136 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-2 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-2 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une fillette vous salue et mendie quelque chose à manger. Ses vêtements sont déchirés et son visage couturé de cicatrices. Une tragédie de plus dans la chute d’Avalon.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Payez 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Nour ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "ou chaque membre du groupe gagne 1 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "3-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "un voyageur aguerri connaît des tas d’histoire venue des quatre coins de l’île. Il vous raconte que l’une des tours connues sous le nom des Cornes du Sud est hantée et que les veilleurs qui y vivent lui ont demandé d’enquêter.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "une fillette vous salue et mendie quelque chose à manger.",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "une femme revient de la Pierre des Rancunes en souriant. Elle vous explique que cet endroit constitue le fondement d’Ava- lon. Chaque fois qu’elle est confrontée à un problème ou un doute législatif, elle vient ici et trouve toujours une solution.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p104_c1_662.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 }
               ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Ses vêtements sont déchirés et son visage couturé de cicatrices. Une tragédie de plus dans la chute d’Avalon.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Payez 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Nour ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "ou chaque membre du groupe gagne 1 "
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "3-4 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "un voyageur aguerri connaît des tas d’histoire venue des quatre coins de l’île. Il vous raconte que l’une des tours connues sous le nom des Cornes du Sud est hantée et que les veilleurs qui y vivent lui ont demandé d’enquêter.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "une femme revient de la Pierre des Rancunes en souriant.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Elle vous explique que cet endroit constitue le fondement d’Ava- lon. Chaque fois qu’elle est confrontée à un problème ou un doute législatif, elle vient ici et trouve toujours une solution.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1 "
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à :"
-                }
-              ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p104_c1_662.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
             }
           ]
         },
@@ -45774,66 +45786,64 @@ export const JOURNAL_DATA = {
                       "v": "» ) – allez à :"
                     }
                   ],
-                  "subitems": [
-                    {
-                      "runs": [
-                        {
-                          "t": "text",
-                          "v": "Voyagez jusqu’à Kamelot ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "(Payez 3 "
-                        },
-                        {
-                          "t": "text",
-                          "v": "Rep ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "par personnage, seulement si vous "
-                        },
-                        {
-                          "t": "text",
-                          "v": "avez ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "la 3e partie du statut « "
-                        },
-                        {
-                          "t": "text",
-                          "v": "Pèlerin ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "» ) – allez à :"
-                        }
-                      ]
-                    },
-                    {
-                      "runs": [
-                        {
-                          "t": "text",
-                          "v": "Restez à la Croisée ",
-                          "bold": true
-                        },
-                        {
-                          "t": "text",
-                          "v": "- Fin de l’exploration."
-                        }
-                      ]
-                    }
-                  ],
                   "dial": {
                     "type": "dial",
                     "src": "/journal-assets/dials/dial_p105_c0_610.png",
                     "alt": "Combinaison de cadrans à déchiffrer"
                   }
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Voyagez jusqu’à Kamelot ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "(Payez 3 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "par personnage, seulement si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 3e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Pèlerin ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "» ) – allez à :"
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Restez à la Croisée ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "- Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -46178,132 +46188,133 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous vous blessez méchamment en tombant dans un trou. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 2 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous glissez le long d’un goulet étroit et vous disparaissez dans les ténèbres. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Allez à l’entrée 10."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous vous blessez méchamment en tombant dans un trou. ",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous tombez dans un trou dissimulé par les fougères. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Allez à l’entrée 23."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 2 "
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous avez traversé la Mer d’Adiante ! ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p106_c0_608.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 }
               ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous glissez le long d’un goulet étroit et vous disparaissez dans les ténèbres. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Allez à l’entrée 10."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6-7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous tombez dans un trou dissimulé par les fougères. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Allez à l’entrée 23."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous avez traversé la Mer d’Adiante ! ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à :"
-                }
-              ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p106_c0_608.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
             }
           ]
         },
@@ -48601,218 +48612,217 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "de vieux ossements. De la poterie brisée. Rien de valeur. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "2 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "le plafond voûté de la crypte s’effondre au moment où vous entrez. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Le membre du groupe doté de la "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "prudence",
+                      "label": "Prudence"
+                    },
+                    {
+                      "t": "text",
+                      "v": "la plus basse perd 3"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": " moins sa "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "prudence",
+                      "label": "Prudence"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "de vieux ossements. De la poterie brisée. Rien de valeur. ",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous trouvez une épée brisée qui repose dans la poussière. Sa garde est ornée de joyaux. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "2 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "les fresques de pierre retracent des exploits chevaleresques. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous êtes surpris par un chevalier errant venu rendre hommage à un compagnon défunt. Sans un mot, il dégaine son épée. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Trouvez et résolvez la rencontre grise « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chevalier Errant ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "» (difficulté 3). Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "le plafond voûté de la crypte s’effondre au moment où vous entrez. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Le membre du groupe doté de la "
-                },
-                {
-                  "t": "icon",
-                  "id": "prudence",
-                  "label": "Prudence"
-                },
-                {
-                  "t": "text",
-                  "v": "la plus basse perd 3"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": " moins sa "
-                },
-                {
-                  "t": "icon",
-                  "id": "prudence",
-                  "label": "Prudence"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "3 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous trouvez une épée brisée qui repose dans la poussière. Sa garde est ornée de joyaux. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Gagnez 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "les fresques de pierre retracent des exploits chevaleresques. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous êtes surpris par un chevalier errant venu rendre hommage à un compagnon défunt. Sans un mot, il dégaine son épée. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Trouvez et résolvez la rencontre grise « "
-                },
-                {
-                  "t": "text",
-                  "v": "Chevalier Errant ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "» (difficulté 3). Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "la tombe d’un chevalier adulé et respecté, remplie de nombreuses offrandes. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Si vous n’avez "
-                },
-                {
-                  "t": "text",
-                  "v": "pas ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 3e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Trésors Cachés ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», piochez 2 objets non-compagnons, puis gagnez la 3e partie de ce statut."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "la tombe d’un chevalier adulé et respecté, remplie de nombreuses offrandes. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Si vous n’avez "
+                    },
+                    {
+                      "t": "text",
+                      "v": "pas ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 3e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Trésors Cachés ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», piochez 2 objets non-compagnons, puis gagnez la 3e partie de ce statut."
+                    }
+                  ]
                 }
               ]
             }
@@ -50986,77 +50996,80 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "la roche est humide et glissante. Vous marchez sur une pierre branlante et vous dérapez dans le torrent. Votre torche est emportée. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "une carte Objet « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Équipement d’Aventurier ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», vous parvenez à allumer une lampe à huile : allez à l’entrée 10. Sinon, vous devez rebrousser chemin. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "la roche est humide et glissante. Vous marchez sur une pierre branlante et vous dérapez dans le torrent. Votre torche est emportée. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "une carte Objet « "
-                },
-                {
-                  "t": "text",
-                  "v": "Équipement d’Aventurier ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», vous parvenez à allumer une lampe à huile : allez à l’entrée 10. Sinon, vous devez rebrousser chemin. Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous progressez lestement en évitant les pièges naturels et autres dangers. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Exp",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Allez à l’entrée 10."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous progressez lestement en évitant les pièges naturels et autres dangers. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Exp",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Allez à l’entrée 10."
+                    }
+                  ]
                 }
               ]
             }
@@ -51075,51 +51088,55 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "c’était beaucoup plus facile que vous le pensiez ! ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 7e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Trésors Cachés ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», fin de l’exploration. Sinon, allez à :"
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "c’était beaucoup plus facile que vous le pensiez ! ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 7e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Trésors Cachés ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», fin de l’exploration. Sinon, allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p114_c1_335.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 }
               ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p114_c1_335.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
             }
           ]
         },
@@ -51201,7 +51218,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "de son choix. Lancez un dé en ajoutant le to-de son choix. Lancez un dé en ajoutant le to tal des points"
+                      "v": "de son choix. Lancez un dé en ajoutant le total des points"
                     },
                     {
                       "t": "icon",
@@ -51231,92 +51248,84 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-7 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "le vent est violent, vos mains sont moites et vous manquez de préparation. La chute était presque inévitable. Vous tombez comme une pierre, le vent sifflant dans vos oreilles. Toutes vos émotions sont réduites à une peur primaire. Vous frappez la surface de l’eau, aussi dure que de l’acier. Tout devient noir. Quand vous revenez à vous, vous gisez sur les rochers humides. Du sang coule de votre bouche et de vos oreilles. Tout tourne autour de vous, mais vous parvenez à distinguer l’étroit sentier qui serpente le long de la falaise. Si seulement vous aviez la force de le suivre…",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 5 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ", toute son "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et gagne 2 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "le vent est violent, vos mains sont moites et vous manquez de préparation. La chute était presque inévitable. Vous tombez comme une pierre, le vent sifflant dans vos oreilles. Toutes vos émotions sont réduites à une peur primaire. Vous frappez la surface de l’eau, aussi dure que de l’acier. Tout devient noir.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Quand vous revenez à vous, vous gisez sur les rochers humides. Du sang coule de votre bouche et de vos oreilles. Tout tourne autour de vous, mais vous parvenez à distinguer l’étroit sentier qui serpente le long de la falaise. Si seulement vous aviez la force de le suivre…",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 5 "
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ", toute son "
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": "et gagne 2 "
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "la descente est périlleuse, mais vous avez la force d’un taureau et une volonté de fer. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 1."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "la descente est périlleuse, mais vous avez la force d’un taureau et une volonté de fer. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 1."
+                    }
+                  ]
                 }
               ]
             }
@@ -51647,128 +51656,132 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-2 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-2 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous n’y voyez rien d’inhabituel. Ce ne sont que des marques que la mer a laissées dans le sable. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "3-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "ces marques vous mettent mal à l’aise. Vous avez le sentiment d’être observé…",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous n’y voyez rien d’inhabituel. Ce ne sont que des marques que la mer a laissées dans le sable. ",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "ça, c’est une lettre « ido », vous en êtes sûr ! Et là, c’est « nuin ». L’une après l’autre, les lettres laissent leur empreinte dans votre esprit.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Mag",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous vous concentrez sur les symboles et plongez dans une transe très étrange. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p116_c1_280.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 }
               ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "3-4 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "ces marques vous mettent mal à l’aise. Vous avez le sentiment d’être observé…",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1 "
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "ça, c’est une lettre « ido », vous en êtes sûr ! Et là, c’est « nuin ». L’une après l’autre, les lettres laissent leur empreinte dans votre esprit.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Gagnez 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Mag",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration. "
-                },
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous vous concentrez sur les symboles et plongez dans une transe très étrange. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à :"
-                }
-              ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p116_c1_280.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
             }
           ]
         },
@@ -51997,92 +52010,94 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "… glissez et vous vous faites mal. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Lisez ensuite le texte ci-dessous."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "… trouvez de délicieux coquillages. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Nour",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Lisez ensuite le texte ci-dessous."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "… glissez et vous vous faites mal. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Lisez ensuite le texte ci-dessous."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "… trouvez de délicieux coquillages. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Nour",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Lisez ensuite le texte ci-dessous."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "… découvrez quelque chose de très utile. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Gagnez 1 objet non-compagnon au hasard. Lisez ensuite le texte ci-dessous."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "… découvrez quelque chose de très utile. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez 1 objet non-compagnon au hasard. Lisez ensuite le texte ci-dessous."
+                    }
+                  ]
                 }
               ]
             },
@@ -52298,83 +52313,85 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "quelque chose de terrible rôde dans la tour. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Piochez une rencontre violette et résolvez-la."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "2-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– l’eau glacée sape vos forces. Perdez 1 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": "."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "quelque chose de terrible rôde dans la tour. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Piochez une rencontre violette et résolvez-la."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "2-3 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– l’eau glacée sape vos forces. Perdez 1 "
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": "."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous trouvez des algues comestibles et quelques moules. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Gagnez 1 "
-                },
-                {
-                  "t": "text",
-                  "v": "Nour",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous trouvez des algues comestibles et quelques moules. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Nour",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "."
+                    }
+                  ]
                 }
               ]
             },
@@ -54278,118 +54295,129 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Appliquez ensuite le résultat : "
-                },
-                {
-                  "t": "text",
-                  "v": "1-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous n’êtes pas un bon manipulateur. Votre allié se méfie et s’aperçoit que vous le conduisez dans un piège ! Un violent combat éclate.",
-                  "italic": true
+                  "v": ". Appliquez ensuite le résultat :"
                 }
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "Chaque personnage perd 8 "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous n’êtes pas un bon manipulateur. Votre allié se méfie et s’aperçoit que vous le conduisez dans un piège ! Un violent combat éclate.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque personnage perd 8 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rep",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Allez à l’entrée 14."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Rep",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Allez à l’entrée 14. "
-                },
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "C’est un coup de maître ! Sans se douter de rien, votre allié tombe directement dans le panneau.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 1re partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Intrigue à la Croisée ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», allez à l’entrée 11. Si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 2e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Intrigue à la Croisée ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», allez à l’entrée 13. Si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 3e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Intrigue à la Croisée ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», allez à l’entrée 12."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "C’est un coup de maître ! Sans se douter de rien, votre allié tombe directement dans le panneau.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 1re partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Intrigue à la Croisée ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», allez à l’entrée 11. Si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 2e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Intrigue à la Croisée ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», allez à l’entrée 13. Si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 3e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Intrigue à la Croisée ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», allez à l’entrée 12."
+                    }
+                  ]
                 }
               ]
             }
@@ -54893,32 +54921,35 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 3."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– allez à l’entrée 3."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 13."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 13."
+                    }
+                  ]
                 }
               ]
             }
@@ -57034,80 +57065,81 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– vous ne trouvez rien."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– vous ne trouvez rien."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "2-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "2-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– gagnez 1 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– gagnez 1 "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– gagnez 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-5",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "- gagnez 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– gagnez 1 objet non-compagnon."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– gagnez 1 objet non-compagnon."
+                    }
+                  ]
                 }
               ]
             },
@@ -57692,50 +57724,53 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-6 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous être troublé et terrifié par cet endroit. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous être troublé et terrifié par cet endroit. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 12."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 12."
+                    }
+                  ]
                 }
               ]
             }
@@ -59771,59 +59806,62 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-5 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous tombez. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 2 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous tombez. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 2 "
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous réussissez. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 3."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous réussissez. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 3."
+                    }
+                  ]
                 }
               ]
             }
@@ -64083,102 +64121,109 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-10 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-10 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous vous faites prendre. Après avoir subi une sévère correction, vous êtes expulsé du château sans ménagement.",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": " "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd toute sa"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous vous faites prendre. Après avoir subi une sévère correction, vous êtes expulsé du château sans ménagement.",
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "11+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous vous faufilez derrière les gardes, bernez les serviteurs et pénétrez dans la zone interdite du château. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 5e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Éclaireur ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», allez à l’entrée 12. Si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la 2e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Éclaireur ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p142_c1_85.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 }
               ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd toute sa"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration. "
-                },
-                {
-                  "t": "text",
-                  "v": "11+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous vous faufilez derrière les gardes, bernez les serviteurs et pénétrez dans la zone interdite du château. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 5e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Éclaireur ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», allez à l’entrée 12. Si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la 2e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Éclaireur ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», allez à :"
-                }
-              ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p142_c1_85.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
             }
           ]
         },
@@ -65188,119 +65233,121 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "les lames entaillent profondément votre chair. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 3"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ", moins sa "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "prudence",
+                      "label": "Prudence"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Lancez de nouveau le dé comme précédemment, en ajoutant 1+ au résultat."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous parvenez à traverser, couvert de votre propre sang. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "les lames entaillent profondément votre chair. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 3"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ", moins sa "
-                },
-                {
-                  "t": "icon",
-                  "id": "prudence",
-                  "label": "Prudence"
-                },
-                {
-                  "t": "text",
-                  "v": ". Lancez de nouveau le dé comme précédemment, en ajoutant 1+ au résultat."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous parvenez à traverser, couvert de votre propre sang. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": "et gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "cela n’a pas été facile, mais vous traversez enfin cet endroit sans dommage. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "cela n’a pas été facile, mais vous traversez enfin cet endroit sans dommage. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -66013,83 +66060,90 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-5 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "des heures durant, vous essayez de trouver une sortie, mais vous revenez toujours au même endroit. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Allez à l’entrée 13."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6-7 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– après des heures d’errance, vous trouvez enfin une sortie à ce labyrinthe enchanteur. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "des heures durant, vous essayez de trouver une sortie, mais vous revenez toujours au même endroit. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": ". Allez à l’entrée 13."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6-7 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– après des heures d’errance, vous trouvez enfin une sortie à ce labyrinthe enchanteur. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration. "
-                },
-                {
-                  "t": "text",
-                  "v": "8+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "certaines fontaines reflètent une vision de vous-même, vu de très haut. En vous basant sur cette image, vous parvenez à trouver une sortie. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Gagnez 1 pion Quête. Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "8+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "certaines fontaines reflètent une vision de vous-même, vu de très haut. En vous basant sur cette image, vous parvenez à trouver une sortie. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -66380,50 +66434,53 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "6 + ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6 + ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "quelque chose cloche ! ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 17."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "quelque chose cloche ! ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 17."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous vous débrouillez pas mal. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 36."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous vous débrouillez pas mal. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 36."
+                    }
+                  ]
                 }
               ]
             }
@@ -66637,110 +66694,112 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous êtes soudainement aspiré dans l’eau et réapparaissez plus loin, meurtri. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et gagne 3"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous vous retrouvez brusquement de l’autre côté de la fontaine. Que s’est-il passé ? Votre reflet dans l’eau hurle, mais vous n’entendez aucun son. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 3 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vous êtes soudainement aspiré dans l’eau et réapparaissez plus loin, meurtri. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": "et gagne 3"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "4-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous vous retrouvez brusquement de l’autre côté de la fontaine. Que s’est-il passé ? Votre reflet dans l’eau hurle, mais vous n’entendez aucun son. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 3 "
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous vous retrouvez à la sortie de ce labyrinthe de fontaines. Vous ne savez pas trop comment, mais vous vous en sortez bien. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous vous retrouvez à la sortie de ce labyrinthe de fontaines. Vous ne savez pas trop comment, mais vous vous en sortez bien. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -66879,83 +66938,76 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous esquivez les deux premières piques, mais la troisième vous érafle la jambe et vous déconcentre. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p148_c1_98.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous esquivez les deux premières piques, mais la troisième vous érafle la jambe et vous déconcentre. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à :"
-                }
-              ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p148_c1_98.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "calmement, vous vous placez de façon à éviter les piques.",
-                  "italic": true
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Une fois qu’elles s’arrêtent, vous prenez tout le temps nécessaire pour échapper à ce piège. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": " et 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "calmement, vous vous placez de façon à éviter les piques. Une fois qu’elles s’arrêtent, vous prenez tout le temps nécessaire pour échapper à ce piège. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": " et 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -67049,73 +67101,76 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous sautez et tombez dans le néant. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p148_c1_472.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous sautez et tombez dans le néant. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à :"
-                }
-              ]
-            },
-            {
-              "type": "dial",
-              "src": "/journal-assets/dials/dial_p148_c1_472.png",
-              "alt": "Combinaison de cadrans à déchiffrer"
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous effectuez un bond impressionnant et atterrissez de l’autre côté de l’abîme. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe perd 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": "et gagne 2 "
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous effectuez un bond impressionnant et atterrissez de l’autre côté de l’abîme. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe perd 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": "et gagne 2 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -67577,32 +67632,35 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-5 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 33."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– allez à l’entrée 33."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 57."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 57."
+                    }
+                  ]
                 }
               ]
             }
@@ -68269,59 +68327,62 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-4 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-4 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vous ne trouvez rien d’autre que cet art insolite et dérangeant. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 2"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "vous ne trouvez rien d’autre que cet art insolite et déran-vous ne trouvez rien d’autre que cet art insolite et déran geant. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 2"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "5+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "certaines statues tendent le bras dans une direction précise que vous décidez de suivre. Au bout d’un moment, vous finissez par trouver la sortie. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Gagnez 2 pions Quête. Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "5+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "certaines statues tendent le bras dans une direction précise que vous décidez de suivre. Au bout d’un moment, vous finissez par trouver la sortie. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Gagnez 2 pions Quête. Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -68386,96 +68447,103 @@ export const JOURNAL_DATA = {
               ]
             },
             {
-              "type": "paragraph",
-              "runs": [
+              "type": "choices",
+              "items": [
                 {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "vos vêtements s’accrochent aux filaments, qui émettent une vibration assourdissante. Ce son résonne dans votre esprit pendant des heures et vous donne des hallucinations terrifiantes. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 3"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "– "
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-6 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "malgré vos efforts, vous heurtez un des filaments. Il émet un son strident, mais s’arrête rapidement. ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Chaque membre du groupe gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": "vos vêtements s’accrochent aux filaments, qui émettent une vibration assourdissante. Ce son résonne dans votre esprit pendant des heures et vous donne des hallucinations terri-pendant des heures et vous donne des hallucinations terri fiantes. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 3"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration. "
-                },
-                {
-                  "t": "text",
-                  "v": "4-6 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "malgré vos efforts, vous heurtez un des filaments. Il émet un son strident, mais s’arrête rapidement. ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Chaque membre du groupe gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "7+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "cela vous prend pas mal de temps, mais vous traversez sans toucher un seul filament",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ". Chaque membre du groupe perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "energie",
-                  "label": "Énergie"
-                },
-                {
-                  "t": "text",
-                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "7+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "cela vous prend pas mal de temps, mais vous traversez sans toucher un seul filament",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Chaque membre du groupe perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "energie",
+                      "label": "Énergie"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                    }
+                  ]
                 }
               ]
             }
@@ -70006,47 +70074,49 @@ export const JOURNAL_DATA = {
           ]
         },
         {
-          "type": "paragraph",
-          "runs": [
+          "type": "choices",
+          "items": [
             {
-              "t": "text",
-              "v": "3 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "3 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– allez à l’entrée 230."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– allez à l’entrée 230."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "4 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "4 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– allez à l’entrée 247."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– allez à l’entrée 247."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "5 ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "– allez à l’entrée 270."
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "5 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– allez à l’entrée 270."
+                }
+              ]
             }
           ]
         },
@@ -70955,106 +71025,113 @@ export const JOURNAL_DATA = {
           ]
         },
         {
-          "type": "paragraph",
-          "runs": [
+          "type": "choices",
+          "items": [
             {
-              "t": "text",
-              "v": "0-1 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "0-1 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– "
+                },
+                {
+                  "t": "text",
+                  "v": "vous ne faites qu’attiser leur colère. ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Trouvez et résolvez la rencontre grise « "
+                },
+                {
+                  "t": "text",
+                  "v": "Foule Déchaînée ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "» (difficulté 4)."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– "
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "2-3 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– a"
+                },
+                {
+                  "t": "text",
+                  "v": "près avoir été tabassé, vous êtes expulsé du Cercle Lunaire. ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Chaque membre du groupe perd 2"
+                },
+                {
+                  "t": "icon",
+                  "id": "sante",
+                  "label": "Santé"
+                },
+                {
+                  "t": "text",
+                  "v": ". Déplacez votre groupe vers le lieu révélé relié au Cercle Lunaire doté du plus petit numéro."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "vous ne faites qu’attiser leur colère. ",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "Trouvez et résolvez la rencontre grise « "
-            },
-            {
-              "t": "text",
-              "v": "Foule Déchaînée ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "» (difficulté 4). "
-            },
-            {
-              "t": "text",
-              "v": "2-3 ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "– a"
-            },
-            {
-              "t": "text",
-              "v": "près avoir été tabassé, vous êtes expulsé du Cercle Lu-près avoir été tabassé, vous êtes expulsé du Cercle Lu naire. ",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "Chaque membre du groupe perd 2"
-            },
-            {
-              "t": "icon",
-              "id": "sante",
-              "label": "Santé"
-            },
-            {
-              "t": "text",
-              "v": ". Déplacez votre groupe vers le lieu révélé relié au Cercle Lunaire doté du plus petit numéro."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "4+ ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "– "
-            },
-            {
-              "t": "text",
-              "v": "vous êtes accueilli tel le fils prodigue. ",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "Si vous n’avez pas le statut « "
-            },
-            {
-              "t": "text",
-              "v": "Rédemption de Larve ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "», chaque personnage gagne 2 "
-            },
-            {
-              "t": "text",
-              "v": "Exp",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": ". Ensuite, gagnez ce statut. Fin de l’exploration."
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "4+ ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– "
+                },
+                {
+                  "t": "text",
+                  "v": "vous êtes accueilli tel le fils prodigue. ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Si vous n’avez pas le statut « "
+                },
+                {
+                  "t": "text",
+                  "v": "Rédemption de Larve ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "», chaque personnage gagne 2 "
+                },
+                {
+                  "t": "text",
+                  "v": "Exp",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": ". Ensuite, gagnez ce statut. Fin de l’exploration."
+                }
+              ]
             }
           ]
         }
@@ -72431,7 +72508,16 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "et lancez 1 dé en ajoutant votre et votre "
+                  "v": "et lancez 1 dé en ajoutant votre "
+                },
+                {
+                  "t": "icon",
+                  "id": "courage",
+                  "label": "Courage"
+                },
+                {
+                  "t": "text",
+                  "v": " et votre "
                 },
                 {
                   "t": "icon",
@@ -72441,45 +72527,50 @@ export const JOURNAL_DATA = {
                 {
                   "t": "text",
                   "v": "(en groupe, utilisez les valeurs les plus élevées) :"
+                }
+              ],
+              "subitems": [
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "1-3 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– rien ne se passe. Effectuez un autre choix."
+                    }
+                  ]
                 },
                 {
-                  "t": "icon",
-                  "id": "courage",
-                  "label": "Courage"
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "4-5 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– placez 1 pion Temps sur cette carte Lieu et effectuez un autre choix."
+                    }
+                  ]
                 },
                 {
-                  "t": "text",
-                  "v": " "
-                },
-                {
-                  "t": "text",
-                  "v": "1-3 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– rien ne se passe. Effectuez un autre choix. "
-                },
-                {
-                  "t": "text",
-                  "v": "4-5 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– placez 1 pion Temps sur cette carte Lieu et effectuez un autre choix. "
-                },
-                {
-                  "t": "text",
-                  "v": "6+ ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– placez 2 pions Temps sur cette carte Lieu et effectuez un autre choix."
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "6+ ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– placez 2 pions Temps sur cette carte Lieu et effectuez un autre choix."
+                    }
+                  ]
                 }
               ]
             },
@@ -73095,98 +73186,91 @@ export const JOURNAL_DATA = {
           ]
         },
         {
-          "type": "paragraph",
-          "runs": [
+          "type": "choices",
+          "items": [
             {
-              "t": "text",
-              "v": "0-3 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "0-3 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– "
+                },
+                {
+                  "t": "text",
+                  "v": "vous ne parvenez pas à les convaincre. ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Fin de l’exploration."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– "
-            },
-            {
-              "t": "text",
-              "v": "vous ne parvenez pas à les convaincre. ",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "Fin de l’exploration."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "4+ ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "– "
-            },
-            {
-              "t": "text",
-              "v": "vous les persuadez de partir s’installer ailleurs. Peut-être vont-ils mourir en chemin ou continuer à répandre la peste.",
-              "italic": true
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "Tout cela va probablement mal finir. ",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "Chaque membre du groupe gagne 1 "
-            },
-            {
-              "t": "text",
-              "v": "Exp ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "et 1"
-            },
-            {
-              "t": "icon",
-              "id": "terreur",
-              "label": "Terreur"
-            },
-            {
-              "t": "text",
-              "v": ". Gagnez la 4e partie du statut « "
-            },
-            {
-              "t": "text",
-              "v": "Main Secou",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "- ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "rable ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "». Fin de l’exploration."
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "4+ ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– "
+                },
+                {
+                  "t": "text",
+                  "v": "vous les persuadez de partir s’installer ailleurs. Peut-être vont-ils mourir en chemin ou continuer à répandre la peste. Tout cela va probablement mal finir. ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Chaque membre du groupe gagne 1 "
+                },
+                {
+                  "t": "text",
+                  "v": "Exp ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "et 1"
+                },
+                {
+                  "t": "icon",
+                  "id": "terreur",
+                  "label": "Terreur"
+                },
+                {
+                  "t": "text",
+                  "v": ". Gagnez la 4e partie du statut « "
+                },
+                {
+                  "t": "text",
+                  "v": "Main Secou",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "- ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "rable ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "». Fin de l’exploration."
+                }
+              ]
             }
           ]
         }
@@ -74061,32 +74145,35 @@ export const JOURNAL_DATA = {
           ]
         },
         {
-          "type": "paragraph",
-          "runs": [
+          "type": "choices",
+          "items": [
             {
-              "t": "text",
-              "v": "5-10 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "5-10 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– Allez à l’entrée 107."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– Allez à l’entrée 107."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "11+ ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "– allez à l’entrée 79."
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "11+ ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– allez à l’entrée 79."
+                }
+              ]
             }
           ]
         }
@@ -79146,48 +79233,46 @@ export const JOURNAL_DATA = {
                   "t": "text",
                   "v": "Allez à l’entrée 334."
                 }
-              ],
-              "subitems": [
+              ]
+            },
+            {
+              "runs": [
                 {
-                  "runs": [
-                    {
-                      "t": "text",
-                      "v": "Donnez-lui quelques conseils de survie ",
-                      "bold": true,
-                      "italic": true
-                    },
-                    {
-                      "t": "text",
-                      "v": "(perdez 1 "
-                    },
-                    {
-                      "t": "icon",
-                      "id": "energie",
-                      "label": "Énergie"
-                    },
-                    {
-                      "t": "text",
-                      "v": ") – "
-                    },
-                    {
-                      "t": "text",
-                      "v": "ce n’est pas une combattante émérite, mais elle a un but. ",
-                      "italic": true
-                    },
-                    {
-                      "t": "text",
-                      "v": "Gagnez la 1re partie du statut « "
-                    },
-                    {
-                      "t": "text",
-                      "v": "Cosuil ",
-                      "bold": true
-                    },
-                    {
-                      "t": "text",
-                      "v": "». Fin de l’exploration."
-                    }
-                  ]
+                  "t": "text",
+                  "v": "Donnez-lui quelques conseils de survie ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "(perdez 1 "
+                },
+                {
+                  "t": "icon",
+                  "id": "energie",
+                  "label": "Énergie"
+                },
+                {
+                  "t": "text",
+                  "v": ") – "
+                },
+                {
+                  "t": "text",
+                  "v": "ce n’est pas une combattante émérite, mais elle a un but. ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Gagnez la 1re partie du statut « "
+                },
+                {
+                  "t": "text",
+                  "v": "Cosuil ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "». Fin de l’exploration."
                 }
               ]
             }
@@ -80130,65 +80215,73 @@ export const JOURNAL_DATA = {
           ]
         },
         {
-          "type": "paragraph",
-          "runs": [
+          "type": "choices",
+          "items": [
             {
-              "t": "text",
-              "v": "1-6 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "1-6 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– Allez à l’entrée 107."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– Allez à l’entrée 107. "
-            },
-            {
-              "t": "text",
-              "v": "7+ ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "– si le lieu "
-            },
-            {
-              "t": "text",
-              "v": "135 ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "« "
-            },
-            {
-              "t": "text",
-              "v": "Bundorca ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "» contient un pion Quête, allez à l’entrée 220. Si le pion Quête se trouve sur le lieu "
-            },
-            {
-              "t": "text",
-              "v": "134 ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "« "
-            },
-            {
-              "t": "text",
-              "v": "Falfuar ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "», allez à l’entrée 306."
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "7+ ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– si le lieu "
+                },
+                {
+                  "t": "text",
+                  "v": "135 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "« "
+                },
+                {
+                  "t": "text",
+                  "v": "Bundorca ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "» contient un pion Quête, allez à l’entrée 220. Si le pion Quête se trouve sur le lieu "
+                },
+                {
+                  "t": "text",
+                  "v": "134 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "« "
+                },
+                {
+                  "t": "text",
+                  "v": "Falfuar ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "», allez à l’entrée 306."
+                }
+              ]
             }
           ]
         }
@@ -82872,190 +82965,192 @@ export const JOURNAL_DATA = {
           ]
         },
         {
-          "type": "paragraph",
-          "runs": [
+          "type": "choices",
+          "items": [
             {
-              "t": "text",
-              "v": "0-2 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "0-2 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "icon",
+                  "id": "sante",
+                  "label": "Santé"
+                },
+                {
+                  "t": "text",
+                  "v": "– "
+                },
+                {
+                  "t": "text",
+                  "v": "vous tentez de forger quelque chose, mais il n’y a manifestement pas assez de sang. ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Gagnez 1 pion Quête. Fin de l’exploration."
+                }
+              ]
             },
             {
-              "t": "icon",
-              "id": "sante",
-              "label": "Santé"
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "3-5 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "icon",
+                  "id": "sante",
+                  "label": "Santé"
+                },
+                {
+                  "t": "text",
+                  "v": "– "
+                },
+                {
+                  "t": "text",
+                  "v": "vous transformez votre propre sang en de magnifiques rubis. ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Chaque membre du groupe gagne 1"
+                },
+                {
+                  "t": "icon",
+                  "id": "terreur",
+                  "label": "Terreur"
+                },
+                {
+                  "t": "text",
+                  "v": ". Gagnez 6 "
+                },
+                {
+                  "t": "text",
+                  "v": "Rich",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": ". Ga- gnez 1 pion Quête. Fin de l’exploration."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– "
-            },
-            {
-              "t": "text",
-              "v": "vous tentez de forger quelque chose, mais il n’y a manifestement pas assez de sang. ",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "Gagnez 1 pion Quête. Fin de l’exploration."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "3-5 ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "icon",
-              "id": "sante",
-              "label": "Santé"
-            },
-            {
-              "t": "text",
-              "v": "– "
-            },
-            {
-              "t": "text",
-              "v": "vous transformez votre propre sang en de magnifiques rubis. ",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "Chaque membre du groupe gagne 1"
-            },
-            {
-              "t": "icon",
-              "id": "terreur",
-              "label": "Terreur"
-            },
-            {
-              "t": "text",
-              "v": ". Gagnez 6 "
-            },
-            {
-              "t": "text",
-              "v": "Rich",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": ". Ga- gnez 1 pion Quête. Fin de l’exploration."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "6+ ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "icon",
-              "id": "sante",
-              "label": "Santé"
-            },
-            {
-              "t": "text",
-              "v": "– "
-            },
-            {
-              "t": "text",
-              "v": "vous parvenez à forger quelque chose de spécial ! ",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "Gagnez 1 carte disponible parmi les suivantes : la carte Secret "
-            },
-            {
-              "t": "text",
-              "v": "39 ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "« "
-            },
-            {
-              "t": "text",
-              "v": "Anneau Rampant ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "», la carte Secret "
-            },
-            {
-              "t": "text",
-              "v": "44 ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "« "
-            },
-            {
-              "t": "text",
-              "v": "Babiole des Précurseurs ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "», la carte Objet « "
-            },
-            {
-              "t": "text",
-              "v": "Épée Runique ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "», la carte Objet « "
-            },
-            {
-              "t": "text",
-              "v": "Armure de Maître ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "» ou 8 "
-            },
-            {
-              "t": "text",
-              "v": "Rich",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": ". Ensuite, chaque membre du groupe gagne 1 "
-            },
-            {
-              "t": "icon",
-              "id": "terreur",
-              "label": "Terreur"
-            },
-            {
-              "t": "text",
-              "v": "et 1 "
-            },
-            {
-              "t": "text",
-              "v": "Exp",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "6+ ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "icon",
+                  "id": "sante",
+                  "label": "Santé"
+                },
+                {
+                  "t": "text",
+                  "v": "– "
+                },
+                {
+                  "t": "text",
+                  "v": "vous parvenez à forger quelque chose de spécial ! ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Gagnez 1 carte disponible parmi les suivantes : la carte Secret "
+                },
+                {
+                  "t": "text",
+                  "v": "39 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "« "
+                },
+                {
+                  "t": "text",
+                  "v": "Anneau Rampant ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "», la carte Secret "
+                },
+                {
+                  "t": "text",
+                  "v": "44 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "« "
+                },
+                {
+                  "t": "text",
+                  "v": "Babiole des Précurseurs ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "», la carte Objet « "
+                },
+                {
+                  "t": "text",
+                  "v": "Épée Runique ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "», la carte Objet « "
+                },
+                {
+                  "t": "text",
+                  "v": "Armure de Maître ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "» ou 8 "
+                },
+                {
+                  "t": "text",
+                  "v": "Rich",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": ". Ensuite, chaque membre du groupe gagne 1 "
+                },
+                {
+                  "t": "icon",
+                  "id": "terreur",
+                  "label": "Terreur"
+                },
+                {
+                  "t": "text",
+                  "v": "et 1 "
+                },
+                {
+                  "t": "text",
+                  "v": "Exp",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                }
+              ]
             }
           ]
         }
@@ -83437,80 +83532,83 @@ export const JOURNAL_DATA = {
           ]
         },
         {
-          "type": "paragraph",
-          "runs": [
+          "type": "choices",
+          "items": [
             {
-              "t": "text",
-              "v": "Graal – ",
-              "bold": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "Graal – ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "cet endroit est incroyable. Vous passez un moment à tout réparer et restaurer des capacités extraordinaires de ce lieu. ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Chaque membre du groupe gagne 1"
+                },
+                {
+                  "t": "icon",
+                  "id": "sante",
+                  "label": "Santé"
+                },
+                {
+                  "t": "text",
+                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "cet endroit est incroyable. Vous passez un moment à tout réparer et restaurer des capacités extraordinaires de ce lieu. ",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "Chaque membre du groupe gagne 1"
-            },
-            {
-              "t": "icon",
-              "id": "sante",
-              "label": "Santé"
-            },
-            {
-              "t": "text",
-              "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "Crâne ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "– "
-            },
-            {
-              "t": "text",
-              "v": "l’endroit s’effondre brusquement. Le globe aqueux chute au sol. Les bâtiments s’écroulent. Pire encore, vos vieilles blessures se rouvrent, la fatigue vous gagne et vos provisions se gâtent. ",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "Chaque membre du groupe perd 2"
-            },
-            {
-              "t": "icon",
-              "id": "sante",
-              "label": "Santé"
-            },
-            {
-              "t": "text",
-              "v": "et gagne 2"
-            },
-            {
-              "t": "icon",
-              "id": "terreur",
-              "label": "Terreur"
-            },
-            {
-              "t": "text",
-              "v": ". Perdez 1 "
-            },
-            {
-              "t": "text",
-              "v": "Nour ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "par membre du groupe. Gagnez 1 pion Quête. Fin de l’exploration."
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "Crâne ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "– "
+                },
+                {
+                  "t": "text",
+                  "v": "l’endroit s’effondre brusquement. Le globe aqueux chute au sol. Les bâtiments s’écroulent. Pire encore, vos vieilles blessures se rouvrent, la fatigue vous gagne et vos provisions se gâtent. ",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "Chaque membre du groupe perd 2"
+                },
+                {
+                  "t": "icon",
+                  "id": "sante",
+                  "label": "Santé"
+                },
+                {
+                  "t": "text",
+                  "v": "et gagne 2"
+                },
+                {
+                  "t": "icon",
+                  "id": "terreur",
+                  "label": "Terreur"
+                },
+                {
+                  "t": "text",
+                  "v": ". Perdez 1 "
+                },
+                {
+                  "t": "text",
+                  "v": "Nour ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "par membre du groupe. Gagnez 1 pion Quête. Fin de l’exploration."
+                }
+              ]
             }
           ]
         }
@@ -87013,7 +87111,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Agravain vous traite de lâche et fonce au com-Agravain vous traite de lâche et fonce au com bat, seul. ",
+                  "v": "Agravain vous traite de lâche et fonce au combat, seul. ",
                   "italic": true
                 },
                 {
@@ -87536,89 +87634,90 @@ export const JOURNAL_DATA = {
           ]
         },
         {
-          "type": "paragraph",
-          "runs": [
+          "type": "choices",
+          "items": [
             {
-              "t": "text",
-              "v": "1-2 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "1-2 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– rien ne se passe."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– rien ne se passe."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "3 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "3 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– gagnez la 1re partie du statut « "
+                },
+                {
+                  "t": "text",
+                  "v": "Escalade ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "»."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– gagnez la 1re partie du statut « "
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "4 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– gagnez la 2e partie du statut « "
+                },
+                {
+                  "t": "text",
+                  "v": "Escalade ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "»."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "Escalade ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "»."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "4",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "– gagnez la 2e partie du statut « "
-            },
-            {
-              "t": "text",
-              "v": "Escalade ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "»."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "5+ ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "– gagnez la 3e partie du statut « "
-            },
-            {
-              "t": "text",
-              "v": "Escalade ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "»."
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "5+ ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– gagnez la 3e partie du statut « "
+                },
+                {
+                  "t": "text",
+                  "v": "Escalade ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "»."
+                }
+              ]
             }
           ]
         },
@@ -87927,89 +88026,90 @@ export const JOURNAL_DATA = {
           ]
         },
         {
-          "type": "paragraph",
-          "runs": [
+          "type": "choices",
+          "items": [
             {
-              "t": "text",
-              "v": "1-2 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "1-2 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– gagnez 1 point."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– gagnez 1 point."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "3 ",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "3 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– gagnez 2 points."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "– gagnez 2 points."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "4-5",
-              "bold": true,
-              "italic": true
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "4-5 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– perdez 1 point."
+                }
+              ]
             },
             {
-              "t": "text",
-              "v": "- perdez 1 point."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "6 ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "– gagnez 1 ressource ("
-            },
-            {
-              "t": "text",
-              "v": "Nour",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": ", "
-            },
-            {
-              "t": "text",
-              "v": "Rich ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "ou "
-            },
-            {
-              "t": "text",
-              "v": "Mag",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": ") de votre choix."
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "6 ",
+                  "bold": true,
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "– gagnez 1 ressource ("
+                },
+                {
+                  "t": "text",
+                  "v": "Nour",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": ", "
+                },
+                {
+                  "t": "text",
+                  "v": "Rich ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "ou "
+                },
+                {
+                  "t": "text",
+                  "v": "Mag",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": ") de votre choix."
+                }
+              ]
             }
           ]
         },
@@ -90299,51 +90399,49 @@ export const JOURNAL_DATA = {
                   "t": "text",
                   "v": ". Fin de l’exploration."
                 }
-              ],
-              "subitems": [
+              ]
+            },
+            {
+              "runs": [
                 {
-                  "runs": [
-                    {
-                      "t": "text",
-                      "v": "Méditez devant l’artéfact ",
-                      "bold": true
-                    },
-                    {
-                      "t": "text",
-                      "v": "– chaque membre du groupe gagne 2 "
-                    },
-                    {
-                      "t": "icon",
-                      "id": "sante",
-                      "label": "Santé"
-                    },
-                    {
-                      "t": "text",
-                      "v": "et perd 2 "
-                    },
-                    {
-                      "t": "icon",
-                      "id": "terreur",
-                      "label": "Terreur"
-                    },
-                    {
-                      "t": "text",
-                      "v": ". Fin de l’exploration."
-                    }
-                  ]
+                  "t": "text",
+                  "v": "Méditez devant l’artéfact ",
+                  "bold": true
                 },
                 {
-                  "runs": [
-                    {
-                      "t": "text",
-                      "v": "Partez ",
-                      "bold": true
-                    },
-                    {
-                      "t": "text",
-                      "v": "– fin de l’exploration."
-                    }
-                  ]
+                  "t": "text",
+                  "v": "– chaque membre du groupe gagne 2 "
+                },
+                {
+                  "t": "icon",
+                  "id": "sante",
+                  "label": "Santé"
+                },
+                {
+                  "t": "text",
+                  "v": "et perd 2 "
+                },
+                {
+                  "t": "icon",
+                  "id": "terreur",
+                  "label": "Terreur"
+                },
+                {
+                  "t": "text",
+                  "v": ". Fin de l’exploration."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "Partez ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "– fin de l’exploration."
                 }
               ]
             }

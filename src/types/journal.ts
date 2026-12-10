@@ -51,9 +51,14 @@ export interface TableBlock {
   };
 }
 
+export interface ChoiceSubitem {
+  runs: TextRun[];
+  dial?: DialBlock;
+}
+
 export interface ChoiceItem {
   runs: TextRun[];
-  subitems?: Array<{ runs: TextRun[] }>;
+  subitems?: ChoiceSubitem[];
   dial?: DialBlock;
 }
 

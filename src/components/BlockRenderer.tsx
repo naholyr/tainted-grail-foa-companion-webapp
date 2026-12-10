@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { ArrowRight, Check, Dices, Maximize2, RotateCcw, X } from 'lucide-react';
 import { JOURNAL_DATA } from '../data/journalData.js';
-import type { ChoiceItem, DialBlock, JournalBlock, NavTarget, TableBlock } from '../types/journal';
+import type {
+  ChoiceItem,
+  ChoiceSubitem,
+  DialBlock,
+  JournalBlock,
+  NavTarget,
+  TableBlock,
+} from '../types/journal';
 import { assetUrl } from '../utils/assetUrl';
 import { extractStatusMentions, parseRunsWithLinks } from '../utils/textParser';
 import { RichRunText } from './RichRunText';
@@ -318,6 +325,92 @@ function StatusHints({
   );
 }
 
+function SubChoiceRow({
+  sub,
+  context,
+  checkedStatuses,
+  onNavigate,
+  onFinishExploration,
+  onSetStatusParts,
+}: {
+  sub: ChoiceSubitem;
+  context: { kind: 'location'; locationId: string } | { kind: 'secret'; secretId: string };
+  checkedStatuses: Record<string, number[]>;
+  onNavigate: (target: NavTarget) => void;
+  onFinishExploration: () => void;
+  onSetStatusParts: (name: string, parts: number[], add: boolean) => void;
+}) {
+  const { primaryTarget, isEndOfExploration } = parseRunsWithLinks(sub.runs, context);
+  const mentions = extractStatusMentions(sub.runs, checkedStatuses);
+  const hasFailedCondition = mentions.some((m) => m.satisfied === false);
+  const clickable = Boolean(primaryTarget || isEndOfExploration);
+
+  const handleAction = () => {
+    if (primaryTarget) {
+      onNavigate(primaryTarget);
+    } else if (isEndOfExploration) {
+      onFinishExploration();
+    }
+  };
+
+  const handleRowClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    if (!clickable) return;
+    if ((e.target as HTMLElement).closest('button, input, a, form, select, textarea')) return;
+    handleAction();
+  };
+
+  return (
+    <li
+      className={`rounded-md border transition-colors duration-150 ${
+        hasFailedCondition
+          ? 'border-white/8 bg-[#121419] opacity-75'
+          : clickable
+            ? 'border-white/10 bg-[#14161b] hover:border-[#d4a359]/45'
+            : 'border-white/8 bg-[#14161b]/70'
+      }`}
+    >
+      <div
+        onClick={handleRowClick}
+        className={`px-3.5 py-2.5 flex items-start justify-between gap-3 ${
+          clickable ? 'cursor-pointer group/sub' : ''
+        }`}
+      >
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="text-[15px] leading-[1.6] text-[#dfd8cc]">
+            <RichRunText runs={sub.runs} context={context} onNavigate={onNavigate} />
+          </div>
+          <StatusHints mentions={mentions} onSetStatusParts={onSetStatusParts} />
+          {sub.dial && <DialWidget block={sub.dial} onNavigate={onNavigate} />}
+        </div>
+
+        {clickable && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleAction();
+            }}
+            className="shrink-0 mt-0.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-white/15 bg-[#1f2229] text-xs font-medium text-[#e2b874] group-hover/sub:border-[#d4a359] group-hover/sub:bg-[#d4a359] group-hover/sub:text-[#14161a] transition-colors duration-150 whitespace-nowrap cursor-pointer"
+          >
+            {primaryTarget ? (
+              <>
+                <span>Choisir</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </>
+            ) : (
+              <>
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Terminer</span>
+              </>
+            )}
+          </button>
+        )}
+      </div>
+    </li>
+  );
+}
+
 function ChoiceRow({
   item,
   context,
@@ -337,6 +430,13 @@ function ChoiceRow({
   const mentions = extractStatusMentions(item.runs, checkedStatuses);
   const hasFailedCondition = mentions.some((m) => m.satisfied === false);
 
+  const hasActionableSubitems = Boolean(
+    item.subitems?.some((sub) => {
+      const parsed = parseRunsWithLinks(sub.runs, context);
+      return Boolean(parsed.primaryTarget || parsed.isEndOfExploration || sub.dial);
+    })
+  );
+
   const handleAction = () => {
     if (primaryTarget) {
       onNavigate(primaryTarget);
@@ -345,7 +445,7 @@ function ChoiceRow({
     }
   };
 
-  const clickable = Boolean(primaryTarget || isEndOfExploration);
+  const clickable = Boolean((primaryTarget || isEndOfExploration) && !hasActionableSubitems);
 
   const handleRowClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!clickable) return;
@@ -358,7 +458,9 @@ function ChoiceRow({
       className={`rounded-lg border transition-colors duration-150 ${
         hasFailedCondition
           ? 'border-white/8 bg-[#15171c] opacity-75'
-          : 'border-white/12 bg-[#181b21] hover:border-[#d4a359]/45'
+          : clickable
+            ? 'border-white/12 bg-[#181b21] hover:border-[#d4a359]/45'
+            : 'border-white/12 bg-[#181b21]'
       }`}
     >
       <div
@@ -375,11 +477,17 @@ function ChoiceRow({
           <StatusHints mentions={mentions} onSetStatusParts={onSetStatusParts} />
 
           {item.subitems && item.subitems.length > 0 && (
-            <ul className="mt-2.5 pl-4 space-y-2 border-t border-white/8 pt-2.5">
+            <ul className="mt-3 space-y-2 list-none p-0">
               {item.subitems.map((sub, si) => (
-                <li key={si} className="text-[15px] leading-[1.6] text-[#d7d0c4]">
-                  <RichRunText runs={sub.runs} context={context} onNavigate={onNavigate} />
-                </li>
+                <SubChoiceRow
+                  key={si}
+                  sub={sub}
+                  context={context}
+                  checkedStatuses={checkedStatuses}
+                  onNavigate={onNavigate}
+                  onFinishExploration={onFinishExploration}
+                  onSetStatusParts={onSetStatusParts}
+                />
               ))}
             </ul>
           )}

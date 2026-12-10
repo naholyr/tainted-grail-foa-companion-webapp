@@ -66,6 +66,7 @@ interface RawMatch {
   start: number;
   end: number;
   target: NavTarget;
+  isEntryAction?: boolean;
 }
 
 export function parseRunsWithLinks(
@@ -95,7 +96,7 @@ export function parseRunsWithLinks(
     const entryId = m[1];
     const locId = m[2] || m[3];
     if (locId && JOURNAL_DATA.locations[locId] && !occupy(start, end)) {
-      matches.push({ start, end, target: { kind: 'location', locationId: locId, sectionId: entryId } });
+      matches.push({ start, end, target: { kind: 'location', locationId: locId, sectionId: entryId }, isEntryAction: true });
     }
   }
 
@@ -105,7 +106,7 @@ export function parseRunsWithLinks(
     const start = m.index ?? 0;
     const end = start + m[0].length;
     if (!occupy(start, end)) {
-      matches.push({ start, end, target: { kind: 'secret', secretId: m[1] } });
+      matches.push({ start, end, target: { kind: 'secret', secretId: m[1] }, isEntryAction: true });
     }
   }
 
@@ -115,7 +116,7 @@ export function parseRunsWithLinks(
     const start = m.index ?? 0;
     const end = start + m[0].length;
     if (!occupy(start, end)) {
-      matches.push({ start, end, target: resolveEntryTarget(m[1], context) });
+      matches.push({ start, end, target: resolveEntryTarget(m[1], context), isEntryAction: true });
     }
   }
 
@@ -169,7 +170,14 @@ export function parseRunsWithLinks(
   }
 
   const isEndOfExploration = /fin\s+de\s+l[’']exploration/i.test(fullText);
-  const primaryTarget = matches.length === 1 ? matches[0].target : matches.length > 1 ? matches[matches.length - 1].target : null;
+  const entryActionMatches = matches.filter((m) => m.isEntryAction);
+  const candidateMatches = entryActionMatches.length > 0 ? entryActionMatches : matches;
+  const targetKey = (t: NavTarget) =>
+    t.kind === 'secret' ? `s:${t.secretId}` : `l:${t.locationId}:${t.sectionId ?? ''}`;
+  const uniqueTargets = Array.from(
+    new Map(candidateMatches.map((m) => [targetKey(m.target), m.target])).values()
+  );
+  const primaryTarget = uniqueTargets.length === 1 ? uniqueTargets[0] : null;
 
   return { segments, primaryTarget, isEndOfExploration };
 }
