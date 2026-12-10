@@ -1,0 +1,6 @@
+{
+  "name": "Chroniques d’Avalon — Compagnon d’Exploration",
+  "description": "Compagnon interactif personnel pour l’exploration des lieux, secrets, énigmes à cadrans, statuts et notes de campagne du journal d’exploration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
