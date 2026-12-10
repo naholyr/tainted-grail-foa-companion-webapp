@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="menhir-glow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#e2b874" stop-opacity="0.45" />
+      <stop offset="65%" stop-color="#d4a359" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#14161b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="stone-lit" x1="20" y1="8" x2="40" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b8b0a4" />
+      <stop offset="55%" stop-color="#8b8378" />
+      <stop offset="100%" stop-color="#5e5850" />
+    </linearGradient>
+    <linearGradient id="stone-shade" x1="34" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#706960" />
+      <stop offset="100%" stop-color="#3c3832" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dark obsidian badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#14161b" stroke="#d4a359" stroke-opacity="0.4" stroke-width="2" />
+
+  <!-- Lit Menhir aura -->
+  <circle cx="32" cy="28" r="24" fill="url(#menhir-glow)" />
+
+  <!-- Ground mound -->
+  <path d="M10 53C18 49 46 49 54 53L54 56C46 54 18 54 10 56Z" fill="#2a2e35" />
+
+  <!-- Menhir main monolith (lit left & front) -->
+  <path d="M22 52L24 22L28 11L35 9L40 16L43 52Z" fill="url(#stone-lit)" />
+
+  <!-- Menhir shaded right facet -->
+  <path d="M35 9L40 16L43 52L36 52L36 22Z" fill="url(#stone-shade)" />
+
+  <!-- Chiseled edge highlight -->
+  <path d="M28 11L35 9L36 22L36 52" stroke="#d8d1c5" stroke-opacity="0.35" stroke-width="1" />
+
+  <!-- Glowing carved Menhir sigil (Arthurian ring + vertical axis) -->
+  <circle cx="31.5" cy="28" r="5.5" stroke="#f6d9a3" stroke-width="2.2" />
+  <circle cx="31.5" cy="28" r="1.8" fill="#f6d9a3" />
+  <path d="M31.5 18.5V22.5M31.5 33.5V41" stroke="#e2b874" stroke-width="2" stroke-linecap="round" />
+  <path d="M26 28H23.5M39.5 28H37" stroke="#e2b874" stroke-width="1.8" stroke-linecap="round" />
+</svg>
