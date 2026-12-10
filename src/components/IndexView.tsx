@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { JOURNAL_DATA } from '../data/journalData.js';
 import type { NavTarget } from '../types/journal';
+import { assetUrl } from '../utils/assetUrl';
 import { normalizeLocationInitialTarget } from '../utils/textParser';
 
 interface IndexViewProps {
@@ -38,7 +39,7 @@ export function IndexView({ discoveredLocations, onNavigate }: IndexViewProps) {
               >
                 <div className="w-24 shrink-0 bg-[#121418] border-r border-white/10 overflow-hidden">
                   <img
-                    src={loc.bannerSrc}
+                    src={assetUrl(loc.bannerSrc)}
                     alt={loc.name}
                     referrerPolicy="no-referrer"
                     loading="lazy"

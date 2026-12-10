@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Check, Dices, Maximize2, RotateCcw, X } from 'lucide-react';
 import { JOURNAL_DATA } from '../data/journalData.js';
 import type { ChoiceItem, DialBlock, JournalBlock, NavTarget, TableBlock } from '../types/journal';
+import { assetUrl } from '../utils/assetUrl';
 import { extractStatusMentions, parseRunsWithLinks } from '../utils/textParser';
 import { RichRunText } from './RichRunText';
 
@@ -48,7 +49,7 @@ function DialWidget({
     >
       <div className="bg-[#efe6d6] rounded-md border border-black/15 p-3 flex justify-center">
         <img
-          src={block.src}
+          src={assetUrl(block.src)}
           alt={block.alt}
           referrerPolicy="no-referrer"
           className="max-w-full h-auto max-h-44 object-contain"
@@ -94,7 +95,7 @@ function EncounterCard({ src }: { src: string }) {
     <div className="my-4">
       <div className="inline-block max-w-sm rounded-lg border border-white/15 bg-[#efe6d6] p-2.5">
         <img
-          src={src}
+          src={assetUrl(src)}
           alt="Carte Rencontre"
           referrerPolicy="no-referrer"
           className="w-full h-auto rounded-sm block"
@@ -133,7 +134,7 @@ function EncounterCard({ src }: { src: string }) {
               <X className="w-4 h-4" />
             </button>
             <img
-              src={src}
+              src={assetUrl(src)}
               alt="Carte Rencontre agrandie"
               referrerPolicy="no-referrer"
               className="w-full h-auto rounded-sm block"

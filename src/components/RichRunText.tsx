@@ -1,6 +1,7 @@
 import React from 'react';
 import { JOURNAL_DATA } from '../data/journalData.js';
 import type { NavTarget, TextRun } from '../types/journal';
+import { assetUrl } from '../utils/assetUrl';
 import { parseRunsWithLinks } from '../utils/textParser';
 
 export function InlineIcon({ id, label }: { id: string; label?: string }) {
@@ -11,7 +12,7 @@ export function InlineIcon({ id, label }: { id: string; label?: string }) {
   if (def.kind === 'img') {
     return (
       <img
-        src={def.src}
+        src={assetUrl(def.src)}
         alt={def.label}
         title={def.label}
         referrerPolicy="no-referrer"

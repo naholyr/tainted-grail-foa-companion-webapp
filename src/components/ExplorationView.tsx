@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, Eye, EyeOff, Plus, RotateCcw } from 'lucide-react';
 import { JOURNAL_DATA } from '../data/journalData.js';
 import type { NavTarget, PlayerNote, SpecialBox } from '../types/journal';
+import { assetUrl } from '../utils/assetUrl';
 import { normalizeLocationInitialTarget } from '../utils/textParser';
 import { BlockRenderer } from './BlockRenderer';
 
@@ -335,7 +336,7 @@ export function ExplorationView({
                 <div className={`shrink-0 overflow-hidden rounded-md border border-white/12 bg-[#121418] ${loc.id === '199' ? 'w-full sm:w-64' : 'w-44 sm:w-48'}`}>
                   {!bannerError ? (
                     <img
-                      src={loc.bannerSrc}
+                      src={assetUrl(loc.bannerSrc)}
                       alt={`${loc.id} — ${loc.name}`}
                       referrerPolicy="no-referrer"
                       onError={() => setBannerError(true)}
