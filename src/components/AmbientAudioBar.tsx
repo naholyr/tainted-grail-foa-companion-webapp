@@ -649,10 +649,10 @@ export function AmbientAudioBar() {
       {/* Expandable Playlist Drawer */}
       {drawerOpen && (
         <div className="sticky bottom-[52px] z-30 pointer-events-none">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex justify-end">
+          <div className="max-w-6xl mx-auto px-3 sm:px-6 flex justify-end">
             <section
               aria-label="Liste de lecture d’ambiance"
-              className="pointer-events-auto w-full max-w-lg max-h-[75vh] flex flex-col rounded-t-lg border border-b-0 border-white/15 bg-[#181b21] shadow-2xl overflow-hidden"
+              className="pointer-events-auto w-full max-h-[75vh] flex flex-col rounded-t-lg border border-b-0 border-white/15 bg-[#181b21] shadow-2xl overflow-hidden"
             >
               <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-4 shrink-0">
                 <div className="min-w-0">
@@ -696,17 +696,17 @@ export function AmbientAudioBar() {
                               : 'border-white/10 bg-[#111317]/70 hover:border-white/25 hover:bg-white/4'
                           }`}
                         >
-                          <div className="min-w-0 flex-1">
-                            <div
-                              className={`text-xs font-medium truncate ${
+                          <div className="min-w-0 flex-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                            <span
+                              className={`text-xs font-medium ${
                                 selected ? 'text-[#e2b874]' : 'text-[#ede7dc]'
                               }`}
                             >
                               {preset.label}
-                            </div>
-                            <div className="text-[11px] text-[#9c9489] truncate">
+                            </span>
+                            <span className="text-[11px] text-[#9c9489]">
                               {preset.subtitle}
-                            </div>
+                            </span>
                           </div>
                           {selected && (
                             <Check className="w-3.5 h-3.5 text-[#e2b874] shrink-0" />
