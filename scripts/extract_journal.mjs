@@ -310,10 +310,16 @@ async function analyzePage(p) {
     }
     else if (fn === pdfjsLib.OPS.paintImageXObject) {
       const name = args[0];
-      const w = Math.hypot(ctm[0], ctm[1]);
-      const h = Math.hypot(ctm[2], ctm[3]);
-      const x = ctm[4];
-      const y = vp.height - ctm[5] - h;
+      const pts = [[0,0],[1,0],[0,1],[1,1]].map(([u,v]) => [
+        ctm[0]*u + ctm[2]*v + ctm[4],
+        vp.height - (ctm[1]*u + ctm[3]*v + ctm[5])
+      ]);
+      const xs = pts.map(p => p[0]);
+      const ys = pts.map(p => p[1]);
+      const x = Math.min(...xs);
+      const y = Math.min(...ys);
+      const w = Math.max(...xs) - x;
+      const h = Math.max(...ys) - y;
       if (w > 580 && h > 780) continue; // full page bg
       // Encounter right-bar marker
       if (x >= 578 && x <= 590 && w >= 16 && w <= 26 && h >= 240 && h <= 260) {
@@ -551,41 +557,53 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
     const pi = pageInfoMap.get(l._page);
     if (!pi) return null;
     const col = l.col;
-    const xMin = col === 0 ? 40 : 292;
-    const xMax = col === 0 ? 312 : 578;
-    // Find next text line in same col on same page
     const sameColLines = l._allColLines;
     const myIdx = sameColLines.indexOf(l);
     const nextLine = myIdx >= 0 ? sameColLines.slice(myIdx + 1).find(x => x.rawTextNoIcons.length > 0) : null;
     const yStart = l.y + 3;
     const yEnd = nextLine ? nextLine.y - 3 : 805;
-    if (yEnd - yStart < 35) return null;
 
-    // Find images in this band (must have graphic width >= 25 to avoid stray bullets)
-    let minX = 999, minY = 999, maxX = -999, maxY = -999, found = false;
-    for (const im of pi.rawImages) {
-      if (im.w > 400 || im.h > 400 || im.w < 3 || im.h < 3) continue;
-      if (im.x >= xMin && (im.x + im.w) <= xMax && im.y >= yStart && (im.y + im.h) <= yEnd) {
+    function findDialBand(targetPi, targetCol, bandYMin, bandYMax) {
+      if (!targetPi || bandYMax - bandYMin < 35) return null;
+      const xMin = targetCol === 0 ? 35 : 285;
+      const xMax = targetCol === 0 ? 360 : 595;
+      const candidates = targetPi.rawImages.filter(im =>
+        im.h >= 60 && im.h <= 125 && im.w >= 60 && im.w <= 300 &&
+        im.x >= xMin && (im.x + im.w) <= xMax &&
+        im.y >= bandYMin && (im.y + im.h) <= bandYMax
+      );
+      if (candidates.length === 0) return null;
+      // Pick the topmost horizontal row of dial-cup images
+      candidates.sort((a, b) => a.y - b.y || a.x - b.x);
+      const anchorY = candidates[0].y;
+      const row = candidates.filter(im => Math.abs(im.y - anchorY) <= 15);
+      let minX = 999, minY = 999, maxX = -999, maxY = -999;
+      for (const im of row) {
         minX = Math.min(minX, im.x); minY = Math.min(minY, im.y);
         maxX = Math.max(maxX, im.x + im.w); maxY = Math.max(maxY, im.y + im.h);
-        found = true;
+      }
+      return {
+        pageNum: targetPi.pageNum,
+        vpHeight: targetPi.vp.height,
+        minX: Math.max(35, minX - 6),
+        minY: Math.max(bandYMin, minY - 4),
+        maxX: Math.min(595, maxX + 6),
+        maxY: Math.min(bandYMax, maxY + 4),
+      };
+    }
+
+    let band = findDialBand(pi, col, yStart, yEnd);
+    if (!band && yEnd - yStart < 95) {
+      // Dial wrapped to top of next column or next page
+      if (col === 0) {
+        band = findDialBand(pi, 1, 25, 165);
+      } else {
+        band = findDialBand(pageInfoMap.get(l._page + 1), 0, 25, 165);
       }
     }
-    if (!found && yEnd - yStart < 55) return null;
-    if (!found) {
-      minX = col === 0 ? 54 : 312;
-      maxX = col === 0 ? 304 : 566;
-      minY = yStart + 2;
-      maxY = Math.min(yEnd - 2, yStart + 95);
-    } else {
-      minX = Math.max(38, minX - 6);
-      minY = Math.max(yStart, minY - 4);
-      maxX = Math.min(580, maxX + 6);
-      maxY = Math.min(yEnd, maxY + 4);
-    }
-    if (maxY - minY < 32 || maxX - minX < 50) return null;
+    if (!band || band.maxY - band.minY < 32 || band.maxX - band.minX < 50) return null;
     const fname = `dial_p${pi.pageNum}_c${col}_${Math.round(l.y)}.png`;
-    cropPagePng(pi.pageNum, { x1: minX, y1: minY, x2: maxX, y2: maxY }, pi.vp.height, path.join(OUT_ASSETS, 'dials', fname));
+    cropPagePng(band.pageNum, { x1: band.minX, y1: band.minY, x2: band.maxX, y2: band.maxY }, band.vpHeight, path.join(OUT_ASSETS, 'dials', fname));
     return { type: 'dial', src: `/journal-assets/dials/${fname}`, alt: 'Combinaison de cadrans à déchiffrer' };
   }
 

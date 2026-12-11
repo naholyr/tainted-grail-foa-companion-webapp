@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, BookOpen, Eye, EyeOff, Plus, RotateCcw } from 'lucide-react';
+import { ArrowRight, BookOpen, Eye, EyeOff, Plus } from 'lucide-react';
 import { JOURNAL_DATA } from '../data/journalData.js';
 import type { NavTarget, PlayerNote, SpecialBox } from '../types/journal';
 import { assetUrl } from '../utils/assetUrl';
@@ -130,8 +130,11 @@ function MenhirDrawer({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="rounded-lg border border-white/12 bg-[#16181d] overflow-hidden">
-      <div className="px-4 py-3.5 flex items-center justify-between gap-4">
+    <div className="rounded-lg border border-white/12 bg-[#16181d] hover:border-[#d4a359]/45 transition-colors duration-150 overflow-hidden">
+      <div
+        onClick={() => setOpen((v) => !v)}
+        className="px-4 py-3.5 flex items-center justify-between gap-4 cursor-pointer group"
+      >
         <div className="min-w-0">
           <h4 className="font-display text-sm font-semibold text-[#ede7dc] tracking-wide">
             Menhir local
@@ -142,8 +145,12 @@ function MenhirDrawer({
         </div>
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-white/15 bg-[#1f2229] text-xs font-medium text-[#e2b874] hover:border-[#d4a359] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          aria-expanded={open}
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen((v) => !v);
+          }}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-white/15 bg-[#1f2229] text-xs font-medium text-[#e2b874] group-hover:border-[#d4a359] group-hover:bg-[#d4a359] group-hover:text-[#14161a] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
         >
           {open ? (
             <>
@@ -274,19 +281,6 @@ export function ExplorationView({
 
   return (
     <div className="space-y-6">
-      {loc && current?.kind === 'location' && current.sectionId && (
-        <div className="flex items-center justify-end pb-4 border-b border-white/10">
-          <button
-            type="button"
-            onClick={() => onNavigate(normalizeLocationInitialTarget(loc.id))}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-white/12 bg-[#181b21] text-xs font-medium text-[#d4a359] hover:border-[#d4a359]/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Début du lieu {loc.id}</span>
-          </button>
-        </div>
-      )}
-
       {/* Main 2-column reading + field notes grid */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8 items-start">
         {/* Primary Exploration Reader */}

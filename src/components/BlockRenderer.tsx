@@ -277,7 +277,11 @@ function StatusHints({
   return (
     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
       {mentions.map((m, idx) => {
-        const partLabel = m.parts.length > 0 ? ` (partie ${m.parts.join(', ')})` : '';
+        const partLabel = m.detail
+          ? ` (${m.detail})`
+          : m.parts.length > 0
+            ? ` (partie ${m.parts.join(', ')})`
+            : '';
         if (m.mode === 'gain') {
           const partsToAdd = m.parts.length > 0 ? m.parts : [1];
           return (

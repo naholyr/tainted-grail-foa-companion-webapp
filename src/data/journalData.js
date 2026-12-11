@@ -26809,7 +26809,12 @@ export const JOURNAL_DATA = {
                       "t": "text",
                       "v": ") – allez à :"
                     }
-                  ]
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p62_c1_98.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 },
                 {
                   "runs": [
@@ -29176,7 +29181,12 @@ export const JOURNAL_DATA = {
                       "t": "text",
                       "v": ", cela met fin à la campagne !) – allez à :"
                     }
-                  ]
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p67_c1_64.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 }
               ]
             }
@@ -38339,6 +38349,11 @@ export const JOURNAL_DATA = {
                   "italic": true
                 }
               ]
+            },
+            {
+              "type": "dial",
+              "src": "/journal-assets/dials/dial_p88_c0_595.png",
+              "alt": "Combinaison de cadrans à déchiffrer"
             }
           ]
         },
@@ -45830,7 +45845,12 @@ export const JOURNAL_DATA = {
                       "t": "text",
                       "v": "» ) – allez à :"
                     }
-                  ]
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p105_c1_70.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 },
                 {
                   "runs": [
@@ -49224,6 +49244,11 @@ export const JOURNAL_DATA = {
                   "italic": true
                 }
               ]
+            },
+            {
+              "type": "dial",
+              "src": "/journal-assets/dials/dial_p111_c0_267.png",
+              "alt": "Combinaison de cadrans à déchiffrer"
             }
           ]
         },
@@ -66288,7 +66313,12 @@ export const JOURNAL_DATA = {
                           "t": "text",
                           "v": "Les objets et ressources que vous sacrifiez seront défaus- sés. Une fois les deux cadrans placés dans leurs empla- cements respectifs, allez à l’entrée correspondante du livre des secrets :"
                         }
-                      ]
+                      ],
+                      "dial": {
+                        "type": "dial",
+                        "src": "/journal-assets/dials/dial_p147_c0_434.png",
+                        "alt": "Combinaison de cadrans à déchiffrer"
+                      }
                     }
                   ]
                 }

@@ -1,0 +1,46 @@
+export interface AmbientTrack {
+  id: string;
+  title: string;
+  artist: string;
+}
+
+export const AMBIENT_TRACKS: AmbientTrack[] = [
+  { id: 'tvvu12rRLIM', title: 'Valiant Defeat', artist: 'Tainted Grail Conquest OST' },
+  { id: '-8swcbM1WRU', title: 'Blodfest', artist: 'Tainted Grail Conquest OST' },
+  { id: 'AG9qswTlm7Q', title: 'Reida', artist: 'Tainted Grail Conquest OST' },
+  { id: 'cbP_uNDJdZo', title: 'Eye of the Storm', artist: 'Tainted Grail Conquest OST' },
+  { id: '7wwKuFESols', title: 'Temple of Odin', artist: 'Danheim' },
+  { id: 'MWKi7mVMbfQ', title: 'Hefna', artist: 'Danheim' },
+  { id: 'Le6-gZNCvNE', title: 'Blodfest', artist: 'Danheim & Heldom' },
+  { id: 'C3T5AC2mdYM', title: 'Valravn', artist: 'Danheim' },
+  { id: 'Qj1RS9vHcsw', title: 'Berserkir', artist: 'Danheim' },
+  { id: 'kaFDHmvLr_g', title: 'Nóatún', artist: 'Danheim' },
+  { id: 'M13jJqBG6SE', title: 'Blotjarl', artist: 'Danheim' },
+  { id: 'V6me8wZ0whg', title: 'Reign of the Dark', artist: 'Adrian von Ziegler' },
+  { id: '9SbT71beG0Q', title: 'Mists of Avalon', artist: 'Adrian von Ziegler' },
+  { id: 'k70NxLgoRdo', title: 'Dark Overture', artist: 'Adrian von Ziegler' },
+  { id: 'HliBHzbkx1E', title: "Midnight's Tale", artist: 'Adrian von Ziegler' },
+  { id: '_iF7lkXKHlA', title: 'Goëtia — Dark Magic', artist: 'Peter Gundry' },
+  { id: '4q3RNOLmdVE', title: "The Necromancer's Chamber", artist: 'Michael Ghelfi Studios' },
+  { id: 'hI9hfh6q9I4', title: 'Hearts of Stone', artist: 'Marcin Przybyłowicz' },
+  { id: 'kKGmZN06lBI', title: "Gaunter O'Dimm Theme", artist: 'The Witcher 3 OST' },
+  { id: 'UfY2AVQRbZM', title: "Gilead — Vatt'ghern", artist: 'The Witcher OST' },
+  { id: 'LDKjvYs39rk', title: 'Morgott, the Omen King', artist: 'Tsukasa Saitoh' },
+  { id: '56cnOkQFRwo', title: 'The Politics & The Life', artist: 'Daniel Pemberton' },
+  { id: 'IifQbu_MkvE', title: 'Map 2', artist: 'King Arthur RPG OST' },
+  { id: 'EwrC4yflRuA', title: 'Map 4', artist: 'King Arthur RPG OST' },
+  { id: 'muRr8WqrU48', title: 'Gnaal (Bowed Lyre)', artist: 'ELDRIM' },
+  { id: 'dHRVsGum014', title: 'Runddans', artist: 'Bjarla' },
+  { id: '-MuKK9lZdWA', title: 'I Vargmanens Tid', artist: 'Ulf Söderberg' },
+  { id: 'zLxzZxkW8ek', title: 'Dol Guldur', artist: 'Derek & Brandon Fiechter' },
+  { id: '3g59-3qpbnw', title: 'Land of the Gods', artist: 'Slavic Affairs' },
+  { id: '9dreCAMnfWY', title: 'Ingame 5', artist: 'Disciples 2 OST' },
+  { id: '8jgIJgBFocY', title: 'Ingame 3', artist: 'Disciples 2 OST' },
+  { id: 'BIW7B4VOB5c', title: 'Ingame 7', artist: 'Disciples 2 OST' },
+  { id: 'KFzhL48Lt1E', title: 'Elf Track 1', artist: 'Disciples 2 OST' },
+  { id: 'A66pQIkpEOs', title: 'Battle 3', artist: 'Disciples 2 OST' },
+  { id: 'bot2iXEMN7M', title: 'Battle 1', artist: 'Disciples 2 OST' },
+  { id: 'N_NdE1RexEI', title: 'Empire Ambience 2', artist: 'Disciples 3 OST' },
+  { id: '0DxVg3l5LzE', title: 'Empire Ambience 4', artist: 'Disciples 3 OST' },
+  { id: '1eF2gOBC848', title: 'Distant Horizons', artist: 'Jeremy Soule' },
+];

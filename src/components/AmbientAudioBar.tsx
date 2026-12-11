@@ -1,0 +1,838 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ChevronDown,
+  ChevronUp,
+  ListMusic,
+  Pause,
+  Play,
+  RotateCcw,
+  Shuffle,
+  SkipBack,
+  SkipForward,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
+import { AMBIENT_TRACKS } from '../data/ambientPlaylist';
+
+const AUDIO_PREFS_KEY = 'tainted-grail-audio-v1';
+
+interface AudioPrefs {
+  shuffle: boolean;
+  volume: number;
+  muted: boolean;
+  customUrl: string;
+}
+
+type CustomSource =
+  | { kind: 'playlist'; listId: string }
+  | { kind: 'video'; videoId: string };
+
+interface YTPlayerInstance {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  nextVideo: () => void;
+  previousVideo: () => void;
+  loadVideoById: (videoId: string) => void;
+  cueVideoById: (videoId: string) => void;
+  loadPlaylist: (opts: { list: string; listType: 'playlist'; index?: number }) => void;
+  cuePlaylist: (opts: { list: string; listType: 'playlist'; index?: number }) => void;
+  setShuffle: (shufflePlaylist: boolean) => void;
+  setLoop: (loopPlaylists: boolean) => void;
+  setVolume: (volume: number) => void;
+  mute: () => void;
+  unMute: () => void;
+  getVideoData?: () => { video_id?: string; title?: string; author?: string };
+  getPlaylist?: () => string[] | null;
+  getPlaylistIndex?: () => number;
+  destroy: () => void;
+}
+
+interface YTNamespace {
+  Player: new (
+    el: HTMLElement,
+    opts: {
+      width?: number | string;
+      height?: number | string;
+      videoId?: string;
+      playerVars?: Record<string, string | number>;
+      events?: {
+        onReady?: () => void;
+        onStateChange?: (e: { data: number }) => void;
+        onError?: (e: { data: number }) => void;
+      };
+    }
+  ) => YTPlayerInstance;
+  PlayerState: {
+    UNSTARTED: number;
+    ENDED: number;
+    PLAYING: number;
+    PAUSED: number;
+    BUFFERING: number;
+    CUED: number;
+  };
+}
+
+declare global {
+  interface Window {
+    YT?: YTNamespace;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+function loadPrefs(): AudioPrefs {
+  try {
+    const raw = localStorage.getItem(AUDIO_PREFS_KEY);
+    if (!raw) return { shuffle: true, volume: 65, muted: false, customUrl: '' };
+    const parsed = JSON.parse(raw) as Partial<AudioPrefs>;
+    return {
+      shuffle: typeof parsed.shuffle === 'boolean' ? parsed.shuffle : true,
+      volume:
+        typeof parsed.volume === 'number' && parsed.volume >= 0 && parsed.volume <= 100
+          ? Math.round(parsed.volume)
+          : 65,
+      muted: typeof parsed.muted === 'boolean' ? parsed.muted : false,
+      customUrl: typeof parsed.customUrl === 'string' ? parsed.customUrl : '',
+    };
+  } catch {
+    return { shuffle: true, volume: 65, muted: false, customUrl: '' };
+  }
+}
+
+function buildShuffledIndices(count: number, keepFirst?: number, avoidFirst?: number): number[] {
+  const arr = Array.from({ length: count }, (_, i) => i);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (keepFirst !== undefined && keepFirst >= 0 && keepFirst < count) {
+    const idx = arr.indexOf(keepFirst);
+    if (idx > 0) {
+      [arr[0], arr[idx]] = [arr[idx], arr[0]];
+    }
+  } else if (avoidFirst !== undefined && count > 1 && arr[0] === avoidFirst) {
+    [arr[0], arr[1]] = [arr[1], arr[0]];
+  }
+  return arr;
+}
+
+function parseYouTubeUrl(input: string): CustomSource | null {
+  const trimmed = input.trim();
+  if (!trimmed) return null;
+
+  if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) {
+    return { kind: 'video', videoId: trimmed };
+  }
+  if (/^(?:PL|UU|FL|RD|OLAK5uy_)[A-Za-z0-9_-]{10,}$/.test(trimmed)) {
+    return { kind: 'playlist', listId: trimmed };
+  }
+
+  try {
+    const url = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+    const list = url.searchParams.get('list');
+    if (list && /^[A-Za-z0-9_-]{10,}$/.test(list)) {
+      return { kind: 'playlist', listId: list };
+    }
+    if (url.hostname === 'youtu.be' || url.hostname.endsWith('.youtu.be')) {
+      const id = url.pathname.replace(/^\//, '').split('/')[0];
+      if (/^[A-Za-z0-9_-]{11}$/.test(id)) return { kind: 'video', videoId: id };
+    }
+    const v = url.searchParams.get('v');
+    if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) {
+      return { kind: 'video', videoId: v };
+    }
+    const segMatch = url.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/);
+    if (segMatch) {
+      return { kind: 'video', videoId: segMatch[1] };
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
+let ytApiPromise: Promise<YTNamespace> | null = null;
+
+function loadYouTubeIframeApi(): Promise<YTNamespace> {
+  if (window.YT?.Player) {
+    return Promise.resolve(window.YT);
+  }
+  if (ytApiPromise) return ytApiPromise;
+
+  ytApiPromise = new Promise<YTNamespace>((resolve, reject) => {
+    const previousReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previousReady?.();
+      if (window.YT?.Player) {
+        resolve(window.YT);
+      } else {
+        ytApiPromise = null;
+        reject(new Error('YouTube IFrame API indisponible.'));
+      }
+    };
+
+    const existing = document.getElementById('yt-iframe-api-script');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.id = 'yt-iframe-api-script';
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true;
+      script.onerror = () => {
+        ytApiPromise = null;
+        reject(new Error('Impossible de charger YouTube.'));
+      };
+      document.head.appendChild(script);
+    }
+  });
+
+  return ytApiPromise;
+}
+
+export function AmbientAudioBar() {
+  const initialPrefs = useMemo(loadPrefs, []);
+  const initialCustom = useMemo(
+    () => parseYouTubeUrl(initialPrefs.customUrl),
+    [initialPrefs.customUrl]
+  );
+
+  const [shuffle, setShuffle] = useState(initialPrefs.shuffle);
+  const [volume, setVolume] = useState(initialPrefs.volume);
+  const [muted, setMuted] = useState(initialPrefs.muted);
+  const [customUrl, setCustomUrl] = useState(initialPrefs.customUrl);
+  const [customDraft, setCustomDraft] = useState(initialPrefs.customUrl);
+  const [customSource, setCustomSource] = useState<CustomSource | null>(initialCustom);
+
+  const [queue, setQueue] = useState<number[]>(() =>
+    initialPrefs.shuffle
+      ? buildShuffledIndices(AMBIENT_TRACKS.length)
+      : Array.from({ length: AMBIENT_TRACKS.length }, (_, i) => i)
+  );
+  const [queuePos, setQueuePos] = useState(0);
+
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [customDraftError, setCustomDraftError] = useState('');
+  const [liveCustomTitle, setLiveCustomTitle] = useState('');
+  const [liveCustomPos, setLiveCustomPos] = useState<{ index: number; total: number } | null>(null);
+
+  const ytHostRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<YTPlayerInstance | null>(null);
+  const playerReadyRef = useRef(false);
+  const pendingPlayRef = useRef(false);
+  const consecutiveErrorsRef = useRef(0);
+
+  // Refs synced for event callbacks inside YT.Player
+  const stateRef = useRef({
+    shuffle,
+    queue,
+    queuePos,
+    customSource,
+    volume,
+    muted,
+  });
+  stateRef.current = { shuffle, queue, queuePos, customSource, volume, muted };
+
+  const currentTrackIndex = queue[queuePos] ?? 0;
+  const currentTrack = AMBIENT_TRACKS[currentTrackIndex] ?? AMBIENT_TRACKS[0];
+
+  useEffect(() => {
+    try {
+      const next: AudioPrefs = { shuffle, volume, muted, customUrl };
+      localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota issues silently
+    }
+  }, [shuffle, volume, muted, customUrl]);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [drawerOpen]);
+
+  const playBuiltinTrackAt = useCallback((trackIdx: number, autoStart: boolean) => {
+    const track = AMBIENT_TRACKS[trackIdx];
+    const player = playerRef.current;
+    if (!track || !player || !playerReadyRef.current) return;
+    setErrorMsg('');
+    if (autoStart) {
+      setIsBuffering(true);
+      player.loadVideoById(track.id);
+    } else {
+      player.cueVideoById(track.id);
+    }
+  }, []);
+
+  const advanceNext = useCallback(
+    (autoStart: boolean) => {
+      const s = stateRef.current;
+      if (s.customSource) {
+        const player = playerRef.current;
+        if (!player || !playerReadyRef.current) return;
+        if (s.customSource.kind === 'playlist') {
+          if (autoStart) setIsBuffering(true);
+          player.nextVideo();
+        } else {
+          player.loadVideoById(s.customSource.videoId);
+        }
+        return;
+      }
+
+      if (s.queuePos + 1 < s.queue.length) {
+        const nextPos = s.queuePos + 1;
+        setQueuePos(nextPos);
+        playBuiltinTrackAt(s.queue[nextPos], autoStart);
+      } else {
+        const lastIdx = s.queue[s.queuePos];
+        const nextQueue = s.shuffle
+          ? buildShuffledIndices(AMBIENT_TRACKS.length, undefined, lastIdx)
+          : Array.from({ length: AMBIENT_TRACKS.length }, (_, i) => i);
+        setQueue(nextQueue);
+        setQueuePos(0);
+        playBuiltinTrackAt(nextQueue[0], autoStart);
+      }
+    },
+    [playBuiltinTrackAt]
+  );
+
+  const stepPrevious = useCallback(() => {
+    const s = stateRef.current;
+    if (s.customSource) {
+      const player = playerRef.current;
+      if (!player || !playerReadyRef.current) return;
+      if (s.customSource.kind === 'playlist') {
+        player.previousVideo();
+      } else {
+        player.loadVideoById(s.customSource.videoId);
+      }
+      return;
+    }
+
+    const prevPos = s.queuePos > 0 ? s.queuePos - 1 : s.queue.length - 1;
+    setQueuePos(prevPos);
+    playBuiltinTrackAt(s.queue[prevPos], isPlaying || isBuffering);
+  }, [isPlaying, isBuffering, playBuiltinTrackAt]);
+
+  // Mount hidden YouTube audio engine once
+  useEffect(() => {
+    let cancelled = false;
+
+    loadYouTubeIframeApi()
+      .then((YT) => {
+        if (cancelled || !ytHostRef.current || playerRef.current) return;
+
+        const initSource = stateRef.current.customSource;
+        const initialVideoId =
+          initSource?.kind === 'video'
+            ? initSource.videoId
+            : AMBIENT_TRACKS[stateRef.current.queue[stateRef.current.queuePos] ?? 0]?.id;
+
+        const playerVars: Record<string, string | number> = {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+        };
+        if (typeof window !== 'undefined' && window.location.origin.startsWith('http')) {
+          playerVars.origin = window.location.origin;
+        }
+
+        const player = new YT.Player(ytHostRef.current, {
+          width: 200,
+          height: 200,
+          videoId: initialVideoId,
+          playerVars,
+          events: {
+            onReady: () => {
+              if (cancelled) return;
+              playerReadyRef.current = true;
+              player.setVolume(stateRef.current.volume);
+              if (stateRef.current.muted) {
+                player.mute();
+              } else {
+                player.unMute();
+              }
+
+              const src = stateRef.current.customSource;
+              if (src?.kind === 'playlist') {
+                player.cuePlaylist({ list: src.listId, listType: 'playlist' });
+                player.setLoop(true);
+                player.setShuffle(stateRef.current.shuffle);
+              }
+
+              if (pendingPlayRef.current) {
+                pendingPlayRef.current = false;
+                setIsBuffering(true);
+                player.playVideo();
+              }
+            },
+            onStateChange: (ev) => {
+              if (cancelled) return;
+              const PS = YT.PlayerState;
+              if (ev.data === PS.PLAYING) {
+                consecutiveErrorsRef.current = 0;
+                setIsPlaying(true);
+                setIsBuffering(false);
+                setErrorMsg('');
+
+                if (stateRef.current.customSource) {
+                  const info = player.getVideoData?.();
+                  if (info?.title) setLiveCustomTitle(info.title);
+                  const pl = player.getPlaylist?.();
+                  const idx = player.getPlaylistIndex?.();
+                  if (Array.isArray(pl) && typeof idx === 'number' && idx >= 0) {
+                    setLiveCustomPos({ index: idx + 1, total: pl.length });
+                  }
+                }
+              } else if (ev.data === PS.PAUSED || ev.data === PS.CUED) {
+                setIsPlaying(false);
+                setIsBuffering(false);
+              } else if (ev.data === PS.BUFFERING) {
+                setIsBuffering(true);
+              } else if (ev.data === PS.ENDED) {
+                if (stateRef.current.customSource?.kind === 'video') {
+                  player.playVideo();
+                } else {
+                  advanceNext(true);
+                }
+              }
+            },
+            onError: () => {
+              if (cancelled) return;
+              consecutiveErrorsRef.current += 1;
+              if (stateRef.current.customSource) {
+                setIsPlaying(false);
+                setIsBuffering(false);
+                setErrorMsg('Piste ou playlist YouTube impossible à lire.');
+                return;
+              }
+              if (consecutiveErrorsRef.current >= 5) {
+                setIsPlaying(false);
+                setIsBuffering(false);
+                setErrorMsg('Lecture YouTube indisponible pour le moment.');
+                return;
+              }
+              advanceNext(true);
+            },
+          },
+        });
+
+        playerRef.current = player;
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setErrorMsg('Lecture YouTube indisponible (hors ligne ou bloquée).');
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      playerReadyRef.current = false;
+      try {
+        playerRef.current?.destroy();
+      } catch {
+        // Ignore cleanup errors
+      }
+      playerRef.current = null;
+    };
+  }, [advanceNext]);
+
+  const handleTogglePlay = () => {
+    setErrorMsg('');
+    const player = playerRef.current;
+    if (!player || !playerReadyRef.current) {
+      pendingPlayRef.current = !pendingPlayRef.current;
+      setIsBuffering(pendingPlayRef.current);
+      return;
+    }
+    if (isPlaying) {
+      player.pauseVideo();
+    } else {
+      setIsBuffering(true);
+      player.playVideo();
+    }
+  };
+
+  const handleToggleShuffle = () => {
+    const nextShuffle = !shuffle;
+    setShuffle(nextShuffle);
+
+    if (customSource?.kind === 'playlist') {
+      if (playerRef.current && playerReadyRef.current) {
+        playerRef.current.setShuffle(nextShuffle);
+      }
+      return;
+    }
+
+    const activeIdx = queue[queuePos] ?? 0;
+    if (nextShuffle) {
+      setQueue(buildShuffledIndices(AMBIENT_TRACKS.length, activeIdx));
+      setQueuePos(0);
+    } else {
+      setQueue(Array.from({ length: AMBIENT_TRACKS.length }, (_, i) => i));
+      setQueuePos(activeIdx);
+    }
+  };
+
+  const handleVolumeChange = (nextVol: number) => {
+    setVolume(nextVol);
+    if (nextVol > 0 && muted) setMuted(false);
+    const player = playerRef.current;
+    if (player && playerReadyRef.current) {
+      player.setVolume(nextVol);
+      if (nextVol > 0) player.unMute();
+    }
+  };
+
+  const handleToggleMute = () => {
+    const nextMuted = !muted;
+    setMuted(nextMuted);
+    const player = playerRef.current;
+    if (player && playerReadyRef.current) {
+      if (nextMuted) player.mute();
+      else player.unMute();
+    }
+  };
+
+  const handleSelectTrack = (trackIdx: number) => {
+    setErrorMsg('');
+    if (customSource) {
+      setCustomSource(null);
+      setCustomUrl('');
+      setCustomDraft('');
+      setLiveCustomTitle('');
+      setLiveCustomPos(null);
+    }
+
+    const nextQueue = shuffle
+      ? buildShuffledIndices(AMBIENT_TRACKS.length, trackIdx)
+      : Array.from({ length: AMBIENT_TRACKS.length }, (_, i) => i);
+    const nextPos = shuffle ? 0 : trackIdx;
+    setQueue(nextQueue);
+    setQueuePos(nextPos);
+    playBuiltinTrackAt(trackIdx, true);
+  };
+
+  const handleApplyCustomUrl = (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsed = parseYouTubeUrl(customDraft);
+    if (!parsed) {
+      setCustomDraftError('Collez une URL ou un identifiant de playlist ou vidéo YouTube valide.');
+      return;
+    }
+    setCustomDraftError('');
+    setErrorMsg('');
+    setCustomSource(parsed);
+    setCustomUrl(customDraft.trim());
+    setLiveCustomTitle('');
+    setLiveCustomPos(null);
+
+    const player = playerRef.current;
+    if (player && playerReadyRef.current) {
+      setIsBuffering(true);
+      if (parsed.kind === 'playlist') {
+        player.loadPlaylist({ list: parsed.listId, listType: 'playlist' });
+        player.setLoop(true);
+        player.setShuffle(shuffle);
+      } else {
+        player.loadVideoById(parsed.videoId);
+      }
+    }
+  };
+
+  const handleResetBuiltin = () => {
+    setCustomDraftError('');
+    setErrorMsg('');
+    setCustomSource(null);
+    setCustomUrl('');
+    setCustomDraft('');
+    setLiveCustomTitle('');
+    setLiveCustomPos(null);
+
+    const nextQueue = shuffle
+      ? buildShuffledIndices(AMBIENT_TRACKS.length)
+      : Array.from({ length: AMBIENT_TRACKS.length }, (_, i) => i);
+    setQueue(nextQueue);
+    setQueuePos(0);
+    playBuiltinTrackAt(nextQueue[0], isPlaying);
+  };
+
+  const displayTitle = customSource
+    ? liveCustomTitle ||
+      (customSource.kind === 'playlist' ? 'Playlist YouTube personnalisée' : 'Piste YouTube')
+    : currentTrack.title;
+
+  const displayMeta = customSource
+    ? liveCustomPos
+      ? `${liveCustomPos.index}/${liveCustomPos.total}`
+      : 'YouTube'
+    : `${currentTrack.artist} · ${queuePos + 1}/${AMBIENT_TRACKS.length}`;
+
+  return (
+    <>
+      {/* Hidden YouTube audio engine (200x200 off-visual opacity keeps browser audio decoding active) */}
+      <div
+        aria-hidden="true"
+        className="fixed bottom-0 right-0 w-[200px] h-[200px] opacity-[0.001] pointer-events-none -z-10 overflow-hidden"
+      >
+        <div ref={ytHostRef} />
+      </div>
+
+      {/* Expandable Playlist Drawer */}
+      {drawerOpen && (
+        <div className="sticky bottom-[52px] z-30 pointer-events-none">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex justify-end">
+            <section
+              aria-label="Liste de lecture d’ambiance"
+              className="pointer-events-auto w-full max-w-lg rounded-t-lg border border-b-0 border-white/15 bg-[#181b21] shadow-2xl overflow-hidden"
+            >
+              <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <h2 className="font-display text-sm font-semibold text-[#f3ede2] truncate">
+                    Musique d’ambiance
+                  </h2>
+                  <p className="text-xs text-[#a8a095] font-mono-num">
+                    {customSource
+                      ? 'Source YouTube personnalisée'
+                      : `${AMBIENT_TRACKS.length} pistes · Sélection Tainted Grail`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(false)}
+                  className="p-1.5 rounded text-[#a8a095] hover:text-[#ede7dc] hover:bg-white/5 cursor-pointer"
+                  aria-label="Fermer la liste de lecture"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Custom YouTube URL input */}
+              <form
+                onSubmit={handleApplyCustomUrl}
+                className="px-4 py-3 border-b border-white/10 bg-[#14161b]/70 space-y-2"
+              >
+                <label
+                  htmlFor="custom-yt-url"
+                  className="block text-xs text-[#b8b0a4]"
+                >
+                  Charger une autre playlist ou vidéo YouTube
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    id="custom-yt-url"
+                    type="text"
+                    value={customDraft}
+                    onChange={(e) => {
+                      setCustomDraft(e.target.value);
+                      if (customDraftError) setCustomDraftError('');
+                    }}
+                    placeholder="https://youtube.com/playlist?list=..."
+                    className="flex-1 min-w-0 px-3 py-1.5 rounded-md bg-[#111317] border border-white/15 text-xs text-[#ede7dc] placeholder:text-[#6f685f] focus:border-[#d4a359] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="px-3 py-1.5 rounded-md bg-[#d4a359] text-[#14161a] text-xs font-semibold hover:bg-[#e2b874] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Charger
+                  </button>
+                  {customSource && (
+                    <button
+                      type="button"
+                      onClick={handleResetBuiltin}
+                      title="Rétablir la playlist Tainted Grail"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-white/15 bg-[#1f2229] text-xs text-[#ede7dc] hover:border-[#d4a359]/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Défaut</span>
+                    </button>
+                  )}
+                </div>
+                {customDraftError && (
+                  <p className="text-xs text-[#e5897d]">{customDraftError}</p>
+                )}
+              </form>
+
+              {/* Track List */}
+              {!customSource ? (
+                <ul className="max-h-64 overflow-y-auto divide-y divide-white/6">
+                  {AMBIENT_TRACKS.map((track, idx) => {
+                    const active = idx === currentTrackIndex;
+                    return (
+                      <li key={track.id}>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectTrack(idx)}
+                          className={`w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#d4a359]/12 text-[#f3ede2]'
+                              : 'hover:bg-white/5 text-[#d7d0c4]'
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div
+                              className={`text-xs font-medium truncate ${
+                                active ? 'text-[#e2b874]' : 'text-[#ede7dc]'
+                              }`}
+                            >
+                              {track.title}
+                            </div>
+                            <div className="text-[11px] text-[#9c9489] truncate">
+                              {track.artist}
+                            </div>
+                          </div>
+                          <span className="text-[11px] font-mono-num text-[#8d857b] shrink-0">
+                            {idx + 1}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <div className="px-4 py-4 text-xs text-[#b8b0a4] space-y-2">
+                  <p>
+                    Source active :{' '}
+                    <span className="text-[#ede7dc] font-medium">{displayTitle}</span>
+                  </p>
+                  <p className="text-[#9c9489]">
+                    Utilisez les contrôles Suivant / Précédent et Aléatoire ci-dessous, ou cliquez sur « Défaut » pour revenir aux {AMBIENT_TRACKS.length} pistes Tainted Grail.
+                  </p>
+                </div>
+              )}
+            </section>
+          </div>
+        </div>
+      )}
+
+      {/* Slim Sticky Audio-Only Control Bar */}
+      <aside
+        aria-label="Lecteur audio d’ambiance"
+        className="sticky bottom-0 z-30 border-t border-white/12 bg-[#14161b]/95 backdrop-blur-sm"
+      >
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-[52px] flex items-center justify-between gap-2 sm:gap-4">
+          {/* Playback Controls */}
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={stepPrevious}
+              className="p-2 rounded-md text-[#b8b0a4] hover:text-[#ede7dc] hover:bg-white/6 transition-colors cursor-pointer"
+              aria-label="Piste précédente"
+              title="Piste précédente"
+            >
+              <SkipBack className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleTogglePlay}
+              className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+                isPlaying
+                  ? 'bg-[#d4a359] text-[#14161a] hover:bg-[#e2b874]'
+                  : 'border border-white/15 bg-[#1f2229] text-[#ede7dc] hover:border-[#d4a359]/60 hover:text-[#e2b874]'
+              }`}
+              aria-label={isPlaying ? 'Mettre en pause' : 'Lire la musique d’ambiance'}
+              title={isPlaying ? 'Pause' : 'Lecture'}
+            >
+              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => advanceNext(isPlaying || isBuffering)}
+              className="p-2 rounded-md text-[#b8b0a4] hover:text-[#ede7dc] hover:bg-white/6 transition-colors cursor-pointer"
+              aria-label="Piste suivante"
+              title="Piste suivante"
+            >
+              <SkipForward className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleToggleShuffle}
+              aria-pressed={shuffle}
+              className={`p-2 rounded-md transition-colors cursor-pointer ${
+                shuffle
+                  ? 'text-[#e2b874] bg-[#d4a359]/12 hover:bg-[#d4a359]/20'
+                  : 'text-[#8d857b] hover:text-[#ede7dc] hover:bg-white/6'
+              }`}
+              aria-label={shuffle ? 'Mode aléatoire activé' : 'Activer le mode aléatoire'}
+              title={shuffle ? 'Aléatoire activé' : 'Aléatoire désactivé'}
+            >
+              <Shuffle className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Current Track Info (unboxed clean typography) */}
+          <div className="min-w-0 flex-1 flex items-center gap-2 text-xs">
+            <span className="font-medium text-[#ede7dc] truncate">
+              {errorMsg ? errorMsg : displayTitle}
+            </span>
+            {!errorMsg && (
+              <span className="hidden md:inline text-[#9c9489] font-mono-num truncate">
+                {isBuffering && !isPlaying ? 'Chargement…' : displayMeta}
+              </span>
+            )}
+          </div>
+
+          {/* Volume & Playlist Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleToggleMute}
+                className="p-2 rounded-md text-[#b8b0a4] hover:text-[#ede7dc] hover:bg-white/6 transition-colors cursor-pointer"
+                aria-label={muted || volume === 0 ? 'Réactiver le son' : 'Couper le son'}
+                title={muted || volume === 0 ? 'Réactiver le son' : 'Muet'}
+              >
+                {muted || volume === 0 ? (
+                  <VolumeX className="w-4 h-4 text-[#8d857b]" />
+                ) : (
+                  <Volume2 className="w-4 h-4" />
+                )}
+              </button>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={muted ? 0 : volume}
+                onChange={(e) => handleVolumeChange(Number(e.target.value))}
+                aria-label="Volume de la musique"
+                className="hidden sm:block w-20 accent-[#d4a359] cursor-pointer"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen((v) => !v)}
+              aria-expanded={drawerOpen}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                drawerOpen
+                  ? 'border-[#d4a359] bg-[#d4a359]/15 text-[#e2b874]'
+                  : 'border-white/12 bg-[#181b21] text-[#d7d0c4] hover:border-[#d4a359]/55 hover:text-[#ede7dc]'
+              }`}
+            >
+              <ListMusic className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Playlist</span>
+              {drawerOpen ? (
+                <ChevronDown className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronUp className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+}

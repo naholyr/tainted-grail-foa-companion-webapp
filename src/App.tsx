@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Download, Upload, X } from 'lucide-react';
 import { JOURNAL_DATA } from './data/journalData.js';
+import { AmbientAudioBar } from './components/AmbientAudioBar';
 import { ExplorationView } from './components/ExplorationView';
 import { IndexView } from './components/IndexView';
 import { NotesView } from './components/NotesView';
@@ -232,6 +233,8 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <AmbientAudioBar />
 
       {/* Notes Modal */}
       {notesOpen && (

@@ -13,6 +13,7 @@ export interface StatusMention {
   parts: number[]; // empty = any part ("au moins une partie" or 1-part status)
   mode: 'gain' | 'lose' | 'require' | 'forbid';
   satisfied: boolean | null; // null for gain/lose actions
+  detail?: string;
 }
 
 const KNOWN_STATUS_MAP = new Map<string, StatusDefinition>();
@@ -182,6 +183,19 @@ export function parseRunsWithLinks(
   return { segments, primaryTarget, isEndOfExploration };
 }
 
+function extractPartNums(text: string): number[] {
+  const nums: number[] = [];
+  const partRe = /(\d+)(?:re|ere|e|ème)\b/gi;
+  for (const pm of text.matchAll(partRe)) {
+    const n = Number.parseInt(pm[1], 10);
+    if (!Number.isNaN(n) && n >= 1 && n <= 12) nums.push(n);
+  }
+  return nums;
+}
+
+const FORBID_RE =
+  /(?:\bn[’'](?:avez|a|ont)\s+(?:pas|aucun(?:e)?|ni)\b|\bne\s+(?:pas|devez\s+pas|doivent\s+pas)\s+avoir\b|\bsans\s+avoir\b|\bni\s+(?:la|le|l[’']|\d))/i;
+
 export function extractStatusMentions(
   runs: TextRun[],
   checkedStatuses: Record<string, number[]>
@@ -191,52 +205,100 @@ export function extractStatusMentions(
 
   const mentions: StatusMention[] = [];
   const seen = new Set<string>();
-  const statusRe = /([^.;:!?\n]{0,90})statuts?\s*«\s*([^»]+?)\s*»/gi;
+  const statusRe = /([^.;:!?\n]{0,110})statuts?\s*«\s*([^»]+?)\s*»/gi;
 
-  for (const m of fullText.matchAll(statusRe)) {
-    const prefix = m[1] || '';
-    const rawName = m[2].replace(/\s+/g, ' ').trim();
-    const def = KNOWN_STATUS_MAP.get(normalizeStatusKey(rawName));
-    const canonicalName = def ? def.name : rawName;
-
-    // Extract part numbers mentioned just before "statut « ... »"
-    const partNums: number[] = [];
-    const partRe = /(\d+)(?:re|e|ème)\b/gi;
-    for (const pm of prefix.matchAll(partRe)) {
-      const n = Number.parseInt(pm[1], 10);
-      if (!Number.isNaN(n) && n >= 1 && n <= 12) partNums.push(n);
-    }
-
-    let mode: StatusMention['mode'] = 'require';
-    if (/\b(?:gagnez|obtenez|cochez)\b/i.test(prefix)) {
-      mode = 'gain';
-    } else if (/\b(?:perdez|retirez|effacez)\b/i.test(prefix)) {
-      mode = 'lose';
-    } else if (/\b(?:n[’']avez\s+pas|ne\s+pas\s+avoir|sans\s+avoir)\b/i.test(prefix)) {
-      mode = 'forbid';
-    }
-
-    const checked = checkedStatuses[canonicalName] || [];
+  const pushMention = (
+    canonicalName: string,
+    mode: StatusMention['mode'],
+    partNums: number[],
+    checked: number[],
+    minCount?: number,
+    allCount?: number,
+    detail?: string
+  ) => {
     let satisfied: boolean | null = null;
     if (mode === 'require') {
-      if (partNums.length > 0) {
+      if (minCount !== undefined) {
+        satisfied = checked.length >= minCount;
+      } else if (allCount !== undefined) {
+        satisfied = checked.length >= allCount;
+      } else if (partNums.length > 0) {
         satisfied = partNums.every((p) => checked.includes(p));
       } else {
         satisfied = checked.length > 0;
       }
     } else if (mode === 'forbid') {
-      if (partNums.length > 0) {
+      if (allCount !== undefined) {
+        satisfied = checked.length < allCount;
+      } else if (partNums.length > 0) {
         satisfied = partNums.every((p) => !checked.includes(p));
       } else {
         satisfied = checked.length === 0;
       }
     }
 
-    const dedupKey = `${mode}:${canonicalName}:${partNums.join(',')}`;
+    const dedupKey = `${mode}:${canonicalName}:${partNums.join(',')}:${minCount ?? ''}:${allCount ?? ''}`;
     if (!seen.has(dedupKey)) {
       seen.add(dedupKey);
-      mentions.push({ name: canonicalName, parts: partNums, mode, satisfied });
+      mentions.push({ name: canonicalName, parts: partNums, mode, satisfied, detail });
     }
+  };
+
+  for (const m of fullText.matchAll(statusRe)) {
+    const prefix = m[1] || '';
+    // Ignore descriptive multipliers like "pour chaque partie du statut « ... »"
+    if (/pour\s+chaque\s+partie\s+du\s*$/i.test(prefix)) continue;
+
+    const rawName = m[2].replace(/\s+/g, ' ').trim();
+    const def = KNOWN_STATUS_MAP.get(normalizeStatusKey(rawName));
+    const canonicalName = def ? def.name : rawName;
+    const checked = checkedStatuses[canonicalName] || [];
+
+    // Handle combined condition on same status: "si vous avez la 1re partie, mais pas la 2e du"
+    const splitMatch = prefix.match(/^(.*?),\s*mais\s+pas\s+(.+)$/i);
+    if (splitMatch) {
+      const reqParts = extractPartNums(splitMatch[1]);
+      const forbParts = extractPartNums(splitMatch[2]);
+      if (reqParts.length > 0 && forbParts.length > 0) {
+        pushMention(canonicalName, 'require', reqParts, checked);
+        pushMention(canonicalName, 'forbid', forbParts, checked);
+        continue;
+      }
+    }
+
+    const partNums = extractPartNums(prefix);
+    const minMatch = prefix.match(/au\s+moins\s+(\d+)\s+parties?/i);
+    const minCount = minMatch ? Number.parseInt(minMatch[1], 10) : undefined;
+    const allMatch = prefix.match(/\bles\s+(\d+)\s+parties?\b/i);
+    const allCount = allMatch ? Number.parseInt(allMatch[1], 10) : undefined;
+
+    // If prefix is just a short conjunction like " ou du " after another "statut « ... »",
+    // inspect the preceding clause in fullText for negation / gain / lose context.
+    const matchIndex = m.index ?? 0;
+    const isShortConnector = /^\s*(?:ou|et)\s+du\s*$/i.test(prefix);
+    const contextPrefix = isShortConnector
+      ? fullText.slice(Math.max(0, matchIndex - 120), matchIndex)
+      : prefix;
+    const effectiveParts =
+      isShortConnector && partNums.length === 0 ? extractPartNums(contextPrefix) : partNums;
+
+    let mode: StatusMention['mode'] = 'require';
+    if (FORBID_RE.test(contextPrefix)) {
+      mode = 'forbid';
+    } else if (/\b(?:gagne[rz]?|obtenez|cochez)\b/i.test(contextPrefix)) {
+      mode = 'gain';
+    } else if (/\b(?:perdez|retirez|effacez)\b/i.test(contextPrefix)) {
+      mode = 'lose';
+    }
+
+    const detail =
+      minCount !== undefined
+        ? `au moins ${minCount} partie${minCount > 1 ? 's' : ''}`
+        : allCount !== undefined
+          ? `toutes les ${allCount} parties`
+          : undefined;
+
+    pushMention(canonicalName, mode, effectiveParts, checked, minCount, allCount, detail);
   }
 
   return mentions;

@@ -173,30 +173,21 @@ export function StatusTrackerView({
             return (
               <div
                 key={st.name}
-                className={`rounded-lg border px-4 py-3.5 flex items-center justify-between gap-4 transition-colors ${
+                className={`rounded-lg border px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 transition-colors ${
                   isAnyChecked
                     ? 'border-[#d4a359]/45 bg-[#1b1d22]'
                     : 'border-white/10 bg-[#16181d]'
                 }`}
               >
-                <div className="min-w-0">
-                  <div
-                    className={`text-sm font-medium truncate ${
-                      isAnyChecked ? 'text-[#f3ede2]' : 'text-[#d7d0c4]'
-                    }`}
-                  >
-                    {st.name}
-                  </div>
-                  <div className="text-xs text-[#8d857b] font-mono-num mt-0.5">
-                    {st.parts === 1
-                      ? isAnyChecked
-                        ? 'Coché'
-                        : 'Non coché'
-                      : `${checked.length}/${st.parts} parties`}
-                  </div>
+                <div
+                  className={`text-sm font-medium leading-snug ${
+                    isAnyChecked ? 'text-[#f3ede2]' : 'text-[#d7d0c4]'
+                  }`}
+                >
+                  {st.name}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
                   {partIndices.map((p) => {
                     const active = checked.includes(p);
                     return (
