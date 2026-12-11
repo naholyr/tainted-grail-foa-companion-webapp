@@ -290,14 +290,6 @@ export const JOURNAL_DATA = {
       "parts": 9
     },
     {
-      "name": "Destin de l’Expédition ;",
-      "parts": 4
-    },
-    {
-      "name": "Destin de l’Expédition.",
-      "parts": 8
-    },
-    {
       "name": "Diplomate",
       "parts": 3
     },
@@ -374,10 +366,6 @@ export const JOURNAL_DATA = {
       "parts": 2
     },
     {
-      "name": "Mission au cercle Lunaire",
-      "parts": 1
-    },
-    {
       "name": "Mission au Cercle Lunaire",
       "parts": 1
     },
@@ -418,10 +406,6 @@ export const JOURNAL_DATA = {
       "parts": 1
     },
     {
-      "name": "Quelque Chose vous Observe",
-      "parts": 1
-    },
-    {
       "name": "Quelque Chose Vous Observe",
       "parts": 1
     },
@@ -456,10 +440,6 @@ export const JOURNAL_DATA = {
     {
       "name": "Rêves et Prophéties",
       "parts": 8
-    },
-    {
-      "name": "Rituel du val",
-      "parts": 1
     },
     {
       "name": "Rituel du Val",
@@ -502,12 +482,8 @@ export const JOURNAL_DATA = {
       "parts": 5
     },
     {
-      "name": "Trésors cachés",
-      "parts": 8
-    },
-    {
       "name": "Trésors Cachés",
-      "parts": 7
+      "parts": 8
     },
     {
       "name": "Vents du Wyrd",
@@ -837,7 +813,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "». Fin de l’ex- ploration."
+                  "v": "». Fin de l’exploration."
                 }
               ]
             }
@@ -1649,7 +1625,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "le menhir de votre village est au-delà de vos capacités ini- tiales. Vous trouverez dans les environs d’autres menhirs plus faciles à activer."
+                  "v": "le menhir de votre village est au-delà de vos capacités initiales. Vous trouverez dans les environs d’autres menhirs plus faciles à activer."
                 }
               ]
             }
@@ -2072,7 +2048,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Placez un pion Temps dans un cadran que vous réglez sur 2. Ce ca- dran se déplace en même temps que votre personnage. Tant qu’il vous accompagne, ajoutez 1 "
+                  "v": "Placez un pion Temps dans un cadran que vous réglez sur 2. Ce cadran se déplace en même temps que votre personnage. Tant qu’il vous accompagne, ajoutez 1 "
                 },
                 {
                   "t": "icon",
@@ -2254,7 +2230,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», chaque person- nage dans ce lieu gagne 2 "
+                  "v": "», chaque personnage dans ce lieu gagne 2 "
                 },
                 {
                   "t": "text",
@@ -2597,7 +2573,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "» (dif- ficulté 2) – si, à n’importe quel moment, vous vous retrouvez avec 2"
+                  "v": "» (difficulté 2) – si, à n’importe quel moment, vous vous retrouvez avec 2"
                 },
                 {
                   "t": "icon",
@@ -3075,7 +3051,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": ". Placez un pion Temps dans ce lieu. Fin de l’ex- ploration."
+                      "v": ". Placez un pion Temps dans ce lieu. Fin de l’exploration."
                     }
                   ]
                 },
@@ -3380,7 +3356,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous chantonnez joyeusement pour faire taire les murmures et vous vous mettez au travail. Profaner des cadavres calci- nés n’est guère ragoûtant, mais vous récupérez néanmoins quelques babioles enfermées là avec les druides.",
+                  "v": "Vous chantonnez joyeusement pour faire taire les murmures et vous vous mettez au travail. Profaner des cadavres calcinés n’est guère ragoûtant, mais vous récupérez néanmoins quelques babioles enfermées là avec les druides.",
                   "italic": true
                 }
               ]
@@ -3702,7 +3678,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Fin de l’ex- ploration"
+                  "v": ". Fin de l’exploration"
                 }
               ]
             }
@@ -4163,7 +4139,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Le forgeron n’apprécie ni les invités-surprises ni les curieux qui voudraient apprendre ses techniques. Avant qu’il ne vous mette dehors avec perte et fracas, vous avez juste le temps d’aperce- voir l’étrange marteau ouvragé qu’il dissimule avec précaution.",
+                  "v": "Le forgeron n’apprécie ni les invités-surprises ni les curieux qui voudraient apprendre ses techniques. Avant qu’il ne vous mette dehors avec perte et fracas, vous avez juste le temps d’apercevoir l’étrange marteau ouvragé qu’il dissimule avec précaution.",
                   "italic": true
                 }
               ]
@@ -5011,7 +4987,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ", vous êtes trop fatigué pour monter ou des- cendre et le soleil est déjà en train de se coucher – allez à l’entrée 15."
+                  "v": ", vous êtes trop fatigué pour monter ou descendre et le soleil est déjà en train de se coucher – allez à l’entrée 15."
                 }
               ]
             },
@@ -5406,7 +5382,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "« Il paraît qu’un jour, parmi les tumulus, un jeune apprenti contremaître croisa une fille au teint pâle. Lorsqu’il tenta de s’approcher, elle s’enfuit sans le moindre mot. Dans les semaines qui suivirent, il quitta régulièrement son travail pour errer par- mi les tumulus à sa recherche. Il la vit plusieurs fois, mais jamais il ne parvint à la rattraper, jusqu’au jour où il remarqua que la fille entrait dans un tumulus ouvert. Il décida de la suivre.",
+                  "v": "« Il paraît qu’un jour, parmi les tumulus, un jeune apprenti contremaître croisa une fille au teint pâle. Lorsqu’il tenta de s’approcher, elle s’enfuit sans le moindre mot. Dans les semaines qui suivirent, il quitta régulièrement son travail pour errer parmi les tumulus à sa recherche. Il la vit plusieurs fois, mais jamais il ne parvint à la rattraper, jusqu’au jour où il remarqua que la fille entrait dans un tumulus ouvert. Il décida de la suivre.",
                   "italic": true
                 }
               ]
@@ -5416,7 +5392,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "L’endroit était sombre et nimbé d’une énergie étrange. L’apprenti s’enfonça plus profondément, malgré les voix qui riaient et le narguaient. Après des heures de vaines recherches, il finit par ressortir. Mais il découvrit que son corps avait changé : il était devenu une jeune fille au teint pâle. Elle était encore sous le choc quand elle fut repérée par un jeune apprenti contre- maître bourru.",
+                  "v": "L’endroit était sombre et nimbé d’une énergie étrange. L’apprenti s’enfonça plus profondément, malgré les voix qui riaient et le narguaient. Après des heures de vaines recherches, il finit par ressortir. Mais il découvrit que son corps avait changé : il était devenu une jeune fille au teint pâle. Elle était encore sous le choc quand elle fut repérée par un jeune apprenti contremaître bourru.",
                   "italic": true
                 }
               ]
@@ -6014,7 +5990,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous devez à présent vous rendre dans un lieu qui possède un sym- bole Menhir et activer le Menhir avant qu’il ne soit trop tard ! Fin de l’exploration."
+                  "v": "Vous devez à présent vous rendre dans un lieu qui possède un symbole Menhir et activer le Menhir avant qu’il ne soit trop tard ! Fin de l’exploration."
                 }
               ]
             }
@@ -6786,7 +6762,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "». Fin de l’ex- ploration."
+                  "v": "». Fin de l’exploration."
                 }
               ]
             }
@@ -6927,7 +6903,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "Fin de l’explo- ration."
+                      "v": "Fin de l’exploration."
                     }
                   ]
                 },
@@ -7566,7 +7542,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Les vagues clapotent contre la coque du bateau. Un homme encapuchonné et silencieux guide lentement le bac vers une île reculée, dont les massifs de saules sombres sont domi- nés sur trois côtés, par une ancienne nécropole creusée à flanc de montagne.",
+              "v": "Les vagues clapotent contre la coque du bateau. Un homme encapuchonné et silencieux guide lentement le bac vers une île reculée, dont les massifs de saules sombres sont dominés sur trois côtés, par une ancienne nécropole creusée à flanc de montagne.",
               "italic": true
             }
           ]
@@ -7684,7 +7660,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "- pice ",
+                  "v": "pice ",
                   "bold": true
                 },
                 {
@@ -7736,7 +7712,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», allez à l’en- trée 7."
+                  "v": "», allez à l’entrée 7."
                 }
               ]
             },
@@ -8138,7 +8114,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Placez les fi- gurines de tous les membres du groupe en dessous de la carte de l’Hospice Insulaire."
+                  "v": ". Placez les figurines de tous les membres du groupe en dessous de la carte de l’Hospice Insulaire."
                 }
               ]
             },
@@ -8234,7 +8210,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "au moins 1 objet, perdez-en 1 de votre choix. Replacez les figurines de tous les membres du groupe sur la carte de l’Hospice Insulaire. Fin de l’ex- ploration."
+                      "v": "au moins 1 objet, perdez-en 1 de votre choix. Replacez les figurines de tous les membres du groupe sur la carte de l’Hospice Insulaire. Fin de l’exploration."
                     }
                   ]
                 }
@@ -9788,7 +9764,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous examinez les dépouilles. Fort heureusement, elles sont bien trop vieilles pour être celles des champions de votre village. Toutefois, vous pouvez peut-être récupérer une partie de leur matériel. Votre attention est attirée par une main momi- fiée serrant un objet brillant. Le bijou est fait d’un matériau étrange qui n’est ni du métal ni du bois. Visiblement, il n’a pas été façonné par la main de l’homme, bien qu’il soit orné d’inscriptions dont l’origine est certainement humaine.",
+                  "v": "Vous examinez les dépouilles. Fort heureusement, elles sont bien trop vieilles pour être celles des champions de votre village. Toutefois, vous pouvez peut-être récupérer une partie de leur matériel. Votre attention est attirée par une main momifiée serrant un objet brillant. Le bijou est fait d’un matériau étrange qui n’est ni du métal ni du bois. Visiblement, il n’a pas été façonné par la main de l’homme, bien qu’il soit orné d’inscriptions dont l’origine est certainement humaine.",
                   "italic": true
                 }
               ]
@@ -9917,7 +9893,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Tout commença lorsque dame Kincaid, la reine veuve de Loin- comtat, contacta Ultan, le marchand le plus riche et le plus influent de Bois-Muraille, afin de lui proposer un mariage. Ultan n’eut pas à réfléchir bien longtemps. Certes, Loincomtat n’était plus que l’ombre de sa gloire passée et les coffres de dame Kincaid ne contenaient rien d’autre que de l’air et des toiles d’araignée, mais avec une telle épouse, il pouvait régner sur deux des plus grandes cités de l’île.",
+                  "v": "Tout commença lorsque dame Kincaid, la reine veuve de Loincomtat, contacta Ultan, le marchand le plus riche et le plus influent de Bois-Muraille, afin de lui proposer un mariage. Ultan n’eut pas à réfléchir bien longtemps. Certes, Loincomtat n’était plus que l’ombre de sa gloire passée et les coffres de dame Kincaid ne contenaient rien d’autre que de l’air et des toiles d’araignée, mais avec une telle épouse, il pouvait régner sur deux des plus grandes cités de l’île.",
                   "italic": true
                 }
               ]
@@ -10538,7 +10514,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ") : peut-être de- vriez-vous renoncer à rechercher l’expédition pour tenter de ramener la paix sur l’île ? Si vous souhaitez œuvrer dans ce sens, rendez visite à l’une des factions belligérantes à Loincomtat ("
+                  "v": ") : peut-être devriez-vous renoncer à rechercher l’expédition pour tenter de ramener la paix sur l’île ? Si vous souhaitez œuvrer dans ce sens, rendez visite à l’une des factions belligérantes à Loincomtat ("
                 },
                 {
                   "t": "text",
@@ -10681,7 +10657,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "» (difficulté 3) et ré- solvez-la."
+                      "v": "» (difficulté 3) et résolvez-la."
                     }
                   ]
                 },
@@ -10968,7 +10944,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous approchez du bûcher et vous apprenez par les membres du cortège que c’est Bors en personne qui s’y trouve. Un vrai chevalier de la Table Ronde ! Il s’est battu pour Bois-Muraille avant d’être tué par Mordred, qui dirigeait les forces de Nid- de-Corbeau.",
+                  "v": "Vous approchez du bûcher et vous apprenez par les membres du cortège que c’est Bors en personne qui s’y trouve. Un vrai chevalier de la Table Ronde ! Il s’est battu pour Bois-Muraille avant d’être tué par Mordred, qui dirigeait les forces de Nid-de-Corbeau.",
                   "italic": true
                 }
               ]
@@ -11142,7 +11118,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "» (difficulté 4) et ré- solvez-la. Ensuite, fin de l’exploration."
+                  "v": "» (difficulté 4) et résolvez-la. Ensuite, fin de l’exploration."
                 }
               ]
             }
@@ -12200,7 +12176,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "), vers l’est et essayez de trou- ver d’autres traces."
+                  "v": "), vers l’est et essayez de trouver d’autres traces."
                 }
               ]
             },
@@ -12308,7 +12284,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "La plus vaste et la plus ancienne de toutes les forêts d’Ava- lon est coupée en deux par une gorge encaissée. Les racines d’arbres gigantesques jaillissent de ses parois, transformant la piste qui mène du nord vers le sud en un dangereux dédale. Des planches de bois, des ponts suspendus et des lanternes, entretenus par les frères jurés des gardiens-pisteurs, contribuent à rendre le chemin un tant soit peu praticable.",
+              "v": "La plus vaste et la plus ancienne de toutes les forêts d’Avalon est coupée en deux par une gorge encaissée. Les racines d’arbres gigantesques jaillissent de ses parois, transformant la piste qui mène du nord vers le sud en un dangereux dédale. Des planches de bois, des ponts suspendus et des lanternes, entretenus par les frères jurés des gardiens-pisteurs, contribuent à rendre le chemin un tant soit peu praticable.",
               "italic": true
             }
           ]
@@ -13313,7 +13289,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "à la place. Ensuite, placez toutes les figurines des membres du groupe dans ce nouveau lieu. Fin de l’explo- ration."
+                      "v": "à la place. Ensuite, placez toutes les figurines des membres du groupe dans ce nouveau lieu. Fin de l’exploration."
                     }
                   ]
                 },
@@ -14283,7 +14259,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "(par personnage) : placez une nouvelle fi- gurine de menhir dans ce lieu et réglez son cadran sur "
+                  "v": "(par personnage) : placez une nouvelle figurine de menhir dans ce lieu et réglez son cadran sur "
                 },
                 {
                   "t": "text",
@@ -14876,7 +14852,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": ". Effec- tuez ensuite un autre choix."
+                      "v": ". Effectuez ensuite un autre choix."
                     }
                   ]
                 },
@@ -14951,7 +14927,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "pour chacune. Effectuez en- suite un autre choix."
+                      "v": "pour chacune. Effectuez ensuite un autre choix."
                     }
                   ]
                 },
@@ -15051,7 +15027,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "À l’autre bout du grand hall, dame Kincaid est assise sur un trône en bois, encadrée d’un côté par son druide conseiller et de l’autre par un garde du corps patibulaire. Ses filles, trois adolescentes, se tiennent à proximité en observant la scène. Un jour, elles devront prendre la place de leur mère. Vous vous adressez à la dame avec courtoisie et vous lui annon- cez que le seigneur Yvain de Cuanacht a récemment quitté ses terres et que vous êtes à sa recherche. À votre grande surprise, dame Kincaid déclare être déjà au courant de la situation. « Il y a moins de deux semaines de cela, cet idiot d’Yvain a essayé de traverser la Vallée des Gardiens pour entrer dans Tuathan depuis le nord, vous apprend-elle. Il a échoué et l’un de ses compagnons a péri. En revenant vers le sud, ils sont arrivés à Bois-Muraille pendant le siège et ont rejoint nos forces, jusqu’à ce que, pour une raison inconnue, ils nous trahissent pour s’infiltrer à l’intérieur de la cité. Dites au bon peuple de Cuanacht qu’il a perdu son seigneur, mais qu’il n’a pas lieu de désespérer. J’ai des plans pour votre communauté… »",
+                  "v": "À l’autre bout du grand hall, dame Kincaid est assise sur un trône en bois, encadrée d’un côté par son druide conseiller et de l’autre par un garde du corps patibulaire. Ses filles, trois adolescentes, se tiennent à proximité en observant la scène. Un jour, elles devront prendre la place de leur mère. Vous vous adressez à la dame avec courtoisie et vous lui annoncez que le seigneur Yvain de Cuanacht a récemment quitté ses terres et que vous êtes à sa recherche. À votre grande surprise, dame Kincaid déclare être déjà au courant de la situation. « Il y a moins de deux semaines de cela, cet idiot d’Yvain a essayé de traverser la Vallée des Gardiens pour entrer dans Tuathan depuis le nord, vous apprend-elle. Il a échoué et l’un de ses compagnons a péri. En revenant vers le sud, ils sont arrivés à Bois-Muraille pendant le siège et ont rejoint nos forces, jusqu’à ce que, pour une raison inconnue, ils nous trahissent pour s’infiltrer à l’intérieur de la cité. Dites au bon peuple de Cuanacht qu’il a perdu son seigneur, mais qu’il n’a pas lieu de désespérer. J’ai des plans pour votre communauté… »",
                   "italic": true
                 }
               ]
@@ -15356,7 +15332,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Vous avez terminé le chapitre en cours ! Un per- sonnage au choix gagne la carte Secret "
+                  "v": "Vous avez terminé le chapitre en cours ! Un personnage au choix gagne la carte Secret "
                 },
                 {
                   "t": "text",
@@ -15375,7 +15351,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "». Défaussez toutes les cartes Événements, y com- pris les quêtes actives. Ensuite, sauvegardez votre partie ou prenez la carte de mise en place du chapitre "
+                  "v": "». Défaussez toutes les cartes Événements, y compris les quêtes actives. Ensuite, sauvegardez votre partie ou prenez la carte de mise en place du chapitre "
                 },
                 {
                   "t": "text",
@@ -15399,7 +15375,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Suivant les conseils de la tête, vous entrez dans la cité et vous restez caché toute la journée. Vous ressortez un peu après mi- nuit et la tête vous guide vers une place dans la cité basse. Loin du dolmen et des regards indiscrets.",
+                  "v": "Suivant les conseils de la tête, vous entrez dans la cité et vous restez caché toute la journée. Vous ressortez un peu après minuit et la tête vous guide vers une place dans la cité basse. Loin du dolmen et des regards indiscrets.",
                   "italic": true
                 }
               ]
@@ -15593,7 +15569,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Quand vous la révélez en présence de dame Kincaid, la tête siffle et vocifère des chapelets de jurons. La régente de Loin- comtat ne semble pas tout impressionnée.",
+                  "v": "Quand vous la révélez en présence de dame Kincaid, la tête siffle et vocifère des chapelets de jurons. La régente de Loincomtat ne semble pas tout impressionnée.",
                   "italic": true
                 }
               ]
@@ -15977,7 +15953,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "– fin de l’explo- ration."
+                      "v": "– fin de l’exploration."
                     }
                   ]
                 },
@@ -18051,7 +18027,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "il y a toujours un moyen de récolter suffisamment de res- sources pour raviver le menhir suivant. Quand vous êtes coincés, explorez !"
+                  "v": "il y a toujours un moyen de récolter suffisamment de ressources pour raviver le menhir suivant. Quand vous êtes coincés, explorez !"
                 }
               ]
             }
@@ -18171,7 +18147,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "- parts les protégeront ",
+                  "v": "parts les protégeront ",
                   "bold": true
                 },
                 {
@@ -18198,7 +18174,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "») – allez à l’en- trée 10."
+                  "v": "») – allez à l’entrée 10."
                 }
               ]
             },
@@ -18462,7 +18438,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "- jours protégé le peuple ",
+                      "v": "jours protégé le peuple ",
                       "bold": true
                     },
                     {
@@ -19206,7 +19182,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "(1 ou 2 per- sonnages), "
+                  "v": "(1 ou 2 personnages), "
                 },
                 {
                   "t": "text",
@@ -20321,7 +20297,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "« Dites-moi, brave voyageur, que feriez-vous à ma place ? Dois- je continuer cette quête impossible ou faut-il que je retourne auprès de mes frères ? »",
+                  "v": "« Dites-moi, brave voyageur, que feriez-vous à ma place ? Dois-je continuer cette quête impossible ou faut-il que je retourne auprès de mes frères ? »",
                   "italic": true
                 }
               ]
@@ -21195,7 +21171,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», fin de l’explo- ration. Sinon, lisez ce qui suit :"
+                  "v": "», fin de l’exploration. Sinon, lisez ce qui suit :"
                 }
               ]
             },
@@ -22306,7 +22282,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "allez chercher Siobhan dans Nouvelle Camelot As- siégée ("
+                  "v": "allez chercher Siobhan dans Nouvelle Camelot Assiégée ("
                 },
                 {
                   "t": "text",
@@ -22496,7 +22472,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Défaussez toutes les cartes Événements, y compris les quêtes actives. Ensuite, sauvegar- dez votre partie ou prenez la carte de mise en place du chapitre "
+                  "v": ". Défaussez toutes les cartes Événements, y compris les quêtes actives. Ensuite, sauvegardez votre partie ou prenez la carte de mise en place du chapitre "
                 },
                 {
                   "t": "text",
@@ -22621,7 +22597,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Vous avez terminé le chapitre en cours ! Un per- sonnage au choix gagne la carte Secret "
+                  "v": "Vous avez terminé le chapitre en cours ! Un personnage au choix gagne la carte Secret "
                 },
                 {
                   "t": "text",
@@ -22695,7 +22671,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "– Vos alliés de Camelot ne vont pas appré- cier. Fin de l’exploration."
+                      "v": "– Vos alliés de Camelot ne vont pas apprécier. Fin de l’exploration."
                     }
                   ]
                 }
@@ -23028,7 +23004,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Défaussez toutes les cartes Événements, y compris les quêtes actives. Ensuite, sauvegar- dez votre partie ou prenez la carte de mise en place du chapitre "
+                  "v": ". Défaussez toutes les cartes Événements, y compris les quêtes actives. Ensuite, sauvegardez votre partie ou prenez la carte de mise en place du chapitre "
                 },
                 {
                   "t": "text",
@@ -23188,7 +23164,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Défaussez toutes les cartes Événements, y compris les quêtes actives. Ensuite, sauvegar- dez votre partie ou prenez la carte de mise en place du chapitre "
+                  "v": ". Défaussez toutes les cartes Événements, y compris les quêtes actives. Ensuite, sauvegardez votre partie ou prenez la carte de mise en place du chapitre "
                 },
                 {
                   "t": "text",
@@ -23717,7 +23693,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "l’écorce d’un petit arbre a récemment été arrachée. Y au- rait-il un cerf dans les parages ? ",
+                      "v": "l’écorce d’un petit arbre a récemment été arrachée. Y aurait-il un cerf dans les parages ? ",
                       "italic": true
                     },
                     {
@@ -24885,7 +24861,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "(-1 par person- nage)."
+                  "v": "(-1 par personnage)."
                 }
               ]
             },
@@ -25791,7 +25767,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "», reti- rez cette carte Lieu de la partie et remplacez-la par le "
+              "v": "», retirez cette carte Lieu de la partie et remplacez-la par le "
             },
             {
               "t": "text",
@@ -25984,7 +25960,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Si vous perdez, au lieu d’appliquer les règles d’échec de la carte, dé- placez votre groupe vers le lieu révélé relié à Bois-Muraille doté du plus petit numéro. Fin de l’exploration. Sinon, allez à l’entrée 5."
+                  "v": "Si vous perdez, au lieu d’appliquer les règles d’échec de la carte, déplacez votre groupe vers le lieu révélé relié à Bois-Muraille doté du plus petit numéro. Fin de l’exploration. Sinon, allez à l’entrée 5."
                 }
               ]
             }
@@ -26753,7 +26729,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "– piochez les 5 premières cartes du pa- quet Objet. Vous pouvez acheter celles que vous souhaitez pour 3 "
+                      "v": "– piochez les 5 premières cartes du paquet Objet. Vous pouvez acheter celles que vous souhaitez pour 3 "
                     },
                     {
                       "t": "text",
@@ -26784,7 +26760,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "pour chacune. Effectuez en- suite un autre choix."
+                      "v": "pour chacune. Effectuez ensuite un autre choix."
                     }
                   ]
                 },
@@ -27157,7 +27133,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "». Résolvez la ren- contre grise « "
+                  "v": "». Résolvez la rencontre grise « "
                 },
                 {
                   "t": "text",
@@ -28394,7 +28370,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Sur le côté, un petit sentier grimpe le long de la pente pour rejoindre l’oreille exposée de la statue. Vous pouvez aussi faci- lement grimper sur le visage.",
+                  "v": "Sur le côté, un petit sentier grimpe le long de la pente pour rejoindre l’oreille exposée de la statue. Vous pouvez aussi facilement grimper sur le visage.",
                   "italic": true
                 }
               ]
@@ -30216,7 +30192,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous discutez un moment avec l’homme d’âge mûr, un forgeron nommé Morfran, ainsi qu’avec le jeune homme, un acolyte répondant au nom de Bréagach. Le forgeron se vante d’avoir aidé les gens à échapper à l’esclavage lorsqu’il était à Broch Cruach, tandis que l’acolyte prétend avoir passé des mois à Blanc- Lichen à soigner des malades atteints d’une étrange affliction. Les deux actes semblent nobles. Peu après, une femme vient vous trouver, en se présentant comme une cousine du défunt Geraint. Elle n’est pas certaine de pouvoir faire confiance à ces deux hommes et vous demande d’enquêter sur leur passé avant de prendre une décision.",
+                  "v": "Vous discutez un moment avec l’homme d’âge mûr, un forgeron nommé Morfran, ainsi qu’avec le jeune homme, un acolyte répondant au nom de Bréagach. Le forgeron se vante d’avoir aidé les gens à échapper à l’esclavage lorsqu’il était à Broch Cruach, tandis que l’acolyte prétend avoir passé des mois à Blanc-Lichen à soigner des malades atteints d’une étrange affliction. Les deux actes semblent nobles. Peu après, une femme vient vous trouver, en se présentant comme une cousine du défunt Geraint. Elle n’est pas certaine de pouvoir faire confiance à ces deux hommes et vous demande d’enquêter sur leur passé avant de prendre une décision.",
                   "italic": true
                 }
               ]
@@ -30557,7 +30533,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Défaussez toutes les cartes Événements, y compris les quêtes actives. Ensuite, sauvegardez votre partie ou pre- nez la carte de mise en place du chapitre "
+                  "v": ". Défaussez toutes les cartes Événements, y compris les quêtes actives. Ensuite, sauvegardez votre partie ou prenez la carte de mise en place du chapitre "
                 },
                 {
                   "t": "text",
@@ -31164,7 +31140,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "» et que Bun- dorca ("
+                  "v": "» et que Bundorca ("
                 },
                 {
                   "t": "text",
@@ -32266,7 +32242,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "« Il y a des siècles, Bundorca et Falfuar ont passé un accord écrit permettant de se partager l’unique menhir. Mais au- jourd’hui, Falfuar veut briser ce traité. Le menhir allait d’un village à l’autre à chaque changement de saison et là, sous prétexte que l’automne est trop long, ils veulent subitement récupérer le menhir. Je vous en prie, vous devez essayer de les raisonner. Nous ne pouvons pas nous permettre de perdre notre menhir maintenant. Bundorca compte bien plus d’habitants que ce qu’il en reste à Falfuar ! »",
+                  "v": "« Il y a des siècles, Bundorca et Falfuar ont passé un accord écrit permettant de se partager l’unique menhir. Mais aujourd’hui, Falfuar veut briser ce traité. Le menhir allait d’un village à l’autre à chaque changement de saison et là, sous prétexte que l’automne est trop long, ils veulent subitement récupérer le menhir. Je vous en prie, vous devez essayer de les raisonner. Nous ne pouvons pas nous permettre de perdre notre menhir maintenant. Bundorca compte bien plus d’habitants que ce qu’il en reste à Falfuar ! »",
                   "italic": true
                 }
               ]
@@ -32532,7 +32508,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "». Fin de l’ex- ploration."
+                  "v": "». Fin de l’exploration."
                 }
               ]
             }
@@ -32832,7 +32808,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Cherchez et résolvez la ren- contre bleue « "
+                  "v": ". Cherchez et résolvez la rencontre bleue « "
                 },
                 {
                   "t": "text",
@@ -33224,7 +33200,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": ") – piochez des cartes Objet jusqu’à trouver une carte Com- pagnon non-animal. Prenez ce compagnon et remélangez les autres cartes dans le paquet Objet. Fin de l’exploration."
+                      "v": ") – piochez des cartes Objet jusqu’à trouver une carte Compagnon non-animal. Prenez ce compagnon et remélangez les autres cartes dans le paquet Objet. Fin de l’exploration."
                     }
                   ]
                 },
@@ -33311,7 +33287,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "quelque part en Avalon se trouve un cristal qui per- met de déformer le temps. Trouvez-le et libérez l’entité."
+                  "v": "quelque part en Avalon se trouve un cristal qui permet de déformer le temps. Trouvez-le et libérez l’entité."
                 }
               ]
             },
@@ -33647,7 +33623,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "et 1 point dans la caractéris- tique de son choix. Retirez cette carte Lieu de la partie et remplacez-la par le lieu "
+                  "v": "et 1 point dans la caractéristique de son choix. Retirez cette carte Lieu de la partie et remplacez-la par le lieu "
                 },
                 {
                   "t": "text",
@@ -34103,7 +34079,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Si vous ne pouvez pas, piochez 3 rencontres grises et ré- solvez celle dotée de la plus haute valeur. Ensuite, fin de l’exploration."
+                  "v": ". Si vous ne pouvez pas, piochez 3 rencontres grises et résolvez celle dotée de la plus haute valeur. Ensuite, fin de l’exploration."
                 }
               ]
             },
@@ -34621,7 +34597,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "guidez le peuple de Bois-Muraille vers l’un des en- droits sûrs d’Avalon."
+                  "v": "guidez le peuple de Bois-Muraille vers l’un des endroits sûrs d’Avalon."
                 }
               ]
             },
@@ -34651,7 +34627,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "pour installer vos réfugiés, vous devez choisir l’option « uti- lisez la carte Secret "
+                  "v": "pour installer vos réfugiés, vous devez choisir l’option « utilisez la carte Secret "
                 },
                 {
                   "t": "text",
@@ -34691,7 +34667,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Les hautes terres sont trop étroites pour une communau- té de cette taille. Certaines maisons sont suspendues au bord de la falaise, retenues par des échafaudages précaires faits de bois et de corde. D’autres grimpent les unes sur les autres comme des plantes à la recherche du soleil.",
+              "v": "Les hautes terres sont trop étroites pour une communauté de cette taille. Certaines maisons sont suspendues au bord de la falaise, retenues par des échafaudages précaires faits de bois et de corde. D’autres grimpent les unes sur les autres comme des plantes à la recherche du soleil.",
               "italic": true
             }
           ]
@@ -35075,7 +35051,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», le conflit au Bourg a dégé- néré au point de ne plus pouvoir être arrêté. Retournez au début de ce lieu et effectuez un autre choix."
+                  "v": "», le conflit au Bourg a dégénéré au point de ne plus pouvoir être arrêté. Retournez au début de ce lieu et effectuez un autre choix."
                 }
               ]
             },
@@ -35221,7 +35197,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Ils vous mènent à leur chef, une femme grisonnante vêtue d’une tenue de maçon. Avec des mots simples, elle vous décrit la souffrance des gens du Bourg, livrés en pâture au Wyrd et à la mort rouge, pendant que les seigneurs du royaume se terrent derrière les murailles de Camelot. « Aidez-nous à faire la différence. Si nous parvenons à repousser les laquais de Morgane et à faire le siège du château, peut- être nous entendront-ils ? »",
+                  "v": "Ils vous mènent à leur chef, une femme grisonnante vêtue d’une tenue de maçon. Avec des mots simples, elle vous décrit la souffrance des gens du Bourg, livrés en pâture au Wyrd et à la mort rouge, pendant que les seigneurs du royaume se terrent derrière les murailles de Camelot. « Aidez-nous à faire la différence. Si nous parvenons à repousser les laquais de Morgane et à faire le siège du château, peut-être nous entendront-ils ? »",
                   "italic": true
                 }
               ]
@@ -35256,7 +35232,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "»), allez à l’en- trée 7. Sinon, fin de l’exploration."
+                      "v": "»), allez à l’entrée 7. Sinon, fin de l’exploration."
                     }
                   ]
                 },
@@ -35590,7 +35566,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ", « Bourg Pestiféré » et rempla- cez-la par le lieu "
+                  "v": ", « Bourg Pestiféré » et remplacez-la par le lieu "
                 },
                 {
                   "t": "text",
@@ -35652,7 +35628,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Si vous ne pouvez pas, piochez 3 rencontres grises et ré- solvez celle dotée de la plus haute valeur. Ensuite, fin de l’exploration."
+                  "v": ". Si vous ne pouvez pas, piochez 3 rencontres grises et résolvez celle dotée de la plus haute valeur. Ensuite, fin de l’exploration."
                 }
               ]
             },
@@ -35714,7 +35690,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "» (dif- ficulté 4). Fin de l’exploration."
+                      "v": "» (difficulté 4). Fin de l’exploration."
                     }
                   ]
                 },
@@ -35907,7 +35883,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», vous n’ap- prendrez rien de plus ici. Fin de l’exploration. Sinon, lisez ce qui suit :"
+                  "v": "», vous n’apprendrez rien de plus ici. Fin de l’exploration. Sinon, lisez ce qui suit :"
                 }
               ]
             },
@@ -36539,7 +36515,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous vous réveillez au beau milieu de la nuit. Quelque chose cloche. Le sol se tord vers le haut, obscurcissant le ciel nocturne. Fuyant ce phénomène, vous courez dans la direction opposée. Au bout d’un moment, vous levez la tête et aperce- vez votre campement, ainsi que vous-même, loin au-dessus de votre tête. Vous êtes soudainement incapable de bouger. Vous regardez votre double, lui aussi paralysé, lentement s’enflammer et se consumer, les yeux écarquillés de souffrance et d’horreur.",
+                  "v": "Vous vous réveillez au beau milieu de la nuit. Quelque chose cloche. Le sol se tord vers le haut, obscurcissant le ciel nocturne. Fuyant ce phénomène, vous courez dans la direction opposée. Au bout d’un moment, vous levez la tête et apercevez votre campement, ainsi que vous-même, loin au-dessus de votre tête. Vous êtes soudainement incapable de bouger. Vous regardez votre double, lui aussi paralysé, lentement s’enflammer et se consumer, les yeux écarquillés de souffrance et d’horreur.",
                   "italic": true
                 }
               ]
@@ -38303,7 +38279,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Vous es- sayez d’aider les gens de votre village (3). Vous allez sauver Avalon (8)."
+                  "v": "Vous essayez d’aider les gens de votre village (3). Vous allez sauver Avalon (8)."
                 }
               ]
             },
@@ -38318,7 +38294,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Vous de- mandez d’accéder à Tuathan (3). Vous "
+                  "v": "Vous demandez d’accéder à Tuathan (3). Vous "
                 },
                 {
                   "t": "text",
@@ -38530,7 +38506,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": ". Piochez les 2 premières cartes non-compagnons du paquet Objet. Vous pouvez acheter celles que vous souhai- tez pour 2 "
+                      "v": ". Piochez les 2 premières cartes non-compagnons du paquet Objet. Vous pouvez acheter celles que vous souhaitez pour 2 "
                     },
                     {
                       "t": "text",
@@ -38780,7 +38756,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Vous avez terminé le chapitre en cours ! Un per- sonnage au choix gagne la carte Secret "
+                  "v": "Vous avez terminé le chapitre en cours ! Un personnage au choix gagne la carte Secret "
                 },
                 {
                   "t": "text",
@@ -39247,7 +39223,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Les hautes terres sont trop étroites pour une communau- té de cette taille. Certaines maisons sont suspendues au bord de la falaise, retenues par des échafaudages précaires faits de bois et de corde. D’autres grimpent les unes sur les autres comme des plantes à la recherche du soleil.",
+              "v": "Les hautes terres sont trop étroites pour une communauté de cette taille. Certaines maisons sont suspendues au bord de la falaise, retenues par des échafaudages précaires faits de bois et de corde. D’autres grimpent les unes sur les autres comme des plantes à la recherche du soleil.",
               "italic": true
             }
           ]
@@ -39918,7 +39894,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "chacune. Remé- langez les cartes non acquises dans le paquet Objet. Fin de l’ex- ploration."
+                      "v": "chacune. Remélangez les cartes non acquises dans le paquet Objet. Fin de l’exploration."
                     }
                   ]
                 },
@@ -40066,7 +40042,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», il ne reste plus per- sonne pour vous suivre. Fin de l’exploration. Si vous "
+                  "v": "», il ne reste plus personne pour vous suivre. Fin de l’exploration. Si vous "
                 },
                 {
                   "t": "text",
@@ -40418,7 +40394,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Allez ensuite à l’entrée 4 et appli- quez le résultat."
+                  "v": ". Allez ensuite à l’entrée 4 et appliquez le résultat."
                 }
               ]
             },
@@ -40698,7 +40674,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "Piochez et résolvez une rencontre violette. Ensuite, fin de l’explo- ration."
+                      "v": "Piochez et résolvez une rencontre violette. Ensuite, fin de l’exploration."
                     }
                   ]
                 },
@@ -40907,7 +40883,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Ensuite, placez une figu- rine de Menhir dans ce nouveau lieu et réglez son cadran sur "
+                  "v": ". Ensuite, placez une figurine de Menhir dans ce nouveau lieu et réglez son cadran sur "
                 },
                 {
                   "t": "text",
@@ -42848,7 +42824,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», il n’y a plus per- sonne ici. Fin de l’exploration."
+                  "v": "», il n’y a plus personne ici. Fin de l’exploration."
                 }
               ]
             },
@@ -44019,7 +43995,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous passez devant des tombes creusées à flanc de colline. Les héros d’antan ont visiblement été enterrés en grande pompe. Des fresques finement ouvragées détaillent la conquête d’Ava- lon : l’arrivée des colons, les années passées à défendre le Premier Fort, une campagne militaire désastreuse, la mort de Merlin et, pour finir, une percée couronnée par un assaut sur Tuathan, mené par Arthur en personne, accompagné d’une mystérieuse Précurseuse.",
+                  "v": "Vous passez devant des tombes creusées à flanc de colline. Les héros d’antan ont visiblement été enterrés en grande pompe. Des fresques finement ouvragées détaillent la conquête d’Avalon : l’arrivée des colons, les années passées à défendre le Premier Fort, une campagne militaire désastreuse, la mort de Merlin et, pour finir, une percée couronnée par un assaut sur Tuathan, mené par Arthur en personne, accompagné d’une mystérieuse Précurseuse.",
                   "italic": true
                 }
               ]
@@ -44160,7 +44136,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», Agravain est déjà parti. Fin de l’explora- tion. Sinon, lisez ce qui suit :"
+                  "v": "», Agravain est déjà parti. Fin de l’exploration. Sinon, lisez ce qui suit :"
                 }
               ]
             },
@@ -44748,7 +44724,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "». Ensuite, choi- sissez une option :"
+                  "v": "». Ensuite, choisissez une option :"
                 }
               ]
             },
@@ -44975,7 +44951,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "– piochez et résolvez une rencontre bleue. Ensuite, fin de l’explo- ration."
+                      "v": "– piochez et résolvez une rencontre bleue. Ensuite, fin de l’exploration."
                     }
                   ]
                 },
@@ -45572,7 +45548,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "une femme revient de la Pierre des Rancunes en souriant. Elle vous explique que cet endroit constitue le fondement d’Ava- lon. Chaque fois qu’elle est confrontée à un problème ou un doute législatif, elle vient ici et trouve toujours une solution.",
+                      "v": "une femme revient de la Pierre des Rancunes en souriant. Elle vous explique que cet endroit constitue le fondement d’Avalon. Chaque fois qu’elle est confrontée à un problème ou un doute législatif, elle vient ici et trouve toujours une solution.",
                       "italic": true
                     },
                     {
@@ -46031,7 +46007,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Il n’y a pas vraiment de raison valable de s’aventurer dans la Mer d’Adiante. Au fil des ans, divers marchands et voyageurs audacieux ont tenté de l’utiliser comme raccourci sur le périple long et risqué qui sépare Camelot de Nid- de-Corbeau. La plupart d’entre eux ont appris à leurs dépens à quel point cet endroit est dangereux, l’épais tapis de feuilles vertes dissimulant toutes sortes de ravins et autres déclivités périlleuses.",
+              "v": "Il n’y a pas vraiment de raison valable de s’aventurer dans la Mer d’Adiante. Au fil des ans, divers marchands et voyageurs audacieux ont tenté de l’utiliser comme raccourci sur le périple long et risqué qui sépare Camelot de Nid-de-Corbeau. La plupart d’entre eux ont appris à leurs dépens à quel point cet endroit est dangereux, l’épais tapis de feuilles vertes dissimulant toutes sortes de ravins et autres déclivités périlleuses.",
               "italic": true
             }
           ]
@@ -47278,7 +47254,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "» ci- contre. Effectuez ensuite un autre choix."
+                      "v": "» ci-contre. Effectuez ensuite un autre choix."
                     }
                   ]
                 }
@@ -47791,7 +47767,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "- rable puanteur ",
+                      "v": "rable puanteur ",
                       "bold": true
                     },
                     {
@@ -49729,7 +49705,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "», vous pou- vez aller à l’entrée 12. Sinon, allez à l’entrée 13."
+              "v": "», vous pouvez aller à l’entrée 12. Sinon, allez à l’entrée 13."
             }
           ]
         }
@@ -49789,7 +49765,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ", puis gagnez la 4e partie de ce statut. Fin de l’ex- ploration."
+                  "v": ", puis gagnez la 4e partie de ce statut. Fin de l’exploration."
                 }
               ]
             }
@@ -50150,7 +50126,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Retournez à l’entrée 2 et effec- tuez un autre choix."
+                  "v": ". Retournez à l’entrée 2 et effectuez un autre choix."
                 }
               ]
             }
@@ -50444,7 +50420,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», fin de l’explo- ration. Sinon poursuivez la lecture : "
+                  "v": "», fin de l’exploration. Sinon poursuivez la lecture : "
                 },
                 {
                   "t": "text",
@@ -50561,7 +50537,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Les remparts semblent s’éloigner à chacun de vos pas. Bien- tôt, ils disparaissent totalement. Est-ce vous qui n’",
+                  "v": "Les remparts semblent s’éloigner à chacun de vos pas. Bientôt, ils disparaissent totalement. Est-ce vous qui n’",
                   "italic": true
                 },
                 {
@@ -50599,7 +50575,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», fin de l’explo- ration. Sinon poursuivez la lecture : "
+                  "v": "», fin de l’exploration. Sinon poursuivez la lecture : "
                 },
                 {
                   "t": "text",
@@ -51597,7 +51573,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Fin de l’explo- ration."
+                  "v": ". Fin de l’exploration."
                 }
               ]
             }
@@ -52627,7 +52603,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": ", retirez cette carte Lieu de la par- tie et remplacez-la par le lieu "
+              "v": ", retirez cette carte Lieu de la partie et remplacez-la par le lieu "
             },
             {
               "t": "text",
@@ -52931,7 +52907,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous repérez facilement les bannières de votre allié, qui claquent dans le vent au-dessus de la mer de tentes comme une sarabande de guivres. Vous approchez de la tente princi- pale lorsqu’un messager vous arrête. « Je dois vous remettre ceci ». Vous déroulez le parchemin qu’il vous tend. Il semble que l’une des factions rivales vous convie à une réunion secrète. Cela ressemble à de la traîtrise… mais la traîtrise, ça peut rapporter gros !",
+                  "v": "Vous repérez facilement les bannières de votre allié, qui claquent dans le vent au-dessus de la mer de tentes comme une sarabande de guivres. Vous approchez de la tente principale lorsqu’un messager vous arrête. « Je dois vous remettre ceci ». Vous déroulez le parchemin qu’il vous tend. Il semble que l’une des factions rivales vous convie à une réunion secrète. Cela ressemble à de la traîtrise… mais la traîtrise, ça peut rapporter gros !",
                   "italic": true
                 }
               ]
@@ -53646,7 +53622,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», allez à l’en- trée 15. Si vous "
+                  "v": "», allez à l’entrée 15. Si vous "
                 },
                 {
                   "t": "text",
@@ -53715,7 +53691,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», allez à l’en- trée 15. Si vous "
+                  "v": "», allez à l’entrée 15. Si vous "
                 },
                 {
                   "t": "text",
@@ -53784,7 +53760,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», allez à l’en- trée 15. Si vous "
+                  "v": "», allez à l’entrée 15. Si vous "
                 },
                 {
                   "t": "text",
@@ -53939,7 +53915,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Vous avez accompli votre quête. Trouvez la carte cha- pitre "
+                  "v": "Vous avez accompli votre quête. Trouvez la carte chapitre "
                 },
                 {
                   "t": "text",
@@ -54023,7 +53999,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Vous ne vous souvenez pas de grand-chose de la boucherie de cette nuit-là. Le matin venu, couvert de sang et épuisé, vous quittez le campement pour vous rendre sur la colline voisine. De là, vous contemplez l’ampleur du carnage. Votre allié se tient à vos côtés, le sourire aux lèvres. « Ainsi, nous avons gagné, n’est-ce pas ? » Vous n’en êtes pas si sûr. La guerre n’est pas terminée et jusqu’à présent, vos tentatives pour ramener la paix n’ont fait qu’ouvrir la voie à de nouveaux massacres. « Maintenant, continue votre allié, nous devons consolider notre pouvoir. Convaincre le peuple que nous sommes les sau- veurs d’Avalon. J’ai connaissance de quelque chose qui pourrait nous y aider… »",
+                  "v": "Vous ne vous souvenez pas de grand-chose de la boucherie de cette nuit-là. Le matin venu, couvert de sang et épuisé, vous quittez le campement pour vous rendre sur la colline voisine. De là, vous contemplez l’ampleur du carnage. Votre allié se tient à vos côtés, le sourire aux lèvres. « Ainsi, nous avons gagné, n’est-ce pas ? » Vous n’en êtes pas si sûr. La guerre n’est pas terminée et jusqu’à présent, vos tentatives pour ramener la paix n’ont fait qu’ouvrir la voie à de nouveaux massacres. « Maintenant, continue votre allié, nous devons consolider notre pouvoir. Convaincre le peuple que nous sommes les sauveurs d’Avalon. J’ai connaissance de quelque chose qui pourrait nous y aider… »",
                   "italic": true
                 }
               ]
@@ -54051,7 +54027,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», chaque per- sonnage perd 4 "
+                  "v": "», chaque personnage perd 4 "
                 },
                 {
                   "t": "text",
@@ -54096,7 +54072,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», chaque per- sonnage perd 4 "
+                  "v": "», chaque personnage perd 4 "
                 },
                 {
                   "t": "text",
@@ -54142,7 +54118,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "», chaque per- sonnage perd 4 "
+                  "v": "», chaque personnage perd 4 "
                 },
                 {
                   "t": "text",
@@ -54179,7 +54155,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Vous avez accompli votre quête. Trouvez la carte cha- pitre "
+                  "v": "Vous avez accompli votre quête. Trouvez la carte chapitre "
                 },
                 {
                   "t": "text",
@@ -54777,7 +54753,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "De hautes falaises et un long pont étroit assurent la sécurité de la cité la plus reculée de tout Avalon. Les habitants de ces demeures taillées dans la roche sont connus pour leur ténacité au combat, ainsi que pour leurs coutumes sombres et dérangeantes. Alors que vous approchez de la ville, vous vous sentez mal à l’aise. Les rumeurs prétendent que plusieurs voyageurs qui sont venus ici ont fini leur vie dans une douloureuse agonie sur l’autel sanglant de Mor- rigan, la déesse de la mort et des corbeaux.",
+              "v": "De hautes falaises et un long pont étroit assurent la sécurité de la cité la plus reculée de tout Avalon. Les habitants de ces demeures taillées dans la roche sont connus pour leur ténacité au combat, ainsi que pour leurs coutumes sombres et dérangeantes. Alors que vous approchez de la ville, vous vous sentez mal à l’aise. Les rumeurs prétendent que plusieurs voyageurs qui sont venus ici ont fini leur vie dans une douloureuse agonie sur l’autel sanglant de Morrigan, la déesse de la mort et des corbeaux.",
               "italic": true
             }
           ]
@@ -55651,7 +55627,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "À Nid-de-Corbeau, il est impossible pour un étranger de se fondre dans la masse. Pour les pâles habitants aux yeux larmoyants de cette cité, vous resterez à jamais un étranger. Il n’existe ni place principale ni quartier commerçant. Rien qu’un dédale de sentiers étroits qui serpentent entre les falaises. Au- cun endroit qui ressemblerait à une boutique ou à une taverne. Où que vous alliez, des regards suspicieux vous accompagnent.",
+                  "v": "À Nid-de-Corbeau, il est impossible pour un étranger de se fondre dans la masse. Pour les pâles habitants aux yeux larmoyants de cette cité, vous resterez à jamais un étranger. Il n’existe ni place principale ni quartier commerçant. Rien qu’un dédale de sentiers étroits qui serpentent entre les falaises. Aucun endroit qui ressemblerait à une boutique ou à une taverne. Où que vous alliez, des regards suspicieux vous accompagnent.",
                   "italic": true
                 }
               ]
@@ -55856,7 +55832,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Les regards suspects et les réponses laconiques vous indiquent qu’à trop poser de questions, vous allez finir par vous attirer des ennuis. La seule chose que vous apprenez, c’est que les au- tochtones ne vénèrent pas Morrigan elle-même, mais chacun de ses trois aspects : Nemain, dame de la guerre et du carnage ; Badb, dame des corbeaux et de prophéties et Macha, la dame des rois et des pouvoirs terrestres.",
+                  "v": "Les regards suspects et les réponses laconiques vous indiquent qu’à trop poser de questions, vous allez finir par vous attirer des ennuis. La seule chose que vous apprenez, c’est que les autochtones ne vénèrent pas Morrigan elle-même, mais chacun de ses trois aspects : Nemain, dame de la guerre et du carnage ; Badb, dame des corbeaux et de prophéties et Macha, la dame des rois et des pouvoirs terrestres.",
                   "italic": true
                 }
               ]
@@ -56982,7 +56958,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Ces ruines imposantes sont faites de blocs de pierre brune. Est- ce de la brique ? À votre connaissance, c’est un matériau très coûteux. Pourtant, il semble avoir été utilisé pour l’ensemble de la bâtisse. Vous entrez dans un vestibule orné de bas-reliefs représentant des humains chauves vêtus de jupes de feuilles.",
+                  "v": "Ces ruines imposantes sont faites de blocs de pierre brune. Est-ce de la brique ? À votre connaissance, c’est un matériau très coûteux. Pourtant, il semble avoir été utilisé pour l’ensemble de la bâtisse. Vous entrez dans un vestibule orné de bas-reliefs représentant des humains chauves vêtus de jupes de feuilles.",
                   "italic": true
                 }
               ]
@@ -57491,7 +57467,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "») – allez à l’en- trée 15."
+                      "v": "») – allez à l’entrée 15."
                     }
                   ]
                 },
@@ -59309,7 +59285,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Tavernes de fortune, étals branlants aussi bien chargés d’anti- quités bizarres que de produits plus courants, brouhaha ambiant : on se croirait presque sur le marché d’un village normal.",
+                  "v": "Tavernes de fortune, étals branlants aussi bien chargés d’antiquités bizarres que de produits plus courants, brouhaha ambiant : on se croirait presque sur le marché d’un village normal.",
                   "italic": true
                 }
               ]
@@ -61969,7 +61945,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Votre regard plonge dans le sien et des questions vous tarau- dent l’esprit : l’Ordre peut-il retrouver sa gloire passée ? Dans tous les cas, mérite-t-il une deuxième chance, malgré l’incapacité qu’il a démontrée à protéger le peuple ?",
+                  "v": "Votre regard plonge dans le sien et des questions vous taraudent l’esprit : l’Ordre peut-il retrouver sa gloire passée ? Dans tous les cas, mérite-t-il une deuxième chance, malgré l’incapacité qu’il a démontrée à protéger le peuple ?",
                   "italic": true
                 }
               ]
@@ -61985,7 +61961,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "reformez la Table Ronde et aidez la plupart des che- valiers à atteindre leurs buts."
+                  "v": "reformez la Table Ronde et aidez la plupart des chevaliers à atteindre leurs buts."
                 }
               ]
             },
@@ -62015,7 +61991,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "ces tâches sont mutuellement exclusives. Pour les accom- plir, vous devez acquérir six parties sur les huit de l’un des statuts suivants : « "
+                  "v": "ces tâches sont mutuellement exclusives. Pour les accomplir, vous devez acquérir six parties sur les huit de l’un des statuts suivants : « "
                 },
                 {
                   "t": "text",
@@ -62246,7 +62222,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "(requiert au moins 5 parties diffé- rentes du statut « "
+                      "v": "(requiert au moins 5 parties différentes du statut « "
                     },
                     {
                       "t": "text",
@@ -63073,7 +63049,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "– allez à l’en- trée 14."
+                      "v": "– allez à l’entrée 14."
                     }
                   ]
                 },
@@ -63673,7 +63649,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Les portes sont ouvertes, mais un groupe composé des cheva- liers, de soldats et de scribes bloque le passage. Ils fouillent et interrogent tous ceux qui demandent à entrer au château. Seuls ceux qui transportent des biens utiles sont acceptés et encore, sans leurs armes.",
+                  "v": "Les portes sont ouvertes, mais un groupe composé des chevaliers, de soldats et de scribes bloque le passage. Ils fouillent et interrogent tous ceux qui demandent à entrer au château. Seuls ceux qui transportent des biens utiles sont acceptés et encore, sans leurs armes.",
                   "italic": true
                 }
               ]
@@ -63693,7 +63669,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous avez de la chance. Dès qu’ils vous aperçoivent, les cheva- liers vous interpellent et vous font signe de passer.",
+                  "v": "Vous avez de la chance. Dès qu’ils vous aperçoivent, les chevaliers vous interpellent et vous font signe de passer.",
                   "italic": true
                 }
               ]
@@ -63831,7 +63807,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "de son choix. Divisez la somme totale dépensée par le nombre de per- sonnages (en arrondissant à l’inférieur). Mettez de côté un nombre de marqueurs égal au résultat, puis allez à l’entrée 15."
+                  "v": "de son choix. Divisez la somme totale dépensée par le nombre de personnages (en arrondissant à l’inférieur). Mettez de côté un nombre de marqueurs égal au résultat, puis allez à l’entrée 15."
                 }
               ]
             }
@@ -64598,7 +64574,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "« Une fois de plus, Camelot n’a pas été à même de résoudre ses propres problèmes. Les chevaliers d’antan, le premier Lancelot, les fondateurs de l’ordre, auraient-ils pu tomber si bas ? N’est- ce pas la preuve que nous sommes indignes de leur héritage ? À moins que… »",
+                  "v": "« Une fois de plus, Camelot n’a pas été à même de résoudre ses propres problèmes. Les chevaliers d’antan, le premier Lancelot, les fondateurs de l’ordre, auraient-ils pu tomber si bas ? N’est-ce pas la preuve que nous sommes indignes de leur héritage ? À moins que… »",
                   "italic": true
                 }
               ]
@@ -65211,7 +65187,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous approchez de l’une des créatures. Au départ, elle est agacée par votre présence, mais au bout d’un moment, vous par- venez à l’enfourcher et elle part à toute allure. Lorsqu’elle finit par s’arrêter, les bâtiments qui vous entourent sont toujours bizarres, mais moins dérangeants. Lorsque vous descendez de votre monture, elle s’écroule sous son propre poids. Les lois naturelles qui la maintenaient en vie ne s’appliquent visiblement plus dans cette partie de Tuathan.",
+                  "v": "Vous approchez de l’une des créatures. Au départ, elle est agacée par votre présence, mais au bout d’un moment, vous parvenez à l’enfourcher et elle part à toute allure. Lorsqu’elle finit par s’arrêter, les bâtiments qui vous entourent sont toujours bizarres, mais moins dérangeants. Lorsque vous descendez de votre monture, elle s’écroule sous son propre poids. Les lois naturelles qui la maintenaient en vie ne s’appliquent visiblement plus dans cette partie de Tuathan.",
                   "italic": true
                 }
               ]
@@ -65649,7 +65625,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous utilisez vos armes sur la membrane, mais elles rebon- dissent sans causer de dommages.",
+                  "v": "Vous utilisez vos armes sur la membrane, mais elles rebondissent sans causer de dommages.",
                   "italic": true
                 }
               ]
@@ -66233,7 +66209,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Dans l’une des bâtisses déformées, vous découvrez deux chau- drons noirs remplis d’acide en ébullition, séparés par un plateau de wyrdacier.",
+                  "v": "Dans l’une des bâtisses déformées, vous découvrez deux chaudrons noirs remplis d’acide en ébullition, séparés par un plateau de wyrdacier.",
                   "italic": true
                 }
               ]
@@ -66250,7 +66226,7 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "– tout ça ne vous dit rien qui vaille. Fin de l’ex- ploration."
+                      "v": "– tout ça ne vous dit rien qui vaille. Fin de l’exploration."
                     }
                   ]
                 },
@@ -66311,7 +66287,7 @@ export const JOURNAL_DATA = {
                       "runs": [
                         {
                           "t": "text",
-                          "v": "Les objets et ressources que vous sacrifiez seront défaus- sés. Une fois les deux cadrans placés dans leurs empla- cements respectifs, allez à l’entrée correspondante du livre des secrets :"
+                          "v": "Les objets et ressources que vous sacrifiez seront défaussés. Une fois les deux cadrans placés dans leurs emplacements respectifs, allez à l’entrée correspondante du livre des secrets :"
                         }
                       ],
                       "dial": {
@@ -67442,7 +67418,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "La mousse est confortable et vous dormez paisiblement. Peut- être pourriez-vous rester encore un peu ?",
+                  "v": "La mousse est confortable et vous dormez paisiblement. Peut-être pourriez-vous rester encore un peu ?",
                   "italic": true
                 }
               ]
@@ -68692,7 +68668,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "- vous pas vu vos amis d’enfance ? Le passé était si paisible, si agréable. Vos pensées placides sont interrompues par une douleur lancinante. Votre peau est complètement desséchée. Il vous faut de l’eau.",
+                  "v": "-vous pas vu vos amis d’enfance ? Le passé était si paisible, si agréable. Vos pensées placides sont interrompues par une douleur lancinante. Votre peau est complètement desséchée. Il vous faut de l’eau.",
                   "italic": true
                 }
               ]
@@ -69279,7 +69255,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Ces statues étaient jadis des lieux de culte. Voyez-vous, les Précurseurs pensent que lorsqu’ils meurent et en fonction du jugement de leurs dieux, soit ils accèdent aux plans d’existence supérieurs, situés au-delà des étoiles, soit ils sont envoyés dans les plans inférieurs. Cet enfer glacé et immobile ne possède en rien la grâce du Wyrd. En ce lieu, ils perdent leur troisième œil, se voient privés de deux de leurs bras et sont condamnés à vivre des existences courtes et misérables au cours desquelles ils n’au- ront que peu de chances de se réincarner en êtres supérieurs.",
+              "v": "Ces statues étaient jadis des lieux de culte. Voyez-vous, les Précurseurs pensent que lorsqu’ils meurent et en fonction du jugement de leurs dieux, soit ils accèdent aux plans d’existence supérieurs, situés au-delà des étoiles, soit ils sont envoyés dans les plans inférieurs. Cet enfer glacé et immobile ne possède en rien la grâce du Wyrd. En ce lieu, ils perdent leur troisième œil, se voient privés de deux de leurs bras et sont condamnés à vivre des existences courtes et misérables au cours desquelles ils n’auront que peu de chances de se réincarner en êtres supérieurs.",
               "italic": true
             }
           ]
@@ -70242,7 +70218,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Débarrassé à la fois de ses ennemis et de la Table Ronde, Mor- dred a amassé une puissance considérable et se retrouve à la tête de la plus grande armée d’Avalon. Son armée et son empire ont maintenant besoin d’esclaves. Un village sans défense a tout particulièrement attiré son attention : Cuanacht. Mordred vous demande de guider ses troupes vers Cuanacht et d’en soumettre la population.",
+              "v": "Débarrassé à la fois de ses ennemis et de la Table Ronde, Mordred a amassé une puissance considérable et se retrouve à la tête de la plus grande armée d’Avalon. Son armée et son empire ont maintenant besoin d’esclaves. Un village sans défense a tout particulièrement attiré son attention : Cuanacht. Mordred vous demande de guider ses troupes vers Cuanacht et d’en soumettre la population.",
               "italic": true
             }
           ]
@@ -71747,18 +71723,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "Restau",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "- ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "rer l’Ordre ",
+              "v": "Restaurer l’Ordre ",
               "bold": true
             },
             {
@@ -71838,7 +71803,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Tout commença lorsque dame Kincaid, la reine veuve de Loin- comtat, contacta Ultan, le marchand le plus riche et le plus influent de Bois-Muraille, afin de lui proposer un mariage. Ultan n’eut pas à réfléchir bien longtemps. Certes, Loincomtat n’était plus que l’ombre de sa gloire passée et les coffres de dame Kincaid ne contenaient rien d’autre que de l’air et des toiles d’araignée, mais avec une telle épouse, il pouvait régner sur deux des plus grandes cités de l’île.",
+              "v": "Tout commença lorsque dame Kincaid, la reine veuve de Loincomtat, contacta Ultan, le marchand le plus riche et le plus influent de Bois-Muraille, afin de lui proposer un mariage. Ultan n’eut pas à réfléchir bien longtemps. Certes, Loincomtat n’était plus que l’ombre de sa gloire passée et les coffres de dame Kincaid ne contenaient rien d’autre que de l’air et des toiles d’araignée, mais avec une telle épouse, il pouvait régner sur deux des plus grandes cités de l’île.",
               "italic": true
             }
           ]
@@ -71868,7 +71833,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Autrefois, les druides et les chevaliers de Camelot n’auraient jamais permis qu’un tel conflit puisse avoir lieu. Mais au- jourd’hui, leur influence s’estompe et cette guerre ne se terminera que lorsqu’un camp aura balayé tous ses adversaires.",
+              "v": "Autrefois, les druides et les chevaliers de Camelot n’auraient jamais permis qu’un tel conflit puisse avoir lieu. Mais aujourd’hui, leur influence s’estompe et cette guerre ne se terminera que lorsqu’un camp aura balayé tous ses adversaires.",
               "italic": true
             }
           ]
@@ -72059,18 +72024,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "Renseignements Trou",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "- ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "blants ",
+              "v": "Renseignements Troublants ",
               "bold": true
             },
             {
@@ -72424,18 +72378,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "Diplo",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "- ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "mate ",
+              "v": "Diplomate ",
               "bold": true
             },
             {
@@ -73047,18 +72990,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Il y a plusieurs jours, vous avez été témoin d’une conversa",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "- ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "tion au sujet des chevaliers de la Table Ronde ",
+                  "v": "Il y a plusieurs jours, vous avez été témoin d’une conversation au sujet des chevaliers de la Table Ronde ",
                   "bold": true
                 },
                 {
@@ -73282,18 +73214,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Main Secou",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "- ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "rable ",
+                  "v": "Main Secourable ",
                   "bold": true
                 },
                 {
@@ -73341,7 +73262,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "par per- sonnage, requiert "
+                  "v": "par personnage, requiert "
                 },
                 {
                   "t": "text",
@@ -73581,18 +73502,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "Main Secou",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "- ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "rable ",
+              "v": "Main Secourable ",
               "bold": true
             },
             {
@@ -74127,18 +74037,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "Mission Di",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "- ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "plomatique ",
+              "v": "Mission Diplomatique ",
               "bold": true
             },
             {
@@ -74488,18 +74387,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "Itiné",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "- ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "raires ",
+              "v": "Itinéraires ",
               "bold": true
             },
             {
@@ -74618,18 +74506,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "Fal",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "- ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "fuar à l’Abandon ",
+              "v": "Falfuar à l’Abandon ",
               "bold": true
             },
             {
@@ -75377,18 +75254,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Si vous n’intervenez pas, Cosuil vous dit qu’elle vous retrou",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "- ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "vera plus tard ",
+                  "v": "Si vous n’intervenez pas, Cosuil vous dit qu’elle vous retrouvera plus tard ",
                   "bold": true
                 },
                 {
@@ -75906,7 +75772,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "Vous avez terminé votre quête. Gagnez la 7e par- tie du statut « "
+              "v": "Vous avez terminé votre quête. Gagnez la 7e partie du statut « "
             },
             {
               "t": "text",
@@ -76039,7 +75905,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "« Les choses n’auraient jamais dû se passer ainsi, se lamente-t- elle. Il n’était pas obligé d’y aller. Il ne leur devait rien du tout ! »",
+              "v": "« Les choses n’auraient jamais dû se passer ainsi, se lamente-t-elle. Il n’était pas obligé d’y aller. Il ne leur devait rien du tout ! »",
               "italic": true
             }
           ]
@@ -76163,7 +76029,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "certes, la loi stipule que les possessions d’un chevalier défunt doivent être restituées à Camelot, mais Faël n’était plus vraiment un cheva- lier, pas vrai ? ",
+                  "v": "certes, la loi stipule que les possessions d’un chevalier défunt doivent être restituées à Camelot, mais Faël n’était plus vraiment un chevalier, pas vrai ? ",
                   "italic": true
                 },
                 {
@@ -76387,18 +76253,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "Diplo",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "- ",
-              "bold": true,
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "mate ",
+              "v": "Diplomate ",
               "bold": true
             },
             {
@@ -79124,7 +78979,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Vous démontrez que l’homme est un escroc. Il ne connaît au- cune autre langue, ses cartes sont toutes erronées et il n’avait d’autre but que d’extorquer de l’argent à Cosuil. Cette dernière vous remercie chaleureusement et vous l’accompagnez à la recherche d’un scribe plus compétent. Au moment où vous repartez, vous entendez parler de la Vallée des Gardiens.",
+              "v": "Vous démontrez que l’homme est un escroc. Il ne connaît aucune autre langue, ses cartes sont toutes erronées et il n’avait d’autre but que d’extorquer de l’argent à Cosuil. Cette dernière vous remercie chaleureusement et vous l’accompagnez à la recherche d’un scribe plus compétent. Au moment où vous repartez, vous entendez parler de la Vallée des Gardiens.",
               "italic": true
             }
           ]
@@ -80435,7 +80290,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Traqués sans répit, les champions réapparurent dans la par- tie australe de l’île. Ils entreprirent de se diriger vers l’est, en direction de Camelot, mais furent rattrapés par leur poursuivant dans les plaines sacrées qui se trouvent au sud de Loincomtat. Yvain fut tué en couvrant la retraite de ses compagnons. Fuyant désespérément, les autres arrivèrent au Lac Miroir, où ils trouvèrent refuge auprès de la Dame Pâle. Afin de protéger le Graal de ses congénères, la Dame créa deux leurres : deux Graal corrompus destinés à brouiller les pistes. Les trois derniers membres de l’expédition, Faël, Néante et Erfyr se séparèrent alors, emportant chacun un calice. La victime suivante fut Faël, qui tomba sous les coups du chasseur Précurseur dans les gorges de Tordracine. Par chance, le Graal qu’il transportait était un leurre.",
+              "v": "Traqués sans répit, les champions réapparurent dans la partie australe de l’île. Ils entreprirent de se diriger vers l’est, en direction de Camelot, mais furent rattrapés par leur poursuivant dans les plaines sacrées qui se trouvent au sud de Loincomtat. Yvain fut tué en couvrant la retraite de ses compagnons. Fuyant désespérément, les autres arrivèrent au Lac Miroir, où ils trouvèrent refuge auprès de la Dame Pâle. Afin de protéger le Graal de ses congénères, la Dame créa deux leurres : deux Graal corrompus destinés à brouiller les pistes. Les trois derniers membres de l’expédition, Faël, Néante et Erfyr se séparèrent alors, emportant chacun un calice. La victime suivante fut Faël, qui tomba sous les coups du chasseur Précurseur dans les gorges de Tordracine. Par chance, le Graal qu’il transportait était un leurre.",
               "italic": true
             }
           ]
@@ -80775,7 +80630,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Vous vous repliez, sans trop poser de questions, car votre sau- veur semble au bord de l’épuisement. Vous vous êtes écartés d’une centaine de pas du champ de bataille lorsqu’une flèche vient se ficher dans le dos de la haute silhouette encapuchonnée. Quatre bras surgissent de la cape. La capuche tombe, révélant une longue chevelure noir-bleu. Un cri aigu résonne, dans une langue que vous ne pouvez pas comprendre.",
+              "v": "Vous vous repliez, sans trop poser de questions, car votre sauveur semble au bord de l’épuisement. Vous vous êtes écartés d’une centaine de pas du champ de bataille lorsqu’une flèche vient se ficher dans le dos de la haute silhouette encapuchonnée. Quatre bras surgissent de la cape. La capuche tombe, révélant une longue chevelure noir-bleu. Un cri aigu résonne, dans une langue que vous ne pouvez pas comprendre.",
               "italic": true
             }
           ]
@@ -81239,7 +81094,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": ". Gagnez la 8e partie du sta- tut « "
+              "v": ". Gagnez la 8e partie du statut « "
             },
             {
               "t": "text",
@@ -81681,7 +81536,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "« Vous n’êtes pas aussi parfait que vous le pensez, mais peut- être êtes-vous suffisamment bon ? »",
+              "v": "« Vous n’êtes pas aussi parfait que vous le pensez, mais peut-être êtes-vous suffisamment bon ? »",
               "italic": true
             }
           ]
@@ -82022,7 +81877,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Vous êtes invité à rejoindre la sage-femme et le chef et à par- ticiper aux pourparlers. Ils vous accusent d’être en partie responsable de ce massacre, mais que cette tragédie a cependant servi à établir la paix. C’est pourquoi, en dépit de ce qui s’est passé, vous êtes toujours le bienvenu à Bundorca, ou plutôt à Faldorca, car c’est ainsi que cet endroit s’appellera bientôt.",
+              "v": "Vous êtes invité à rejoindre la sage-femme et le chef et à participer aux pourparlers. Ils vous accusent d’être en partie responsable de ce massacre, mais que cette tragédie a cependant servi à établir la paix. C’est pourquoi, en dépit de ce qui s’est passé, vous êtes toujours le bienvenu à Bundorca, ou plutôt à Faldorca, car c’est ainsi que cet endroit s’appellera bientôt.",
               "italic": true
             }
           ]
@@ -82222,7 +82077,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Au début, vous vous dites que c’est le pouvoir des statues, voire la proximité de Tuathan qui les retient ici. Si c’est le cas, pourquoi n’êtes-vous pas affecté ? Vous demandez au- tour de vous, mais vous n’obtenez que de vagues réponses. Au bout d’un moment, vous finissez par comprendre : la plupart d’entre eux ont honte de rentrer la queue entre les jambes ou de retourner à leurs anciennes vies. Certains se mentent à eux-mêmes, affirmant qu’un jour ils repartiront et découvriront la voie qui mène à Tuathan. Il y a également la pression de cette étrange communauté autarcique, qui soude les gens les uns aux autres.",
+              "v": "Au début, vous vous dites que c’est le pouvoir des statues, voire la proximité de Tuathan qui les retient ici. Si c’est le cas, pourquoi n’êtes-vous pas affecté ? Vous demandez autour de vous, mais vous n’obtenez que de vagues réponses. Au bout d’un moment, vous finissez par comprendre : la plupart d’entre eux ont honte de rentrer la queue entre les jambes ou de retourner à leurs anciennes vies. Certains se mentent à eux-mêmes, affirmant qu’un jour ils repartiront et découvriront la voie qui mène à Tuathan. Il y a également la pression de cette étrange communauté autarcique, qui soude les gens les uns aux autres.",
               "italic": true
             }
           ]
@@ -83067,7 +82922,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": ". Ga- gnez 1 pion Quête. Fin de l’exploration."
+                  "v": ". Gagnez 1 pion Quête. Fin de l’exploration."
                 }
               ]
             },
@@ -83472,7 +83327,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Siobhan est là, avec les autres femmes. Ses cheveux sont à présent aussi noirs que les leurs. Elle vous raconte qu’elle a payé les habitants de Cuanacht pour qu’ils couvrent son éva- sion. Elle en a eu assez de sa mère et a décidé de se rendre à Camelot pour s’entraîner et devenir la prochaine Morgane. Les autres femmes forment un cercle autour d’elle. Elles sont prêtes à mourir pour elle. Siobahn pose une dague contre sa poitrine. Jamais vous ne la capturez vivante !",
+              "v": "Siobhan est là, avec les autres femmes. Ses cheveux sont à présent aussi noirs que les leurs. Elle vous raconte qu’elle a payé les habitants de Cuanacht pour qu’ils couvrent son évasion. Elle en a eu assez de sa mère et a décidé de se rendre à Camelot pour s’entraîner et devenir la prochaine Morgane. Les autres femmes forment un cercle autour d’elle. Elles sont prêtes à mourir pour elle. Siobahn pose une dague contre sa poitrine. Jamais vous ne la capturez vivante !",
               "italic": true
             }
           ]
@@ -83853,7 +83708,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "« Il y a cet humain nommé Orrin… Le descendant de Merlin qui s’est aventuré dans la cité. Trouvez son crannoge, au-delà des plaines sacrées, au sud de l’endroit que votre peuple appelle Loincomtat. Vous pouvez également aller trouver Néante, la dernière de vos compatriotes, dans la Forêt des Murmures. Et, si vous le pouvez… au sud de Camelot s’étend une plage chatoyante. À quelques encablures du rivage, vous découvrirez une relique de mon peuple. Cet objet vous… aidera… » La Dame Pâle perd peu à peu connaissance. « Vous devez par- tir, murmure-t-elle encore. Partez… avant que quelqu’un ne vous trouve. Je vais rester ici… me reposer. »",
+              "v": "« Il y a cet humain nommé Orrin… Le descendant de Merlin qui s’est aventuré dans la cité. Trouvez son crannoge, au-delà des plaines sacrées, au sud de l’endroit que votre peuple appelle Loincomtat. Vous pouvez également aller trouver Néante, la dernière de vos compatriotes, dans la Forêt des Murmures. Et, si vous le pouvez… au sud de Camelot s’étend une plage chatoyante. À quelques encablures du rivage, vous découvrirez une relique de mon peuple. Cet objet vous… aidera… » La Dame Pâle perd peu à peu connaissance. « Vous devez partir, murmure-t-elle encore. Partez… avant que quelqu’un ne vous trouve. Je vais rester ici… me reposer. »",
               "italic": true
             }
           ]
@@ -84179,7 +84034,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "« Vous n’êtes pas aussi parfait que vous le pensez, mais peut- être êtes-vous suffisamment bon ? »",
+              "v": "« Vous n’êtes pas aussi parfait que vous le pensez, mais peut-être êtes-vous suffisamment bon ? »",
               "italic": true
             }
           ]
@@ -84241,7 +84096,7 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": ". Gagnez la 9e partie du sta- tut « "
+              "v": ". Gagnez la 9e partie du statut « "
             },
             {
               "t": "text",
@@ -84356,7 +84211,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "– gagnez la 5e par- tie du statut « "
+                  "v": "– gagnez la 5e partie du statut « "
                 },
                 {
                   "t": "text",
@@ -84433,7 +84288,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "« Le temps n’est pas aux querelles », soupire-t-elle. Elle vous touche le front de l’un de ses longs doigts effilés et l’espace d’un instant, vous ressentez une douleur intense, comme si elle avait planté un tison dans votre crâne. Mais ensuite, vous voyez… tout. Les guerres et les croisades menées au nom du Graal. Les éclaireurs Précurseurs qui quittent Tuathan pour récupérer l’héritage de leur race. Et, finalement, le voile de Wyrd qui s’abat implacablement, clôturant le dernier acte de cette tragédie. La Dame Pâle perd peu à peu connaissance. « Vous devez par- tir, murmure-t-elle encore. Partez… avant que quelqu’un ne vous trouve. Je vais rester ici… me reposer. »",
+              "v": "« Le temps n’est pas aux querelles », soupire-t-elle. Elle vous touche le front de l’un de ses longs doigts effilés et l’espace d’un instant, vous ressentez une douleur intense, comme si elle avait planté un tison dans votre crâne. Mais ensuite, vous voyez… tout. Les guerres et les croisades menées au nom du Graal. Les éclaireurs Précurseurs qui quittent Tuathan pour récupérer l’héritage de leur race. Et, finalement, le voile de Wyrd qui s’abat implacablement, clôturant le dernier acte de cette tragédie. La Dame Pâle perd peu à peu connaissance. « Vous devez partir, murmure-t-elle encore. Partez… avant que quelqu’un ne vous trouve. Je vais rester ici… me reposer. »",
               "italic": true
             }
           ]
@@ -86956,7 +86811,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "Quand vous la trouvez, la bête a le museau plongé à l’intérieur du chariot couvert d’où émane des grognements et des bruits de mastication. Craignant le pire, vous ne laissez au- cune chance à l’animal. Le cœur serré, vous vous approchez du chariot, mais la femme s’interpose pour vous remercier chaleureusement. Vous trouvez son comportement louche et vous la poussez pour soulever la bâche du chariot. Il n’y a personne. Juste un tonneau brisé de hareng mariné et des articles courants. Furieux, vous vous tournez vers la femme.",
+              "v": "Quand vous la trouvez, la bête a le museau plongé à l’intérieur du chariot couvert d’où émane des grognements et des bruits de mastication. Craignant le pire, vous ne laissez aucune chance à l’animal. Le cœur serré, vous vous approchez du chariot, mais la femme s’interpose pour vous remercier chaleureusement. Vous trouvez son comportement louche et vous la poussez pour soulever la bâche du chariot. Il n’y a personne. Juste un tonneau brisé de hareng mariné et des articles courants. Furieux, vous vous tournez vers la femme.",
               "italic": true
             }
           ]
@@ -87199,18 +87054,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "Chute de la Cheva",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "- ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "lerie ",
+                  "v": "Chute de la Chevalerie ",
                   "bold": true
                 },
                 {
@@ -88784,7 +88628,7 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
-              "v": "En approchant du chaudron, vous découvrez qu’il contient le cadavre d’un homme. Sa peau est complètement pelée, laissant apparaître de blessures noirâtres couvertes de sang séché. Mal- heureusement, le chaudron et fendu et craquelé. Il semblerait que quelqu’un ait volé l’or que l’homme de la Mer d’Adiante avait utilisé pour boucher les fissures.",
+              "v": "En approchant du chaudron, vous découvrez qu’il contient le cadavre d’un homme. Sa peau est complètement pelée, laissant apparaître de blessures noirâtres couvertes de sang séché. Malheureusement, le chaudron et fendu et craquelé. Il semblerait que quelqu’un ait volé l’or que l’homme de la Mer d’Adiante avait utilisé pour boucher les fissures.",
               "italic": true
             }
           ]
@@ -88796,18 +88640,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Faites fondre vos objets de valeur pour réparer le chau",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "- ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "dron ",
+                  "v": "Faites fondre vos objets de valeur pour réparer le chaudron ",
                   "bold": true
                 },
                 {
@@ -89940,7 +89773,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "– allez à l’en- trée 740."
+                  "v": "– allez à l’entrée 740."
                 }
               ]
             },
@@ -90249,7 +90082,7 @@ export const JOURNAL_DATA = {
                 },
                 {
                   "t": "text",
-                  "v": "– allez à l’en- trée 740."
+                  "v": "– allez à l’entrée 740."
                 }
               ]
             },

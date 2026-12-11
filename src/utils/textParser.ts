@@ -16,17 +16,19 @@ export interface StatusMention {
   detail?: string;
 }
 
-const KNOWN_STATUS_MAP = new Map<string, StatusDefinition>();
-for (const st of JOURNAL_DATA.statuses) {
-  KNOWN_STATUS_MAP.set(normalizeStatusKey(st.name), st);
-}
-
 export function normalizeStatusKey(name: string): string {
   return name
     .replace(/\s+/g, ' ')
+    .replace(/([a-zàâäéèêëîïôöùûüçœ])-\s+([a-zàâäéèêëîïôöùûüçœ])/gi, '$1$2')
     .replace(/[’']/g, '’')
+    .replace(/[\s.,;:!?]+$/g, '')
     .trim()
     .toLowerCase();
+}
+
+const KNOWN_STATUS_MAP = new Map<string, StatusDefinition>();
+for (const st of JOURNAL_DATA.statuses) {
+  KNOWN_STATUS_MAP.set(normalizeStatusKey(st.name), st);
 }
 
 export function resolveEntryTarget(

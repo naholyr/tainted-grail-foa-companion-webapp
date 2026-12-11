@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { JOURNAL_DATA } from '../data/journalData.js';
 import type { CompanionSaveState, NavTarget, PlayerNote, StatusDefinition } from '../types/journal';
+import { normalizeStatusKey } from '../utils/textParser';
 
 const STORAGE_KEY = 'tainted-grail-companion-v1';
 
@@ -13,6 +14,41 @@ const DEFAULT_STATE: CompanionSaveState = {
   notes: [],
   discoveredLocations: [],
 };
+
+function migrateCheckedStatuses(
+  rawChecked: unknown,
+  customStatuses: StatusDefinition[]
+): Record<string, number[]> {
+  if (!rawChecked || typeof rawChecked !== 'object' || Array.isArray(rawChecked)) {
+    return {};
+  }
+  const canonicalByKey = new Map<string, StatusDefinition>();
+  for (const st of JOURNAL_DATA.statuses) {
+    canonicalByKey.set(normalizeStatusKey(st.name), st);
+  }
+  for (const st of customStatuses) {
+    const key = normalizeStatusKey(st.name);
+    if (!canonicalByKey.has(key)) canonicalByKey.set(key, st);
+  }
+
+  const migrated: Record<string, number[]> = {};
+  for (const [rawName, rawParts] of Object.entries(rawChecked as Record<string, unknown>)) {
+    if (!Array.isArray(rawParts)) continue;
+    const def = canonicalByKey.get(normalizeStatusKey(rawName));
+    const targetName = def ? def.name : rawName;
+    const maxPart = def ? def.parts : 12;
+    const merged = new Set<number>(migrated[targetName] || []);
+    for (const p of rawParts) {
+      if (typeof p === 'number' && Number.isInteger(p) && p >= 1 && p <= maxPart) {
+        merged.add(p);
+      }
+    }
+    if (merged.size > 0) {
+      migrated[targetName] = Array.from(merged).sort((a, b) => a - b);
+    }
+  }
+  return migrated;
+}
 
 function loadInitialState(): CompanionSaveState {
   try {
@@ -32,12 +68,14 @@ function loadInitialState(): CompanionSaveState {
       current = null;
     }
 
+    const customStatuses = Array.isArray(parsed.customStatuses) ? parsed.customStatuses : [];
+
     return {
       version: 2,
       current,
       history,
-      checkedStatuses: parsed.checkedStatuses || {},
-      customStatuses: Array.isArray(parsed.customStatuses) ? parsed.customStatuses : [],
+      checkedStatuses: migrateCheckedStatuses(parsed.checkedStatuses, customStatuses),
+      customStatuses,
       notes: Array.isArray(parsed.notes) ? parsed.notes : [],
       discoveredLocations: Array.isArray(parsed.discoveredLocations)
         ? parsed.discoveredLocations
@@ -141,14 +179,15 @@ export function useCompanionState() {
   }, []);
 
   const addCustomStatus = useCallback((name: string, parts: number) => {
-    const clean = name.trim();
+    const clean = name.replace(/[\s.,;:!?]+$/g, '').trim();
     if (!clean) return;
     setState((prev) => {
+      const cleanKey = normalizeStatusKey(clean);
       const existsOfficial = JOURNAL_DATA.statuses.some(
-        (s) => s.name.toLowerCase() === clean.toLowerCase()
+        (s) => normalizeStatusKey(s.name) === cleanKey
       );
       const existsCustom = prev.customStatuses.some(
-        (s) => s.name.toLowerCase() === clean.toLowerCase()
+        (s) => normalizeStatusKey(s.name) === cleanKey
       );
       if (existsOfficial || existsCustom) return prev;
       const newDef: StatusDefinition = { name: clean, parts: Math.max(1, Math.min(12, parts)) };
@@ -194,15 +233,13 @@ export function useCompanionState() {
           typeof parsed.checkedStatuses === 'object' &&
           parsed.checkedStatuses !== null);
       if (!hasKnownShape) return false;
+      const customStatuses = Array.isArray(parsed.customStatuses) ? parsed.customStatuses : [];
       setState({
         version: 2,
         current: parsed.current !== undefined ? parsed.current : DEFAULT_STATE.current,
         history: Array.isArray(parsed.history) ? parsed.history.slice(-40) : [],
-        checkedStatuses:
-          parsed.checkedStatuses && typeof parsed.checkedStatuses === 'object'
-            ? parsed.checkedStatuses
-            : {},
-        customStatuses: Array.isArray(parsed.customStatuses) ? parsed.customStatuses : [],
+        checkedStatuses: migrateCheckedStatuses(parsed.checkedStatuses, customStatuses),
+        customStatuses,
         notes: Array.isArray(parsed.notes) ? parsed.notes : [],
         discoveredLocations: Array.isArray(parsed.discoveredLocations)
           ? parsed.discoveredLocations

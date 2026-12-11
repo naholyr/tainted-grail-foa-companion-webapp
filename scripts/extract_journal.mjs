@@ -91,14 +91,14 @@ function shouldJoinHyphen(prevWord, nextWord) {
   const lowNext = nextWord.toLowerCase();
   if (!/[a-zàâäéèêëîïôöùûüçœ]-$/.test(lowPrev)) return false;
   if (!/^[a-zàâäéèêëîïôöùûüçœ]/.test(lowNext)) return false;
-  if (lowNext.startsWith('t-') || /^(il|elle|on|ils|elles|vous|nous|je|tu|le|la|les|lui|leur|en|y|moi|toi|ci|là|même|mêmes)$/.test(lowNext.replace(/[.,;:!?»)]+$/, ''))) {
+  if (lowNext.startsWith('t-') || /^(il|elle|on|ils|elles|vous|nous|je|tu|le|la|les|lui|leur|en|y|moi|toi|ci|là|même|mêmes|être|contre)$/.test(lowNext.replace(/[.,;:!?»)]+$/, ''))) {
     return false;
   }
-  for (const pref of HYPHEN_PREFIXES) {
-    if (lowPrev.endsWith(pref)) return false;
+  const barePrev = lowPrev.replace(/^[ldnsjcmtqu]’/, '');
+  if (HYPHEN_PREFIXES.has(barePrev) && !/^(?:au-|par-|mi-|est-|mor-|loin-|va-|bon-|ex-|de-|en-|re-|mal-|bien-)$/.test(barePrev)) {
+    return false;
   }
-  // Known compound prefixes inside words
-  if (/(?:grand|non|petit|demi|sous|avant|après|saint|sainte|mort|porte|garde|haut|bas|plein|tout|bien|mal|faux|vieux|jeune)-$/.test(lowPrev)) return false;
+  if (/^(?:blanc-|nid-|ci-|dois-|est-|peut-)$/.test(barePrev)) return false;
   return true;
 }
 
@@ -497,6 +497,9 @@ function linesToRuns(lineGroup) {
         if (shouldJoinHyphen(lastWord, firstWord)) {
           prev.v = prevTrim.slice(0, -1); // strip trailing '-'
           next.v = nextTrim; // join without space!
+        } else if (/[a-zàâäéèêëîïôöùûüçœ]-$/i.test(lastWord) && /^[a-zàâäéèêëîïôöùûüçœ]/i.test(firstWord)) {
+          prev.v = prevTrim; // keep real hyphen without trailing space
+          next.v = nextTrim;
         } else {
           tokens.push({ t: 'text', v: ' ', bold: prev.bold, italic: prev.italic });
         }
@@ -1022,24 +1025,42 @@ for (const [p, pi] of pageInfos.entries()) {
 
 // 3. Extract Official Statuses & Max Parts from parsed blocks
 const statusMap = new Map();
+function cleanExtractedStatusName(raw) {
+  return raw
+    .replace(/\s+/g, ' ')
+    .replace(/([a-zàâäéèêëîïôöùûüçœ])-\s+([a-zàâäéèêëîïôöùûüçœ])/gi, '$1$2')
+    .replace(/[\s.,;:!?]+$/g, '')
+    .trim();
+}
+function statusNormKey(name) {
+  return name.replace(/[’']/g, '’').toLowerCase();
+}
+function pickBetterStatusTitle(a, b) {
+  const score = (s) => (s.match(/(?:^|\s)[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒ]/g) || []).length;
+  return score(b) > score(a) ? b : a;
+}
+function recordStatus(rawName, partNum) {
+  const name = cleanExtractedStatusName(rawName);
+  if (!name || name.length > 50) return;
+  const key = statusNormKey(name);
+  const existing = statusMap.get(key);
+  if (!existing) {
+    statusMap.set(key, { name, parts: partNum });
+  } else {
+    existing.name = pickBetterStatusTitle(existing.name, name);
+    existing.parts = Math.max(existing.parts, partNum);
+  }
+}
 function scanBlocksForStatuses(blocks) {
   for (const b of blocks) {
     const runLists = b.runs ? [b.runs] : b.items ? b.items.flatMap(it => [it.runs, ...(it.subitems || []).map(s => s.runs)]) : [];
     for (const runs of runLists) {
       const txt = runs.filter(r => r.t === 'text').map(r => r.v).join('');
       for (const m of txt.matchAll(/(?:(\d+)\s*(?:re|e)\s+partie\s+du\s+)?statut\s*«\s*([^»]+)\s*»/gi)) {
-        const partNum = m[1] ? Number(m[1]) : 1;
-        const name = m[2].replace(/\s+/g, ' ').replace(/([a-zàâäéèêëîïôöùûüçœ])-\s+([a-zàâäéèêëîïôöùûüçœ])/gi, '$1$2').trim();
-        if (!name || name.length > 50) continue;
-        const prev = statusMap.get(name) || 1;
-        statusMap.set(name, Math.max(prev, partNum));
+        recordStatus(m[2], m[1] ? Number(m[1]) : 1);
       }
       for (const m of txt.matchAll(/(\d+)\s+parties(?:\s+différentes)?\s+du\s+statut\s*«\s*([^»]+)\s*»/gi)) {
-        const partNum = Number(m[1]);
-        const name = m[2].replace(/\s+/g, ' ').replace(/([a-zàâäéèêëîïôöùûüçœ])-\s+([a-zàâäéèêëîïôöùûüçœ])/gi, '$1$2').trim();
-        if (!name || name.length > 50) continue;
-        const prev = statusMap.get(name) || 1;
-        statusMap.set(name, Math.max(prev, partNum));
+        recordStatus(m[2], Number(m[1]));
       }
     }
   }
@@ -1054,9 +1075,8 @@ for (const sec of Object.values(secrets)) {
   scanBlocksForStatuses(sec.blocks);
 }
 
-const statuses = [...statusMap.entries()]
-  .sort((a, b) => a[0].localeCompare(b[0], 'fr'))
-  .map(([name, parts]) => ({ name, parts }));
+const statuses = [...statusMap.values()]
+  .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 
 const outputObj = {
   icons: iconsRegistry,

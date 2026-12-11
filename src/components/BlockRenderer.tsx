@@ -551,7 +551,7 @@ export function BlockRenderer({
           const allItalic = block.runs.every((r) => r.t === 'icon' || r.italic);
           const mentions = extractStatusMentions(block.runs, checkedStatuses);
           return (
-            <div key={idx} className="max-w-[68ch]">
+            <div key={idx}>
               <p
                 className={`text-[16px] leading-[1.72] ${
                   allItalic ? 'text-[#dfd8cc]' : 'text-[#ede7dc]'
