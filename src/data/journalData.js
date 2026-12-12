@@ -6289,6 +6289,15 @@ export const JOURNAL_DATA = {
               "v": ": allez à l’entrée 13."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Sinon, allez à l’entrée 7."
+            }
+          ]
         }
       ],
       "sections": {
@@ -6414,12 +6423,8 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Vous secouez la tête. Il n’y a ni maladie ni sorcellerie à l’œuvre ici. Juste un important problème de malnutrition aggravé par le manque de soleil et par une infection fongique très contagieuse. ",
+                  "v": "Vous secouez la tête. Il n’y a ni maladie ni sorcellerie à l’œuvre ici. Juste un important problème de malnutrition aggravé par le manque de soleil et par une infection fongique très contagieuse.",
                   "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Sinon, allez à l’entrée 7."
                 }
               ]
             },
@@ -7502,6 +7507,21 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
+              "v": "Même en plein jour, Larvebois n’est pas un endroit agréable. Ses vieux arbres se penchent les uns vers les autres, semblables à des sorcières susurrant quelque secret. De vieilles chaînes, pendues au faîte des arbres, cliquettent au moindre coup de vent. Le sol fétide sous les frondaisons semble imbibé d’une étrange substance.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Alors que vous vous penchez pour l’inspecter, vous découvrez qu’une silhouette encapuchonnée vous observe depuis le couvert des arbres. Sa cape en haillon forme une bosse sur son dos, comme si elle dissimulait des ailes. Quand la créature se rend compte que vous l’",
+              "italic": true
+            },
+            {
+              "t": "text",
               "v": "avez "
             },
             {
@@ -7516,6 +7536,20 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
+              "v": "Intrigués, vous vous lancez à sa poursuite, mais au bout d’un moment, elle disparaît parmi les arbres noueux. Épuisés, vous vous adossez à un arbre pour vous apercevoir qu’il grouille de grosses larves blanches…",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Retirez cette carte Lieu de la partie et remplacez-la par le "
+            },
+            {
+              "t": "text",
               "v": "lieu 110",
               "bold": true,
               "italic": true
@@ -7523,6 +7557,15 @@ export const JOURNAL_DATA = {
             {
               "t": "text",
               "v": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Fin de l’exploration."
             }
           ]
         }
@@ -13510,6 +13553,30 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
+              "v": "Ces terrasses et ces marches, plus étudiées pour des géants que pour des hommes, offrent un panorama à couper le souffle de toute l’île (ainsi que de nombreuses occasions de faire une chute mortelle !). Les ermites qui vivaient autrefois dans les grottes voisines venaient souvent se recueillir ici.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Sur l’une des terrasses supérieures se dresse le temple de la Toute-Mère. L’endroit est à présent assiégé par un groupe d’hommes en armes qui vocifèrent des insultes tout en dressant des bûchers le long des murs inclinés de la bâtisse.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Si cette carte Lieu ne contient "
+            },
+            {
+              "t": "text",
               "v": "pas ",
               "bold": true
             },
@@ -13528,18 +13595,31 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "pas Sanctuaire Protégé ",
+              "v": "pas ",
               "bold": true
             },
             {
               "t": "text",
-              "v": "», placez-y un cadran. Placez un"
+              "v": "le statut « "
+            },
+            {
+              "t": "text",
+              "v": "Sanctuaire Protégé ",
+              "bold": true
+            },
+            {
+              "t": "text",
+              "v": "», placez-y un cadran. Placez un pion Temps sur le cadran et réglez ce dernier sur 3. Réduisez le cadran de 1 à chaque aube."
             }
           ]
         },
         {
           "type": "paragraph",
           "runs": [
+            {
+              "t": "text",
+              "v": "Si le cadran situé dans ce lieu expire ou si ce dernier est défaussé, retirez cette carte Lieu de la partie et remplacez-la par le "
+            },
             {
               "t": "text",
               "v": "lieu 125",
@@ -13549,6 +13629,15 @@ export const JOURNAL_DATA = {
             {
               "t": "text",
               "v": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Ensuite, choisissez une option :"
             }
           ]
         },
@@ -16417,6 +16506,30 @@ export const JOURNAL_DATA = {
           "runs": [
             {
               "t": "text",
+              "v": "Lorsque les humains posèrent le pied en Avalon, ils occupèrent d’abord une petite bande de terre arrachée au Wyrd par Merlin, le druide d’Arthur. Assiégés de toutes parts par des monstres et des puissances d’un autre âge, ils bâtirent le fort circulaire de Tintagel et survécurent pendant trois longues années à l’abri de ses murs, repoussant les assauts de l’ennemi tout en planifiant des percées à l’intérieur des terres.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Une fois Avalon conquise, il ne resta plus qu’une petite exploitation agricole près du fort. Mais le menhir du coin, qui était le plus ancien de tous, fut également le premier à s’éteindre.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Si vous "
+            },
+            {
+              "t": "text",
               "v": "avez ",
               "bold": true
             },
@@ -16432,6 +16545,15 @@ export const JOURNAL_DATA = {
             {
               "t": "text",
               "v": "» : allez à l’entrée 19."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Sinon, choisissez une option :"
             }
           ]
         },
@@ -18136,75 +18258,6 @@ export const JOURNAL_DATA = {
                   "v": "– fin de l’exploration."
                 }
               ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Dites-leur de se diriger vers Bois-Muraille. Ses hauts rem",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "parts les protégeront ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 7."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Dites-leur qu’aucun endroit n’est sûr ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "(requiert n’importe quelle partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Guerre pour Avalon ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "») – allez à l’entrée 10."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Ne répondez pas. Ignorez leurs supplications et continuez ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "votre chemin ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– chaque membre du groupe gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": ". Fin de l’exploration."
-                }
-              ]
             }
           ]
         }
@@ -18477,6 +18530,75 @@ export const JOURNAL_DATA = {
                     {
                       "t": "text",
                       "v": "– allez à l’entrée 7."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Dites-leur de se diriger vers Bois-Muraille. Ses hauts rem",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "parts les protégeront ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 7."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Dites-leur qu’aucun endroit n’est sûr ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "(requiert n’importe quelle partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Guerre pour Avalon ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "») – allez à l’entrée 10."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Ne répondez pas. Ignorez leurs supplications et continuez ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "votre chemin ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– chaque membre du groupe gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": ". Fin de l’exploration."
                     }
                   ]
                 }
@@ -19226,6 +19348,26 @@ export const JOURNAL_DATA = {
       "pageEnd": 47,
       "bannerSrc": "/journal-assets/locations/119.png",
       "intro": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Arthur navigua vers Avalon à bord de trois cogues chargées de chevaliers, de soldats et de colons. Les progrès de la conquête attirèrent de plus en plus de navires, jusqu’à ce que cette crique abritée soit remplie d’embarcations aux coques grinçantes reliées les unes aux autres par des chaînes.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "La plupart de ces bateaux ont coulé depuis longtemps et le fortin isolé qui autrefois surveillait la flotte ne domine plus qu’un champ d’épaves pourrissantes entourant un arbre solitaire qui se dresse au-dessus des eaux. Des runes issues d’une ancienne magie illuminent le feuillage de cet arbre singulier.",
+              "italic": true
+            }
+          ]
+        },
         {
           "type": "choices",
           "items": [
@@ -20179,6 +20321,26 @@ export const JOURNAL_DATA = {
       "pageEnd": 50,
       "bannerSrc": "/journal-assets/locations/120.png",
       "intro": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "La côte balayée par le vent s’arrête brusquement au bord d’une falaise abrupte. Devant vous, la mer s’abat avec fracas contre deux grands îlots rocheux. Les Cornes du Sud ! Ces tours jumelles ont supporté la fureur des éléments pendant plus de six siècles jusqu’à ce que l’une d’entre elles soit coupée en deux au cours d’un cyclone particulièrement violent.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Les ponts de corde qui relient les tours à la terre ferme sont vétustes et les embruns les rendent dangereusement glissants, mais une lumière accueillante brille à une des fenêtres.",
+              "italic": true
+            }
+          ]
+        },
         {
           "type": "choices",
           "items": [
@@ -34745,50 +34907,6 @@ export const JOURNAL_DATA = {
                   "v": "– fin de l’exploration."
                 }
               ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Des conseils tactiques ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "(requiert au moins 2 "
-                },
-                {
-                  "t": "icon",
-                  "id": "courage",
-                  "label": "Courage"
-                },
-                {
-                  "t": "text",
-                  "v": ") – cochez une case du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Aider les Chevaliers ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», puis faites un autre choix que celui-ci."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Partez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– fin de l’exploration."
-                }
-              ]
             }
           ]
         }
@@ -35008,6 +35126,50 @@ export const JOURNAL_DATA = {
                     {
                       "t": "text",
                       "v": ". Allez à l’entrée 8."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Des conseils tactiques ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "(requiert au moins 2 "
+                    },
+                    {
+                      "t": "icon",
+                      "id": "courage",
+                      "label": "Courage"
+                    },
+                    {
+                      "t": "text",
+                      "v": ") – cochez une case du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Aider les Chevaliers ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», puis faites un autre choix que celui-ci."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Partez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– fin de l’exploration."
                     }
                   ]
                 }
@@ -36739,28 +36901,6 @@ export const JOURNAL_DATA = {
                   "v": "– fin de l’exploration."
                 }
               ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Participez à la fête organisée par le chef du village ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– "
-                },
-                {
-                  "t": "text",
-                  "v": "Il paraît que leurs fêtes durent des jours et des jours ! ",
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "Allez à l’entrée 2."
-                }
-              ]
             }
           ]
         }
@@ -37029,9 +37169,40 @@ export const JOURNAL_DATA = {
                     },
                     {
                       "t": "text",
-                      "v": "– allez à l’entrée 5. Sinon, fin de l’exploration."
+                      "v": "– allez à l’entrée 5."
                     }
                   ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Participez à la fête organisée par le chef du village ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Il paraît que leurs fêtes durent des jours et des jours ! ",
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "Allez à l’entrée 2."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "Sinon, fin de l’exploration."
                 }
               ]
             }
@@ -41068,42 +41239,6 @@ export const JOURNAL_DATA = {
               ]
             }
           ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "Chaque membre du groupe gagne 1 "
-            },
-            {
-              "t": "icon",
-              "id": "terreur",
-              "label": "Terreur"
-            },
-            {
-              "t": "text",
-              "v": ". Chaque membre du groupe qui possède 2 "
-            },
-            {
-              "t": "text",
-              "v": "Mag ",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": "ou moins gagne 1 "
-            },
-            {
-              "t": "text",
-              "v": "Mag",
-              "bold": true
-            },
-            {
-              "t": "text",
-              "v": ". Fin de l’exploration."
-            }
-          ]
         }
       ],
       "sections": {
@@ -41392,6 +41527,42 @@ export const JOURNAL_DATA = {
                   "t": "text",
                   "v": "Vous attrapez facilement un rat. Ces derniers temps, ils pullulent dans les rues. Vous approchez de l’un de ces autels primitifs. Vous croisez un citoyen au teint maladif qui vous adresse un sourire de sympathie. Vous tuez l’animal et maculez de sang les pierres brunes de l’autel.",
                   "italic": true
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "Chaque membre du groupe gagne 1 "
+                },
+                {
+                  "t": "icon",
+                  "id": "terreur",
+                  "label": "Terreur"
+                },
+                {
+                  "t": "text",
+                  "v": ". Chaque membre du groupe qui possède 2 "
+                },
+                {
+                  "t": "text",
+                  "v": "Mag ",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": "ou moins gagne 1 "
+                },
+                {
+                  "t": "text",
+                  "v": "Mag",
+                  "bold": true
+                },
+                {
+                  "t": "text",
+                  "v": ". Fin de l’exploration."
                 }
               ]
             }
@@ -43938,52 +44109,6 @@ export const JOURNAL_DATA = {
               ]
             }
           ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "Vous acquiescez calmement. Vous n’",
-              "italic": true
-            },
-            {
-              "t": "text",
-              "v": "avez "
-            },
-            {
-              "t": "text",
-              "v": "pas le courage de leur annoncer qu’il n’y aura pas de renforts et que toutes les routes qui mènent à cet endroit sont envahies par le Wyrd.",
-              "italic": true
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "runs": [
-            {
-              "t": "text",
-              "v": "Chaque membre du groupe qui possède 0 "
-            },
-            {
-              "t": "icon",
-              "id": "prudence",
-              "label": "Prudence"
-            },
-            {
-              "t": "text",
-              "v": "gagne 1 "
-            },
-            {
-              "t": "icon",
-              "id": "terreur",
-              "label": "Terreur"
-            },
-            {
-              "t": "text",
-              "v": ". Fin de l’exploration."
-            }
-          ]
         }
       ],
       "sections": {
@@ -44059,6 +44184,52 @@ export const JOURNAL_DATA = {
                   "t": "text",
                   "v": "« Cela fait déjà quelques semaines que nous avons constaté une agitation inhabituelle à Tuathan. Des silhouettes au sommet de la muraille, des bruits étranges en provenance de la gueule de la vallée, des tremblements de terre. Le pont à l’est s’est effondré il y a tout juste deux semaines. Je n’aurais jamais imaginé dire ça, mais j’ai peur. Pouvez-vous transmettre ces informations à quelqu’un à Camelot ? »",
                   "italic": true
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "Vous acquiescez calmement. Vous n’",
+                  "italic": true
+                },
+                {
+                  "t": "text",
+                  "v": "avez "
+                },
+                {
+                  "t": "text",
+                  "v": "pas le courage de leur annoncer qu’il n’y aura pas de renforts et que toutes les routes qui mènent à cet endroit sont envahies par le Wyrd.",
+                  "italic": true
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "Chaque membre du groupe qui possède 0 "
+                },
+                {
+                  "t": "icon",
+                  "id": "prudence",
+                  "label": "Prudence"
+                },
+                {
+                  "t": "text",
+                  "v": "gagne 1 "
+                },
+                {
+                  "t": "icon",
+                  "id": "terreur",
+                  "label": "Terreur"
+                },
+                {
+                  "t": "text",
+                  "v": ". Fin de l’exploration."
                 }
               ]
             }
@@ -48542,54 +48713,6 @@ export const JOURNAL_DATA = {
                   "v": "– fin de l’exploration."
                 }
               ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Livrez le fourreau d’Excalibur ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "(requiert la carte Secret 95) – allez à l’entrée 9."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Accusez-les en leur présentant les renseignements troublants que vous avez trouvés ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "(requiert la 2e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Renseignements Troublants ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "») – allez à l’entrée 5."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Partez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– fin de l’exploration."
-                }
-              ]
             }
           ]
         }
@@ -48921,6 +49044,54 @@ export const JOURNAL_DATA = {
                     {
                       "t": "text",
                       "v": ") – allez à l’entrée 12."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Livrez le fourreau d’Excalibur ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "(requiert la carte Secret 95) – allez à l’entrée 9."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Accusez-les en leur présentant les renseignements troublants que vous avez trouvés ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "(requiert la 2e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Renseignements Troublants ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "») – allez à l’entrée 5."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Partez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– fin de l’exploration."
                     }
                   ]
                 }
@@ -56736,32 +56907,6 @@ export const JOURNAL_DATA = {
                   "v": "– fin de l’exploration."
                 }
               ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Empruntez les grands escaliers ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 1."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Descendez dans les profondeurs des ruines ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 8."
-                }
-              ]
             }
           ]
         }
@@ -56985,6 +57130,32 @@ export const JOURNAL_DATA = {
                     {
                       "t": "text",
                       "v": "») – allez à l’entrée 5."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Empruntez les grands escaliers ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 1."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Descendez dans les profondeurs des ruines ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 8."
                     }
                   ]
                 }
@@ -60304,45 +60475,6 @@ export const JOURNAL_DATA = {
                   "v": "– fin de l’exploration."
                 }
               ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Feuilletez les livres ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 6."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Retournez dans la cour inférieure ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 1."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Enfoncez-vous dans les couloirs de la citadelle ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– allez à l’entrée 4."
-                }
-              ]
             }
           ]
         }
@@ -60490,6 +60622,50 @@ export const JOURNAL_DATA = {
                   "t": "text",
                   "v": "Après avoir traversé plusieurs salles richement décorées, mais sans particularité aucune, vous entrez dans un vaste laboratoire aux fenêtres cintrées. Dans la véritable Camelot, c’est l’endroit où Morgane vit et effectue ses recherches, mais cet endroit est visiblement occupé par un adepte des arts mystiques plus méticuleux et méthodique. Les tables de travail sont propres et les divers outils soigneusement rangés dans des compartiments étiquetés. Des centaines d’ouvrages sont impeccablement alignés sur les étagères. Certains semblent même dater de la Terre des Ancêtres au-delà des mers. Qui peut savoir les secrets qu’ils renferment ?",
                   "italic": true
+                }
+              ]
+            },
+            {
+              "type": "choices",
+              "items": [
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Feuilletez les livres ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 6."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Retournez dans la cour inférieure ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 1."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Enfoncez-vous dans les couloirs de la citadelle ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– allez à l’entrée 4."
+                    }
+                  ]
                 }
               ]
             }
@@ -61061,6 +61237,15 @@ export const JOURNAL_DATA = {
               "v": "», allez à l’entrée 2."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "t": "text",
+              "v": "Sinon, allez à l’entrée 1."
+            }
+          ]
         }
       ],
       "sections": {
@@ -61324,7 +61509,7 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Allez à l’entrée 4 et effectuez un autre choix. Sinon, allez à l’entrée 1."
+                  "v": "Allez à l’entrée 4 et effectuez un autre choix."
                 }
               ]
             }
@@ -62801,185 +62986,6 @@ export const JOURNAL_DATA = {
               "v": "Sinon, allez à l’entrée 4."
             }
           ]
-        },
-        {
-          "type": "choices",
-          "items": [
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Reposez-vous et récupérez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "(payez 2 "
-                },
-                {
-                  "t": "text",
-                  "v": "Rich ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "par membre du groupe, gratuit si vous "
-                },
-                {
-                  "t": "text",
-                  "v": "avez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "la carte Secret "
-                },
-                {
-                  "t": "text",
-                  "v": "51 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "« "
-                },
-                {
-                  "t": "text",
-                  "v": "Blason de l’Ordre ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "») – chaque membre du groupe passe pour le reste de la journée. Durant ce repos, chaque membre du groupe gagne 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "sante",
-                  "label": "Santé"
-                },
-                {
-                  "t": "text",
-                  "v": "supplémentaire et perd 1"
-                },
-                {
-                  "t": "icon",
-                  "id": "terreur",
-                  "label": "Terreur"
-                },
-                {
-                  "t": "text",
-                  "v": "supplémentaire."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Demandez aux gardes de laisser entrer les réfugiés dans le château ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "(seulement lors du chapitre "
-                },
-                {
-                  "t": "text",
-                  "v": "13",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": ") – allez à l’entrée 17."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Utilisez le secret 33 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "(requiert la carte Secret "
-                },
-                {
-                  "t": "text",
-                  "v": "33 ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "et la 4e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Dernier Refuge ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "») – allez à l’entrée 5."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Partez ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "– fin de l’exploration."
-                }
-              ]
-            },
-            {
-              "runs": [
-                {
-                  "t": "text",
-                  "v": "Mettez fin à votre périple et installez-vous ici ",
-                  "bold": true,
-                  "italic": true
-                },
-                {
-                  "t": "text",
-                  "v": "– (requiert "
-                },
-                {
-                  "t": "text",
-                  "v": "tous les personnages ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "et la 4e partie du statut « "
-                },
-                {
-                  "t": "text",
-                  "v": "Vestiges ",
-                  "bold": true
-                },
-                {
-                  "t": "text",
-                  "v": "», cela met fin à la campagne !) – allez à :"
-                }
-              ],
-              "dial": {
-                "type": "dial",
-                "src": "/journal-assets/dials/dial_p140_c1_445.png",
-                "alt": "Combinaison de cadrans à déchiffrer"
-              }
-            }
-          ]
         }
       ],
       "sections": {
@@ -63249,6 +63255,180 @@ export const JOURNAL_DATA = {
                       "v": "») – allez à l’entrée 9."
                     }
                   ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Reposez-vous et récupérez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "(payez 2 "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Rich ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "par membre du groupe, gratuit si vous "
+                    },
+                    {
+                      "t": "text",
+                      "v": "avez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "la carte Secret "
+                    },
+                    {
+                      "t": "text",
+                      "v": "51 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "« "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Blason de l’Ordre ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "») – chaque membre du groupe passe pour le reste de la journée. Durant ce repos, chaque membre du groupe gagne 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "sante",
+                      "label": "Santé"
+                    },
+                    {
+                      "t": "text",
+                      "v": "supplémentaire et perd 1"
+                    },
+                    {
+                      "t": "icon",
+                      "id": "terreur",
+                      "label": "Terreur"
+                    },
+                    {
+                      "t": "text",
+                      "v": "supplémentaire."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Demandez aux gardes de laisser entrer les réfugiés dans le château ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "(seulement lors du chapitre "
+                    },
+                    {
+                      "t": "text",
+                      "v": "13",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": ") – allez à l’entrée 17."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Utilisez le secret 33 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "(requiert la carte Secret "
+                    },
+                    {
+                      "t": "text",
+                      "v": "33 ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "et la 4e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Dernier Refuge ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "») – allez à l’entrée 5."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Partez ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– fin de l’exploration."
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "t": "text",
+                      "v": "Mettez fin à votre périple et installez-vous ici ",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "– (requiert "
+                    },
+                    {
+                      "t": "text",
+                      "v": "tous les personnages ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "et la 4e partie du statut « "
+                    },
+                    {
+                      "t": "text",
+                      "v": "Vestiges ",
+                      "bold": true
+                    },
+                    {
+                      "t": "text",
+                      "v": "», cela met fin à la campagne !) – allez à :"
+                    }
+                  ],
+                  "dial": {
+                    "type": "dial",
+                    "src": "/journal-assets/dials/dial_p140_c1_445.png",
+                    "alt": "Combinaison de cadrans à déchiffrer"
+                  }
                 }
               ]
             }
@@ -80239,9 +80419,13 @@ export const JOURNAL_DATA = {
             },
             {
               "t": "text",
-              "v": "Méfiance",
+              "v": "Méfiance ",
               "bold": true,
               "italic": true
+            },
+            {
+              "t": "text",
+              "v": "», si celle-ci est en jeu."
             }
           ]
         },

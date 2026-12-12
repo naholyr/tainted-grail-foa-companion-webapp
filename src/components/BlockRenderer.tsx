@@ -382,7 +382,12 @@ function SubChoiceRow({
       >
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="text-[15px] leading-[1.6] text-[#dfd8cc]">
-            <RichRunText runs={sub.runs} context={context} onNavigate={onNavigate} />
+            <RichRunText
+              runs={sub.runs}
+              context={context}
+              onNavigate={onNavigate}
+              onFinishExploration={primaryTarget ? onFinishExploration : undefined}
+            />
           </div>
           <StatusHints mentions={mentions} onSetStatusParts={onSetStatusParts} />
           {sub.dial && <DialWidget block={sub.dial} onNavigate={onNavigate} />}
@@ -475,7 +480,12 @@ function ChoiceRow({
       >
         <div className="min-w-0 flex-1 space-y-2">
           <div className="text-[15.5px] leading-[1.65] text-[#ede7dc]">
-            <RichRunText runs={item.runs} context={context} onNavigate={onNavigate} />
+            <RichRunText
+              runs={item.runs}
+              context={context}
+              onNavigate={onNavigate}
+              onFinishExploration={primaryTarget ? onFinishExploration : undefined}
+            />
           </div>
 
           <StatusHints mentions={mentions} onSetStatusParts={onSetStatusParts} />
@@ -557,7 +567,12 @@ export function BlockRenderer({
                   allItalic ? 'text-[#dfd8cc]' : 'text-[#ede7dc]'
                 }`}
               >
-                <RichRunText runs={block.runs} context={context} onNavigate={onNavigate} />
+                <RichRunText
+                  runs={block.runs}
+                  context={context}
+                  onNavigate={onNavigate}
+                  onFinishExploration={onFinishExploration}
+                />
               </p>
               <StatusHints mentions={mentions} onSetStatusParts={onSetStatusParts} />
             </div>

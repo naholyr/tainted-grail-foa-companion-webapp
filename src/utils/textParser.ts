@@ -2,7 +2,7 @@ import { JOURNAL_DATA } from '../data/journalData.js';
 import type { NavTarget, StatusDefinition, TextRun } from '../types/journal';
 
 export interface ParsedSegment {
-  kind: 'runs' | 'link';
+  kind: 'runs' | 'link' | 'end';
   runs: TextRun[];
   target?: NavTarget;
   label?: string;
@@ -68,7 +68,8 @@ export function normalizeLocationInitialTarget(locationId: string): NavTarget {
 interface RawMatch {
   start: number;
   end: number;
-  target: NavTarget;
+  kind: 'link' | 'end';
+  target?: NavTarget;
   isEntryAction?: boolean;
 }
 
@@ -99,7 +100,7 @@ export function parseRunsWithLinks(
     const entryId = m[1];
     const locId = m[2] || m[3];
     if (locId && JOURNAL_DATA.locations[locId] && !occupy(start, end)) {
-      matches.push({ start, end, target: { kind: 'location', locationId: locId, sectionId: entryId }, isEntryAction: true });
+      matches.push({ start, end, kind: 'link', target: { kind: 'location', locationId: locId, sectionId: entryId }, isEntryAction: true });
     }
   }
 
@@ -109,7 +110,7 @@ export function parseRunsWithLinks(
     const start = m.index ?? 0;
     const end = start + m[0].length;
     if (!occupy(start, end)) {
-      matches.push({ start, end, target: { kind: 'secret', secretId: m[1] }, isEntryAction: true });
+      matches.push({ start, end, kind: 'link', target: { kind: 'secret', secretId: m[1] }, isEntryAction: true });
     }
   }
 
@@ -119,7 +120,7 @@ export function parseRunsWithLinks(
     const start = m.index ?? 0;
     const end = start + m[0].length;
     if (!occupy(start, end)) {
-      matches.push({ start, end, target: resolveEntryTarget(m[1], context), isEntryAction: true });
+      matches.push({ start, end, kind: 'link', target: resolveEntryTarget(m[1], context), isEntryAction: true });
     }
   }
 
@@ -130,7 +131,17 @@ export function parseRunsWithLinks(
     const end = start + m[0].length;
     const locId = m[1];
     if (JOURNAL_DATA.locations[locId] && !occupy(start, end)) {
-      matches.push({ start, end, target: normalizeLocationInitialTarget(locId) });
+      matches.push({ start, end, kind: 'link', target: normalizeLocationInitialTarget(locId) });
+    }
+  }
+
+  // 5. End of exploration action: "fin de l'exploration"
+  const endRe = /\bfin\s+de\s+l[’']exploration\b/gi;
+  for (const m of fullText.matchAll(endRe)) {
+    const start = m.index ?? 0;
+    const end = start + m[0].length;
+    if (!occupy(start, end)) {
+      matches.push({ start, end, kind: 'end' });
     }
   }
 
@@ -161,9 +172,9 @@ export function parseRunsWithLinks(
       const before = sliceRuns(cursor, m.start);
       if (before.length > 0) segments.push({ kind: 'runs', runs: before });
     }
-    const linkRuns = sliceRuns(m.start, m.end);
-    if (linkRuns.length > 0) {
-      segments.push({ kind: 'link', runs: linkRuns, target: m.target });
+    const segRuns = sliceRuns(m.start, m.end);
+    if (segRuns.length > 0) {
+      segments.push({ kind: m.kind, runs: segRuns, target: m.target });
     }
     cursor = m.end;
   }
@@ -172,9 +183,10 @@ export function parseRunsWithLinks(
     if (tail.length > 0) segments.push({ kind: 'runs', runs: tail });
   }
 
-  const isEndOfExploration = /fin\s+de\s+l[’']exploration/i.test(fullText);
-  const entryActionMatches = matches.filter((m) => m.isEntryAction);
-  const candidateMatches = entryActionMatches.length > 0 ? entryActionMatches : matches;
+  const isEndOfExploration = matches.some((m) => m.kind === 'end') || /fin\s+de\s+l[’']exploration/i.test(fullText);
+  const linkMatches = matches.filter((m): m is RawMatch & { target: NavTarget } => m.kind === 'link' && Boolean(m.target));
+  const entryActionMatches = linkMatches.filter((m) => m.isEntryAction);
+  const candidateMatches = entryActionMatches.length > 0 ? entryActionMatches : linkMatches;
   const targetKey = (t: NavTarget) =>
     t.kind === 'secret' ? `s:${t.secretId}` : `l:${t.locationId}:${t.sectionId ?? ''}`;
   const uniqueTargets = Array.from(

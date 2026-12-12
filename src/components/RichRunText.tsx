@@ -63,10 +63,11 @@ interface RichRunTextProps {
   runs: TextRun[];
   context: { kind: 'location'; locationId: string } | { kind: 'secret'; secretId: string };
   onNavigate: (target: NavTarget) => void;
+  onFinishExploration?: () => void;
   disableLinks?: boolean;
 }
 
-export function RichRunText({ runs, context, onNavigate, disableLinks }: RichRunTextProps) {
+export function RichRunText({ runs, context, onNavigate, onFinishExploration, disableLinks }: RichRunTextProps) {
   if (disableLinks) {
     return <>{runs.map((r, i) => renderRunChunk(r, i))}</>;
   }
@@ -85,6 +86,22 @@ export function RichRunText({ runs, context, onNavigate, disableLinks }: RichRun
               onClick={(e) => {
                 e.stopPropagation();
                 onNavigate(target);
+              }}
+              className="inline text-left font-semibold text-[#e2b874] underline decoration-[#d4a359]/55 underline-offset-[3px] hover:text-[#f6d9a3] hover:decoration-[#f6d9a3] transition-colors duration-150 cursor-pointer"
+            >
+              {seg.runs.map((r, ri) => renderRunChunk(r, ri))}
+            </button>
+          );
+        }
+        if (seg.kind === 'end' && onFinishExploration) {
+          return (
+            <button
+              key={si}
+              type="button"
+              title="Terminer l’exploration"
+              onClick={(e) => {
+                e.stopPropagation();
+                onFinishExploration();
               }}
               className="inline text-left font-semibold text-[#e2b874] underline decoration-[#d4a359]/55 underline-offset-[3px] hover:text-[#f6d9a3] hover:decoration-[#f6d9a3] transition-colors duration-150 cursor-pointer"
             >

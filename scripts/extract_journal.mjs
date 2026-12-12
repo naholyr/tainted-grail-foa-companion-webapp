@@ -283,6 +283,7 @@ async function analyzePage(p) {
   const rawRects = [];
   const rawImages = [];
   const vectorIcons = [];
+  let introBox = null;
 
   // Precollect text baselines to validate inline icons & deduplicate overprinted text items
   const seenText = new Set();
@@ -337,8 +338,17 @@ async function analyzePage(p) {
       const bx2 = mm[2] * ctm[0] + ctm[4];
       const by1 = vp.height - (mm[3] * ctm[3] + ctm[5]);
       const by2 = vp.height - (mm[1] * ctm[3] + ctm[5]);
+      const bMinX = Math.min(bx1, bx2);
+      const bMaxX = Math.max(bx1, bx2);
+      const bMinY = Math.min(by1, by2);
+      const bMaxY = Math.max(by1, by2);
+      if (bMinY >= 30 && bMinY <= 60 && pw >= 480 && ph >= 50 && ph <= 600) {
+        if (!introBox || (bMaxX - bMinX) > (introBox.x2 - introBox.x1)) {
+          introBox = { x1: bMinX, y1: bMinY, x2: bMaxX, y2: bMaxY };
+        }
+      }
       if (pw >= 235 && pw <= 270 && ph >= 70 && ph <= 720 && bx1 > 40 && bx2 < 590) {
-        rawRects.push({ x1: Math.min(bx1, bx2), y1: Math.min(by1, by2), x2: Math.max(bx1, bx2), y2: Math.max(by1, by2) });
+        rawRects.push({ x1: bMinX, y1: bMinY, x2: bMaxX, y2: bMaxY });
       }
     }
     else if (fn === pdfjsLib.OPS.clip && i + 1 < ops.fnArray.length && ops.fnArray[i+1] === pdfjsLib.OPS.constructPath) {
@@ -420,7 +430,7 @@ async function analyzePage(p) {
     }
   }
 
-  return { pageNum: p, vp, tabId, textItems, encounterBoxes, mergedRects, rawImages, inlineIcons: [...rasterIcons, ...vectorIcons] };
+  return { pageNum: p, vp, tabId, textItems, encounterBoxes, mergedRects, introBox, rawImages, inlineIcons: [...rasterIcons, ...vectorIcons] };
 }
 
 // Group textItems + inlineIcons into lines per column
@@ -633,8 +643,9 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
         while (i < lines.length) {
           const nl = lines[i];
           if (nl.maxH >= 15) break;
+          const relX = (ln) => ln.x - (ln.col === 1 ? 314 : 56) - (ln._page % 2 === 1 ? 9 : 0);
           if (isBulletLine(nl)) {
-            if (nl.x > bulletX + 8) {
+            if (nl._page === bulletLine._page && nl.col === bulletLine.col && nl.x > bulletX + 8) {
               // Nested sub-bullet!
               const subLines = [stripBulletToken(nl)];
               i++;
@@ -648,11 +659,11 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
               break;
             }
           }
-          // Continuation of this bullet? (indented past bulletX, close vertical gap)
+          // Continuation of this bullet? (indented past bulletX relative to its column, close vertical gap)
           const prevLine = mainLines[mainLines.length - 1];
           const sameCol = nl._page === prevLine._page && nl.col === prevLine.col;
           const isClose = !sameCol ? true : (nl.y - prevLine.y < 15.5);
-          if (nl.x > bulletX + 6 && isClose && !dialBlock) {
+          if (relX(nl) > relX(bulletLine) + 6 && isClose && !dialBlock) {
             mainLines.push(nl);
             const maybeDial = detectDialAfterLine(nl, prevLine);
             if (maybeDial) dialBlock = maybeDial;
@@ -682,7 +693,7 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
       if (sameCol && (nl.y - prev.y) > 14.2) break;
       const prevAllItalic = prev.tokens.filter(t=>t.kind==='text').every(t=>t.font==='g_d0_f2'||t.font==='g_d0_f8'||t.font==='g_d0_f15');
       const nextAllItalic = nl.tokens.filter(t=>t.kind==='text').every(t=>t.font==='g_d0_f2'||t.font==='g_d0_f8'||t.font==='g_d0_f15');
-      if (sameCol && prevAllItalic !== nextAllItalic && /[.!?»]$/.test(prev.rawTextNoIcons)) break;
+      if (prevAllItalic !== nextAllItalic && /[.!?»]$/.test(prev.rawTextNoIcons)) break;
       paraLines.push(nl);
       dialBlock = detectDialAfterLine(nl, prev);
       i++;
@@ -757,8 +768,8 @@ for (const lg of lieuxGroups) {
     const pi = pageInfos.get(p);
     // Find which mergedRects contain RÊVE/CAUCHEMAR/MENHIR headers
     const allLinesRaw = buildLines(pi, (tok) => {
-      if (p === lg.pages[0] && insideBox(tok.x, tok.y, bannerBox, 5)) return false;
-      if (pi.encounterBoxes.some(eb => insideBox(tok.x, tok.y, eb, 4))) return false;
+      if (p === lg.pages[0] && insideBox(tok.x, tok.y, bannerBox, 5) && (lg.id === '199' || tok.x <= 308)) return false;
+      if (pi.encounterBoxes.some(eb => insideBox(tok.x, tok.y, { ...eb, x1: 426 }, 2))) return false;
       if (p === 144 && tok.y > 300) return false; // Page 144 Table 1 & Table 2 handled structurally
       return true;
     });
@@ -803,8 +814,14 @@ for (const lg of lieuxGroups) {
     if (p === lg.pages[0] && lg.id !== '199') {
       const firstSecInCol1Idx = col1Lines.findIndex(l => l.maxH >= 16 && /^\d{1,2}$/.test(l.rawTextNoIcons) && l.x > 310 && l.x < 335);
       let introEndIdx = firstSecInCol1Idx === -1 ? col1Lines.length : firstSecInCol1Idx;
-      // Check if col 0 has sections and col 1 continues col 0's last section above firstSecInCol1Idx!
-      if (col0Lines.length > 0 && introEndIdx > 0) {
+      // Use the PDF intro background box (introBox.y2) when available so multi-paragraph intros stay intact
+      // and col 0 overflow lines below the intro box never leak into intro.
+      if (firstPage.introBox && introEndIdx > 0) {
+        const outOfBoxIdx = col1Lines.findIndex(l => l.y > firstPage.introBox.y2 + 3);
+        if (outOfBoxIdx !== -1 && outOfBoxIdx < introEndIdx) {
+          introEndIdx = outOfBoxIdx;
+        }
+      } else if (col0Lines.length > 0 && introEndIdx > 0) {
         for (let k = 0; k < introEndIdx; k++) {
           const cur = col1Lines[k];
           const nxt = k + 1 < introEndIdx ? col1Lines[k + 1] : null;
@@ -944,7 +961,7 @@ for (let p = 155; p <= 195; p++) {
   if (p === 189) continue;
   const pi = pageInfos.get(p);
   const allLinesRaw = buildLines(pi, (tok) => {
-    if (pi.encounterBoxes.some(eb => insideBox(tok.x, tok.y, eb, 4))) return false;
+    if (pi.encounterBoxes.some(eb => insideBox(tok.x, tok.y, { ...eb, x1: 426 }, 2))) return false;
     return true;
   });
   for (const col of [0, 1]) {
