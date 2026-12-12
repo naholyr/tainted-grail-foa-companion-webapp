@@ -129,13 +129,13 @@ function EncounterCard({ src }: { src: string }) {
           aria-label="Carte Rencontre agrandie"
         >
           <div
-            className="relative max-w-lg w-full rounded-lg bg-[#efe6d6] p-3 border border-white/20"
+            className="relative max-w-xl w-fit max-h-[92vh] rounded-lg bg-[#efe6d6] p-3 border border-white/20"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setZoomed(false)}
-              className="absolute top-2 right-2 p-2 rounded-md bg-[#111317]/85 text-[#ede7dc] hover:bg-[#111317] cursor-pointer"
+              className="absolute top-2 right-2 z-10 p-2 rounded-md bg-[#111317]/85 text-[#ede7dc] hover:bg-[#111317] cursor-pointer"
               aria-label="Fermer"
             >
               <X className="w-4 h-4" />
@@ -144,7 +144,7 @@ function EncounterCard({ src }: { src: string }) {
               src={assetUrl(src)}
               alt="Carte Rencontre agrandie"
               referrerPolicy="no-referrer"
-              className="w-full h-auto rounded-sm block"
+              className="max-h-[85vh] w-auto max-w-full mx-auto rounded-sm block object-contain"
             />
           </div>
         </div>
