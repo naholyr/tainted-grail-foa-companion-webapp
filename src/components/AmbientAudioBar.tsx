@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, ListMusic, Pause, Play, RotateCcw, Shuffle, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
 import { AMBIENT_PRESETS, type AmbientPreset, type AmbientTrack } from '../data/ambientPlaylist';
+import { trackEvent } from '../utils/analytics';
 
 const AUDIO_PREFS_KEY = 'tainted-grail-audio-v1';
 
@@ -321,6 +322,7 @@ export function AmbientAudioBar() {
   );
 
   const stepPrevious = useCallback(() => {
+    trackEvent('music-prev');
     const s = stateRef.current;
     if (s.customSource) {
       const player = playerRef.current;
@@ -474,6 +476,9 @@ export function AmbientAudioBar() {
   }, [advanceNext]);
 
   const handleTogglePlay = () => {
+    trackEvent(isPlaying ? 'music-pause' : 'music-play', {
+      source: customSource ? customSource.kind : activePresetId,
+    });
     setErrorMsg('');
     const player = playerRef.current;
     if (!player || !playerReadyRef.current) {
@@ -491,6 +496,7 @@ export function AmbientAudioBar() {
 
   const handleToggleShuffle = () => {
     const nextShuffle = !shuffle;
+    trackEvent('music-shuffle', { enabled: nextShuffle });
     setShuffle(nextShuffle);
 
     if (customSource?.kind === 'playlist') {
@@ -522,6 +528,7 @@ export function AmbientAudioBar() {
 
   const handleToggleMute = () => {
     const nextMuted = !muted;
+    trackEvent('music-mute', { muted: nextMuted });
     setMuted(nextMuted);
     const player = playerRef.current;
     if (player && playerReadyRef.current) {
@@ -531,6 +538,10 @@ export function AmbientAudioBar() {
   };
 
   const handleSelectTrack = (trackIdx: number) => {
+    trackEvent('music-track-select', {
+      presetId: activePresetId,
+      trackTitle: activeTracks[trackIdx]?.title || String(trackIdx + 1),
+    });
     setErrorMsg('');
     if (customSource) {
       setCustomSource(null);
@@ -550,6 +561,7 @@ export function AmbientAudioBar() {
   };
 
   const handleSelectPreset = (preset: AmbientPreset) => {
+    trackEvent('music-preset-select', { presetId: preset.id });
     setCustomDraftError('');
     setErrorMsg('');
     setCustomSource(null);
@@ -586,6 +598,7 @@ export function AmbientAudioBar() {
       return;
     }
 
+    trackEvent('music-custom-url', { kind: parsed.kind });
     setCustomDraftError('');
     setErrorMsg('');
     setCustomSource(parsed);
@@ -607,6 +620,7 @@ export function AmbientAudioBar() {
   };
 
   const handleResetBuiltin = () => {
+    trackEvent('music-reset-default');
     const defaultPreset = AMBIENT_PRESETS[0];
     setCustomDraftError('');
     setErrorMsg('');
@@ -847,7 +861,10 @@ export function AmbientAudioBar() {
 
             <button
               type="button"
-              onClick={() => advanceNext(isPlaying || isBuffering)}
+              onClick={() => {
+                trackEvent('music-next');
+                advanceNext(isPlaying || isBuffering);
+              }}
               className="p-2 rounded-md text-[#b8b0a4] hover:text-[#ede7dc] hover:bg-white/6 transition-colors cursor-pointer"
               aria-label="Piste suivante"
               title="Piste suivante"
@@ -905,6 +922,8 @@ export function AmbientAudioBar() {
                 max={100}
                 value={muted ? 0 : volume}
                 onChange={(e) => handleVolumeChange(Number(e.target.value))}
+                onPointerUp={() => trackEvent('music-volume', { volume: muted ? 0 : volume })}
+                onKeyUp={() => trackEvent('music-volume', { volume: muted ? 0 : volume })}
                 aria-label="Volume de la musique"
                 className="hidden sm:block w-20 accent-[#d4a359] cursor-pointer"
               />
@@ -912,7 +931,12 @@ export function AmbientAudioBar() {
 
             <button
               type="button"
-              onClick={() => setDrawerOpen((v) => !v)}
+              onClick={() =>
+                setDrawerOpen((v) => {
+                  if (!v) trackEvent('music-playlist-open');
+                  return !v;
+                })
+              }
               aria-expanded={drawerOpen}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 drawerOpen

@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { ArrowRight, Download, Plus, Search, Trash2, Upload, X } from 'lucide-react';
 import { JOURNAL_DATA } from '../data/journalData.js';
 import type { CompanionSaveState, NavTarget, PlayerNote } from '../types/journal';
+import { trackEvent } from '../utils/analytics';
 import { normalizeLocationInitialTarget } from '../utils/textParser';
 
 interface NotesViewProps {
@@ -59,6 +60,10 @@ export function NotesView({
       body: body.trim(),
       locationId: locationId || null,
     });
+    trackEvent(editingId ? 'note-update' : 'note-create', {
+      hasLocation: Boolean(locationId),
+      locationId: locationId || 'none',
+    });
     setEditingId(null);
     setTitle('');
     setBody('');
@@ -73,6 +78,7 @@ export function NotesView({
   };
 
   const handleExport = () => {
+    trackEvent('save-export', { origin: 'notes' });
     const blob = new Blob([JSON.stringify(fullState, null, 2)], {
       type: 'application/json',
     });
@@ -89,6 +95,7 @@ export function NotesView({
     if (!file) return;
     const text = await file.text();
     const ok = onImportSave(text);
+    trackEvent('save-import', { origin: 'notes', success: ok });
     setImportStatus(
       ok
         ? 'Sauvegarde restaurée avec succès.'
@@ -278,7 +285,10 @@ export function NotesView({
                               <span aria-hidden="true">·</span>
                               <button
                                 type="button"
-                                onClick={() => onNavigate(normalizeLocationInitialTarget(loc.id))}
+                                onClick={() => {
+                                  trackEvent('note-navigate-location', { locationId: loc.id });
+                                  onNavigate(normalizeLocationInitialTarget(loc.id));
+                                }}
                                 className="inline-flex items-center gap-1 text-[#d4a359] hover:underline cursor-pointer"
                               >
                                 <span>{loc.id} {loc.name}</span>
@@ -299,7 +309,10 @@ export function NotesView({
                         </button>
                         <button
                           type="button"
-                          onClick={() => onDeleteNote(n.id)}
+                          onClick={() => {
+                            trackEvent('note-delete');
+                            onDeleteNote(n.id);
+                          }}
                           aria-label={`Supprimer ${n.title}`}
                           className="text-[#9c9489] hover:text-[#e5897d] transition-colors cursor-pointer"
                         >

@@ -7,6 +7,8 @@ import { IndexView } from './components/IndexView';
 import { NotesView } from './components/NotesView';
 import { StatusTrackerView } from './components/StatusTrackerView';
 import { useCompanionState } from './hooks/useCompanionState';
+import { useUmamiSession } from './hooks/useUmamiSession';
+import { trackEvent } from './utils/analytics';
 import { normalizeLocationInitialTarget } from './utils/textParser';
 
 type AppTab = 'exploration' | 'index';
@@ -27,6 +29,7 @@ export default function App() {
   } = useCompanionState();
 
   const [tab, setTab] = useState<AppTab>('exploration');
+  useUmamiSession(tab, state.current);
   const [statusesOpen, setStatusesOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [jumpOpen, setJumpOpen] = useState(false);
@@ -56,6 +59,7 @@ export default function App() {
       setJumpError('Saisissez un numéro.');
       return;
     }
+    let jumpTarget = cleaned;
     if (jumpType === 'location') {
       if (!JOURNAL_DATA.locations[cleaned]) {
         setJumpError(`Le lieu ${cleaned} n’existe pas.`);
@@ -73,8 +77,13 @@ export default function App() {
         setJumpError(`Le secret ${cleaned} n’existe pas.`);
         return;
       }
+      jumpTarget = targetId;
       navigateTo({ kind: 'secret', secretId: targetId });
     }
+    trackEvent('jump-submit', {
+      type: jumpType,
+      target: jumpTarget,
+    });
     setJumpCode('');
     setJumpError('');
     setJumpOpen(false);
@@ -82,6 +91,7 @@ export default function App() {
   };
 
   const handleExportAll = () => {
+    trackEvent('save-export', { origin: 'footer' });
     const blob = new Blob([JSON.stringify(state, null, 2)], {
       type: 'application/json',
     });
@@ -98,6 +108,7 @@ export default function App() {
     if (!file) return;
     const text = await file.text();
     const ok = importSave(text);
+    trackEvent('save-import', { origin: 'footer', success: ok });
     setFooterNotice(
       ok
         ? { ok: true, text: 'Sauvegarde importée avec succès.' }
@@ -155,6 +166,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
+                trackEvent('jump-open');
                 setJumpError('');
                 setJumpOpen(true);
               }}
@@ -180,7 +192,10 @@ export default function App() {
             onSetStatusParts={setStatusParts}
             onUpsertNote={upsertNote}
             onOpenStatuses={() => setStatusesOpen(true)}
-            onOpenNotes={() => setNotesOpen(true)}
+            onOpenNotes={() => {
+              trackEvent('notes-open');
+              setNotesOpen(true);
+            }}
           />
         )}
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, Eye, EyeOff, Plus } from 'lucide-react';
 import { JOURNAL_DATA } from '../data/journalData.js';
 import type { NavTarget, PlayerNote, SpecialBox } from '../types/journal';
+import { trackEvent } from '../utils/analytics';
 import { assetUrl } from '../utils/assetUrl';
 import { normalizeLocationInitialTarget } from '../utils/textParser';
 import { BlockRenderer } from './BlockRenderer';
@@ -72,7 +73,11 @@ function TwilightDrawer({
               type="button"
               aria-expanded={active === 'RÊVE_ET_CAUCHEMAR'}
               onClick={() =>
-                setActive((prev) => (prev === 'RÊVE_ET_CAUCHEMAR' ? null : 'RÊVE_ET_CAUCHEMAR'))
+                setActive((prev) => {
+                  const next = prev === 'RÊVE_ET_CAUCHEMAR' ? null : 'RÊVE_ET_CAUCHEMAR';
+                  if (next) trackEvent('dream-nightmare-open', { locationId: context.locationId });
+                  return next;
+                })
               }
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active === 'RÊVE_ET_CAUCHEMAR'
@@ -93,7 +98,13 @@ function TwilightDrawer({
             <button
               type="button"
               aria-expanded={active === 'RÊVE'}
-              onClick={() => setActive((prev) => (prev === 'RÊVE' ? null : 'RÊVE'))}
+              onClick={() =>
+                setActive((prev) => {
+                  const next = prev === 'RÊVE' ? null : 'RÊVE';
+                  if (next) trackEvent('dream-open', { locationId: context.locationId });
+                  return next;
+                })
+              }
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active === 'RÊVE'
                   ? 'border-[#d4a359] bg-[#d4a359] text-[#14161a] font-semibold'
@@ -113,7 +124,13 @@ function TwilightDrawer({
             <button
               type="button"
               aria-expanded={active === 'CAUCHEMAR'}
-              onClick={() => setActive((prev) => (prev === 'CAUCHEMAR' ? null : 'CAUCHEMAR'))}
+              onClick={() =>
+                setActive((prev) => {
+                  const next = prev === 'CAUCHEMAR' ? null : 'CAUCHEMAR';
+                  if (next) trackEvent('nightmare-open', { locationId: context.locationId });
+                  return next;
+                })
+              }
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active === 'CAUCHEMAR'
                   ? 'border-[#d4a359] bg-[#d4a359] text-[#14161a] font-semibold'
@@ -279,6 +296,10 @@ export function ExplorationView({
       title,
       body: quickNoteBody.trim(),
       locationId: activeNoteTargetId,
+    });
+    trackEvent('note-quick-add', {
+      hasLocation: Boolean(activeNoteTargetId),
+      locationId: activeNoteTargetId || 'none',
     });
     setQuickNoteTitle('');
     setQuickNoteBody('');
