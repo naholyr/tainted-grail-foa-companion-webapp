@@ -417,6 +417,112 @@ function concatWavBuffers(wavBuffers) {
   return Buffer.concat([header, ...pcmParts]);
 }
 
+class DailyQuotaError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'DailyQuotaError';
+  }
+}
+
+function nextPacificMidnight(now = new Date()) {
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour12: false,
+  });
+  const getDayKey = (d) => {
+    const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  };
+  const startDay = getDayKey(now);
+  let t = now.getTime();
+  while (getDayKey(new Date(t)) === startDay) {
+    t += 15 * 60 * 1000;
+  }
+  while (getDayKey(new Date(t - 60 * 1000)) !== startDay) {
+    t -= 60 * 1000;
+  }
+  return new Date(t - (t % 60000));
+}
+
+function parseGeminiErrorInfo(err) {
+  const rawMsg = err?.message || String(err);
+  let payload = null;
+
+  const jsonStart = rawMsg.indexOf('{');
+  if (jsonStart !== -1) {
+    try {
+      payload = JSON.parse(rawMsg.slice(jsonStart));
+    } catch {
+      payload = null;
+    }
+  }
+
+  const errObj = payload?.error || payload || {};
+  const code = errObj.code ?? err?.status ?? null;
+  const status = errObj.status || '';
+  const apiMessage = typeof errObj.message === 'string' ? errObj.message : rawMsg;
+  const details = Array.isArray(errObj.details) ? errObj.details : [];
+
+  let retryAfterSec = null;
+  const violations = [];
+
+  for (const d of details) {
+    const type = String(d?.['@type'] || '');
+    if (type.endsWith('RetryInfo') && typeof d.retryDelay === 'string') {
+      const m = d.retryDelay.match(/(\d+(?:\.\d+)?)/);
+      if (m) retryAfterSec = Number.parseFloat(m[1]);
+    } else if (type.endsWith('QuotaFailure') && Array.isArray(d.violations)) {
+      for (const v of d.violations) {
+        violations.push({
+          quotaId: v?.quotaId || '',
+          quotaMetric: v?.quotaMetric || '',
+          quotaValue: v?.quotaValue || '',
+          model: v?.quotaDimensions?.model || '',
+        });
+      }
+    }
+  }
+
+  if (retryAfterSec === null) {
+    const m = apiMessage.match(/(?:retry in|retryDelay["']?\s*:\s*["']?)(\d+(?:\.\d+)?)\s*s/i);
+    if (m) retryAfterSec = Number.parseFloat(m[1]);
+  }
+
+  const isDailyQuota = violations.some((v) => /PerDay|Daily/i.test(v.quotaId || v.quotaMetric));
+  const isRateLimit =
+    code === 429 ||
+    code === 503 ||
+    status === 'RESOURCE_EXHAUSTED' ||
+    status === 'UNAVAILABLE' ||
+    rawMsg.includes('429') ||
+    rawMsg.includes('RESOURCE_EXHAUSTED') ||
+    rawMsg.includes('503');
+
+  return {
+    code,
+    status,
+    apiMessage,
+    retryAfterSec,
+    violations,
+    isDailyQuota,
+    isRateLimit,
+  };
+}
+
+function formatViolationsSummary(violations) {
+  if (!violations.length) return '';
+  return violations
+    .map((v) => {
+      const name = v.quotaId || v.quotaMetric.split('/').pop() || 'quota';
+      const limit = v.quotaValue ? `limite : ${v.quotaValue}` : '';
+      return [name, limit].filter(Boolean).join(', ');
+    })
+    .join(' | ');
+}
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -461,13 +567,55 @@ async function generateGeminiWav(ttsAi, text, tone, opts) {
         break;
       } catch (err) {
         attempt++;
-        const msg = err?.message || String(err);
-        const isRateLimit = msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED') || msg.includes('503');
-        if (isRateLimit && attempt <= 4) {
-          const waitMs = Math.min(60000, 4000 * Math.pow(2, attempt - 1));
-          console.warn(`  ⏳ Limite atteinte, nouvelle tentative dans ${Math.round(waitMs / 1000)}s...`);
+        const info = parseGeminiErrorInfo(err);
+        const quotaDesc = formatViolationsSummary(info.violations);
+
+        if (info.isDailyQuota) {
+          const resetDate = nextPacificMidnight();
+          const localReset = resetDate.toLocaleString('fr-FR', {
+            dateStyle: 'short',
+            timeStyle: 'short',
+          });
+          const retryHint =
+            info.retryAfterSec !== null
+              ? ` (ou délai API indiqué : ${Math.ceil(info.retryAfterSec)}s)`
+              : '';
+          throw new DailyQuotaError(
+            `Quota journalier Gemini atteint (${quotaDesc || info.status || '429'}). Renouvellement à minuit heure du Pacifique, soit le ${localReset} (heure locale)${retryHint}.`
+          );
+        }
+
+        if (info.isRateLimit && attempt <= 4) {
+          const waitMs =
+            info.retryAfterSec !== null
+              ? Math.min(180000, Math.ceil(info.retryAfterSec * 1000) + 1000)
+              : Math.min(60000, 4000 * Math.pow(2, attempt - 1));
+          const retryAt = new Date(Date.now() + waitMs).toLocaleTimeString('fr-FR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+          });
+          const reasonParts = [
+            info.code ? `HTTP ${info.code}` : '',
+            info.status,
+            quotaDesc,
+          ].filter(Boolean);
+          const delaySource = info.retryAfterSec !== null ? 'délai API' : 'backoff';
+          console.warn(
+            `  ⏳ Limite atteinte (${reasonParts.join(' · ') || 'rate limit'}) — attente ${Math.round(waitMs / 1000)}s (${delaySource}), nouvelle tentative à ${retryAt}...`
+          );
+          if (info.apiMessage && attempt === 1) {
+            const firstLine = info.apiMessage.split('\n')[0].trim();
+            if (firstLine) console.warn(`     Détail API : ${firstLine}`);
+          }
           await sleep(waitMs);
           continue;
+        }
+
+        if (info.apiMessage && info.apiMessage !== err?.message) {
+          throw new Error(
+            `${[info.code, info.status, quotaDesc].filter(Boolean).join(' · ')} — ${info.apiMessage}`
+          );
         }
         throw err;
       }
@@ -706,6 +854,10 @@ async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
     } catch (err) {
       console.error(`  ✖ Échec pour ${voiceName}:`, err?.message || err);
       if (fs.existsSync(tmpRawPath)) fs.unlinkSync(tmpRawPath);
+      if (err instanceof DailyQuotaError) {
+        console.error('  ⛔ Arrêt des extraits : le quota journalier est épuisé.');
+        break;
+      }
     }
   }
 }
@@ -877,6 +1029,10 @@ async function main() {
     } catch (err) {
       console.error(`  ✖ Échec pour ${unit.id}:`, err?.message || err);
       if (fs.existsSync(tmpRawPath)) fs.unlinkSync(tmpRawPath);
+      if (err instanceof DailyQuotaError) {
+        console.error('  ⛔ Arrêt propre du batch : le manifeste conserve votre avancement, relancez après renouvellement du quota.');
+        break;
+      }
     }
   }
 
