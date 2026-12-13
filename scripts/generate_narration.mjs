@@ -13,6 +13,55 @@ const OUT_DIR = path.resolve('public/journal-assets/audio');
 const MANIFEST_PATH = path.join(OUT_DIR, 'manifest.json');
 const TMP_DIR = path.resolve('.tmp/narration');
 
+const SAMPLES_DIR = path.resolve('.tmp/voice-samples');
+
+const DEFAULT_SAMPLE_TEXT =
+  'Un profond sentiment de perte plane sur Cuanacht… Le menhir qui se dresse sur la place du marché est presque éteint. « Vous nous aviez promis que tout irait bien… », murmure une voix dans la brume.';
+
+const GEMINI_VOICES = [
+  { name: 'Algenib', gender: 'H', timbre: 'Rocailleuse, grave', darkFantasy: true },
+  { name: 'Charon', gender: 'H', timbre: 'Posée, grave et solennelle', darkFantasy: true },
+  { name: 'Algieba', gender: 'H', timbre: 'Veloutée, registre grave', darkFantasy: true },
+  { name: 'Orus', gender: 'H', timbre: 'Ferme, calme et autoritaire', darkFantasy: true },
+  { name: 'Fenrir', gender: 'H', timbre: 'Intense, dramatique', darkFantasy: true },
+  { name: 'Gacrux', gender: 'F', timbre: 'Mûre, posée et grave', darkFantasy: true },
+  { name: 'Schedar', gender: 'H', timbre: 'Régulière, grave-médium', darkFantasy: false },
+  { name: 'Umbriel', gender: 'H', timbre: 'Détendue, grave-médium', darkFantasy: false },
+  { name: 'Enceladus', gender: 'H', timbre: 'Soufflée, intime', darkFantasy: false },
+  { name: 'Iapetus', gender: 'H', timbre: 'Claire, articulée', darkFantasy: false },
+  { name: 'Rasalgethi', gender: 'H', timbre: 'Informative, médium', darkFantasy: false },
+  { name: 'Alnilam', gender: 'H', timbre: 'Assurée, ferme', darkFantasy: false },
+  { name: 'Achird', gender: 'H', timbre: 'Chaleureuse, amicale', darkFantasy: false },
+  { name: 'Puck', gender: 'H', timbre: 'Vive, enjouée', darkFantasy: false },
+  { name: 'Zubenelgenubi', gender: 'H', timbre: 'Décontractée', darkFantasy: false },
+  { name: 'Sadaltager', gender: 'H', timbre: 'Posée, érudite', darkFantasy: false },
+  { name: 'Sadachbia', gender: 'H', timbre: 'Animée', darkFantasy: false },
+  { name: 'Kore', gender: 'F', timbre: 'Ferme, nette', darkFantasy: false },
+  { name: 'Despina', gender: 'F', timbre: 'Fluide, douce', darkFantasy: false },
+  { name: 'Erinome', gender: 'F', timbre: 'Claire', darkFantasy: false },
+  { name: 'Sulafat', gender: 'F', timbre: 'Chaleureuse', darkFantasy: false },
+  { name: 'Aoede', gender: 'F', timbre: 'Légère, naturelle', darkFantasy: false },
+  { name: 'Leda', gender: 'F', timbre: 'Juvénile', darkFantasy: false },
+  { name: 'Zephyr', gender: 'F', timbre: 'Lumineuse', darkFantasy: false },
+  { name: 'Callirrhoe', gender: 'F', timbre: 'Détendue', darkFantasy: false },
+  { name: 'Autonoe', gender: 'F', timbre: 'Lumineuse', darkFantasy: false },
+  { name: 'Laomedeia', gender: 'F', timbre: 'Vive', darkFantasy: false },
+  { name: 'Achernar', gender: 'F', timbre: 'Douce', darkFantasy: false },
+  { name: 'Pulcherrima', gender: 'F', timbre: 'Expressive', darkFantasy: false },
+  { name: 'Vindemiatrix', gender: 'F', timbre: 'Douce, posée', darkFantasy: false },
+];
+
+const EDGE_FRENCH_VOICES = [
+  { name: 'fr-FR-HenriNeural', gender: 'H', note: 'Français (France), grave et posée — recommandée sans clé API' },
+  { name: 'fr-FR-RemyMultilingualNeural', gender: 'H', note: 'Français (France), multilingue, très naturelle' },
+  { name: 'fr-FR-VivienneMultilingualNeural', gender: 'F', note: 'Français (France), multilingue, expressive' },
+  { name: 'fr-FR-DeniseNeural', gender: 'F', note: 'Français (France), claire et articulée' },
+  { name: 'fr-FR-EloiseNeural', gender: 'F', note: 'Français (France), douce' },
+  { name: 'fr-CA-AntoineNeural', gender: 'H', note: 'Français (Canada), chaleureuse' },
+  { name: 'fr-CA-JeanNeural', gender: 'H', note: 'Français (Canada), posée' },
+  { name: 'fr-BE-GerardNeural', gender: 'H', note: 'Français (Belgique)' },
+];
+
 const ABBREV_MAP = new Map([
   ['Rich', 'Richesse'],
   ['Nour', 'Nourriture'],
@@ -47,6 +96,10 @@ Options:
   --model=<id>               Modèle Gemini TTS (défaut: gemini-3.8-flash-tts)
                              Alternative plus légère: gemini-3.8-flash-lite-tts
   --voice=<nom>              Voix (défaut Gemini: Charon | défaut Edge: fr-FR-HenriNeural)
+  --list-voices              Affiche les voix disponibles (avec et sans clé API) puis quitte
+  --sample-voices            Génère de courts extraits comparatifs dans .tmp/voice-samples/
+  --voices=<v1,v2|all>       Liste de voix pour --sample-voices (défaut: sélection dark fantasy)
+  --sample-text=<texte>      Texte personnalisé pour --sample-voices
   --mode=narrative|all       Texte lu (défaut: narrative = prose narrative en italique uniquement)
   --format=opus|mp3|wav      Format final stocké dans le repo (défaut: opus si ffmpeg présent, sinon wav)
   --master / --no-master     Mastering audio dark fantasy via ffmpeg (défaut: activé si ffmpeg présent)
@@ -66,8 +119,13 @@ Variables d'environnement (via .env.local ou shell, jamais commitées):
 function parseArgs(argv) {
   const opts = {
     engine: 'gemini',
+    engineExplicit: false,
     model: 'gemini-3.8-flash-tts',
     voice: '',
+    listVoices: false,
+    sampleVoices: false,
+    voices: '',
+    sampleText: '',
     mode: 'narrative',
     format: '',
     master: true,
@@ -85,11 +143,17 @@ function parseArgs(argv) {
     else if (arg === '--force') opts.force = true;
     else if (arg === '--dry-run') opts.dryRun = true;
     else if (arg === '--sync-manifest') opts.syncManifest = true;
+    else if (arg === '--list-voices') opts.listVoices = true;
+    else if (arg === '--sample-voices') opts.sampleVoices = true;
     else if (arg === '--master') opts.master = true;
     else if (arg === '--no-master') opts.master = false;
-    else if (arg.startsWith('--engine=')) opts.engine = arg.split('=')[1];
-    else if (arg.startsWith('--model=')) opts.model = arg.split('=')[1];
+    else if (arg.startsWith('--engine=')) {
+      opts.engine = arg.split('=')[1];
+      opts.engineExplicit = true;
+    } else if (arg.startsWith('--model=')) opts.model = arg.split('=')[1];
     else if (arg.startsWith('--voice=')) opts.voice = arg.split('=')[1];
+    else if (arg.startsWith('--voices=')) opts.voices = arg.split('=')[1];
+    else if (arg.startsWith('--sample-text=')) opts.sampleText = arg.slice('--sample-text='.length);
     else if (arg.startsWith('--mode=')) opts.mode = arg.split('=')[1];
     else if (arg.startsWith('--format=')) opts.format = arg.split('=')[1];
     else if (arg.startsWith('--only=')) opts.only = arg.split('=')[1];
@@ -498,6 +562,154 @@ function syncManifestFromDisk(hasFfprobe) {
   console.log(`Manifest synchronisé : ${Object.keys(nextTracks).length} piste(s) indexée(s) dans ${path.relative(process.cwd(), MANIFEST_PATH)}`);
 }
 
+function printAvailableVoices(opts) {
+  const showGemini = !opts.engineExplicit || opts.engine === 'gemini';
+  const showEdge = !opts.engineExplicit || opts.engine === 'edge';
+
+  if (showGemini) {
+    console.log('\n=== Voix Gemini TTS (avec GEMINI_API_KEY, guidées par style dark fantasy) ===');
+    for (const v of GEMINI_VOICES) {
+      const star = v.darkFantasy ? '★' : ' ';
+      console.log(`  ${star} ${v.name.padEnd(15)} [${v.gender}] ${v.timbre}`);
+    }
+    console.log('\n  ★ = recommandées pour une ambiance dark fantasy');
+    console.log('  Tester des extraits : npm run generate:narration -- --sample-voices');
+    console.log('  Ou cibler des voix  : npm run generate:narration -- --sample-voices --voices=Algenib,Charon,Algieba');
+  }
+
+  if (showEdge) {
+    console.log('\n=== Voix Edge-TTS en français (sans clé API, via `pip install edge-tts`) ===');
+    if (hasCommand('edge-tts')) {
+      try {
+        const raw = execFileSync('edge-tts', ['--list-voices'], { encoding: 'utf8' });
+        const frLines = raw
+          .split(/\r?\n/)
+          .filter((l) => /\bfr-/i.test(l));
+        if (frLines.length > 0) {
+          for (const line of frLines) console.log(`  ${line}`);
+        } else {
+          for (const v of EDGE_FRENCH_VOICES) {
+            console.log(`  ${v.name.padEnd(32)} [${v.gender}] ${v.note}`);
+          }
+        }
+      } catch {
+        for (const v of EDGE_FRENCH_VOICES) {
+          console.log(`  ${v.name.padEnd(32)} [${v.gender}] ${v.note}`);
+        }
+      }
+    } else {
+      for (const v of EDGE_FRENCH_VOICES) {
+        console.log(`  ${v.name.padEnd(32)} [${v.gender}] ${v.note}`);
+      }
+      console.log('\n  (Installez edge-tts avec `pip install edge-tts` pour lister et tester toutes les langues en direct)');
+    }
+    console.log('  Tester des extraits sans clé API : npm run generate:narration -- --engine=edge --sample-voices');
+  }
+  console.log('');
+}
+
+async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
+  const sampleText = (opts.sampleText || DEFAULT_SAMPLE_TEXT).trim();
+  let voiceList;
+  if (opts.voices === 'all') {
+    voiceList =
+      opts.engine === 'edge'
+        ? EDGE_FRENCH_VOICES.map((v) => v.name)
+        : GEMINI_VOICES.map((v) => v.name);
+  } else if (opts.voices) {
+    voiceList = opts.voices
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+  } else {
+    voiceList =
+      opts.engine === 'edge'
+        ? EDGE_FRENCH_VOICES.slice(0, 6).map((v) => v.name)
+        : GEMINI_VOICES.filter((v) => v.darkFantasy).map((v) => v.name);
+  }
+
+  const outSampleDir = path.join(SAMPLES_DIR, opts.engine);
+  console.log(`Échantillons (${opts.engine}, format ${format}) : ${voiceList.length} voix`);
+  console.log(`Texte : "${sampleText}"`);
+  console.log(`Dossier : ${path.relative(process.cwd(), outSampleDir)}/`);
+
+  if (opts.dryRun) {
+    for (const v of voiceList) {
+      console.log(`  - ${v}.${format}`);
+    }
+    return;
+  }
+
+  let ttsAi = null;
+  if (opts.engine === 'gemini') {
+    const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+    if (!apiKey) {
+      console.error(
+        'Erreur : GEMINI_API_KEY est absente. Utilisez --engine=edge pour générer des extraits sans clé API, ou renseignez GEMINI_API_KEY dans .env.local.'
+      );
+      process.exit(1);
+    }
+    ttsAi = new GoogleGenAI({
+      apiKey,
+      apiVersion: 'v1beta',
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+  } else if (opts.engine === 'edge' && !hasCommand('edge-tts')) {
+    console.error('Erreur : la commande "edge-tts" est introuvable (installez-la avec: pip install edge-tts).');
+    process.exit(1);
+  }
+
+  fs.mkdirSync(outSampleDir, { recursive: true });
+  fs.mkdirSync(TMP_DIR, { recursive: true });
+
+  for (let i = 0; i < voiceList.length; i++) {
+    const voiceName = voiceList[i];
+    const safeName = voiceName.replace(/[^A-Za-z0-9_.-]/g, '_');
+    const outPath = path.join(outSampleDir, `${safeName}.${format}`);
+    const tmpRawPath = path.join(TMP_DIR, `sample-${safeName}.raw.${opts.engine === 'edge' ? 'mp3' : 'wav'}`);
+
+    console.log(`[${i + 1}/${voiceList.length}] Génération extrait : ${voiceName}`);
+    try {
+      if (opts.engine === 'gemini') {
+        const wavBuffer = await generateGeminiWav(ttsAi, sampleText, 'default', {
+          ...opts,
+          voice: voiceName,
+        });
+        if (format === 'wav' && (!opts.master || !hasFfmpeg)) {
+          fs.writeFileSync(outPath, wavBuffer);
+        } else {
+          fs.writeFileSync(tmpRawPath, wavBuffer);
+          transcodeWithFfmpeg(tmpRawPath, outPath, format, opts.master && hasFfmpeg);
+          fs.unlinkSync(tmpRawPath);
+        }
+      } else {
+        const txtPath = path.join(TMP_DIR, `sample-${safeName}.txt`);
+        fs.writeFileSync(txtPath, sampleText, 'utf8');
+        execFileSync(
+          'edge-tts',
+          ['--voice', voiceName, '--rate', '-6%', '--pitch', '-3Hz', '--file', txtPath, '--write-media', tmpRawPath],
+          { stdio: 'ignore' }
+        );
+        fs.unlinkSync(txtPath);
+        if (format === 'mp3' && (!opts.master || !hasFfmpeg)) {
+          fs.renameSync(tmpRawPath, outPath);
+        } else {
+          transcodeWithFfmpeg(tmpRawPath, outPath, format, opts.master && hasFfmpeg);
+          fs.unlinkSync(tmpRawPath);
+        }
+      }
+      const dur = probeDurationSeconds(outPath, hasFfprobe);
+      console.log(`  ✔ ${path.relative(process.cwd(), outPath)}${dur !== undefined ? ` (${dur}s)` : ''}`);
+      if (i + 1 < voiceList.length && opts.delay > 0) {
+        await sleep(opts.delay);
+      }
+    } catch (err) {
+      console.error(`  ✖ Échec pour ${voiceName}:`, err?.message || err);
+      if (fs.existsSync(tmpRawPath)) fs.unlinkSync(tmpRawPath);
+    }
+  }
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
@@ -508,6 +720,16 @@ async function main() {
   const hasFfmpeg = hasCommand('ffmpeg');
   const hasFfprobe = hasCommand('ffprobe');
   const format = opts.format || (hasFfmpeg ? 'opus' : 'wav');
+
+  if (opts.listVoices) {
+    printAvailableVoices(opts);
+    return;
+  }
+
+  if (opts.sampleVoices) {
+    await runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe);
+    return;
+  }
 
   if (opts.syncManifest) {
     syncManifestFromDisk(hasFfprobe);
