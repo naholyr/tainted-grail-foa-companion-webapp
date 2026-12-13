@@ -23,6 +23,7 @@ interface ExplorationViewProps {
 function TwilightDrawer({
   dreamBox,
   nightmareBox,
+  combinedBox,
   context,
   checkedStatuses,
   onNavigate,
@@ -31,15 +32,25 @@ function TwilightDrawer({
 }: {
   dreamBox?: SpecialBox;
   nightmareBox?: SpecialBox;
+  combinedBox?: SpecialBox;
   context: { kind: 'location'; locationId: string };
   checkedStatuses: Record<string, number[]>;
   onNavigate: (target: NavTarget) => void;
   onFinishExploration: () => void;
   onSetStatusParts: (name: string, parts: number[], add: boolean) => void;
 }) {
-  const [active, setActive] = useState<'RÊVE' | 'CAUCHEMAR' | null>(null);
+  const [active, setActive] = useState<'RÊVE' | 'CAUCHEMAR' | 'RÊVE_ET_CAUCHEMAR' | null>(null);
 
-  const selectedBox = active === 'RÊVE' ? dreamBox : active === 'CAUCHEMAR' ? nightmareBox : null;
+  const selectedBox =
+    active === 'RÊVE'
+      ? dreamBox
+      : active === 'CAUCHEMAR'
+        ? nightmareBox
+        : active === 'RÊVE_ET_CAUCHEMAR'
+          ? combinedBox
+          : null;
+
+  const hasSeparateBoxes = Boolean(dreamBox || nightmareBox);
 
   return (
     <div className="rounded-lg border border-white/12 bg-[#16181d] overflow-hidden">
@@ -48,12 +59,36 @@ function TwilightDrawer({
           <h4 className="font-display text-sm font-semibold text-[#ede7dc] tracking-wide">
             Crépuscule
           </h4>
-          <p className="text-xs text-[#9c9489] mt-0.5">
-            Cauchemar si vous êtes devenu fou, Rêve sinon
-          </p>
+          {hasSeparateBoxes && !combinedBox && (
+            <p className="text-xs text-[#9c9489] mt-0.5">
+              Cauchemar si vous êtes devenu fou, Rêve sinon
+            </p>
+          )}
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          {combinedBox && (
+            <button
+              type="button"
+              aria-expanded={active === 'RÊVE_ET_CAUCHEMAR'}
+              onClick={() =>
+                setActive((prev) => (prev === 'RÊVE_ET_CAUCHEMAR' ? null : 'RÊVE_ET_CAUCHEMAR'))
+              }
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                active === 'RÊVE_ET_CAUCHEMAR'
+                  ? 'border-[#d4a359] bg-[#d4a359] text-[#14161a] font-semibold'
+                  : 'border-white/15 bg-[#1f2229] text-[#e2b874] hover:border-[#d4a359]'
+              }`}
+            >
+              {active === 'RÊVE_ET_CAUCHEMAR' ? (
+                <EyeOff className="w-3.5 h-3.5" />
+              ) : (
+                <Eye className="w-3.5 h-3.5" />
+              )}
+              <span>Rêve et Cauchemar</span>
+            </button>
+          )}
+
           {dreamBox && (
             <button
               type="button"
@@ -457,6 +492,7 @@ export function ExplorationView({
               {loc.specialBoxes.length > 0 && (() => {
                 const dreamBox = loc.specialBoxes.find((b) => b.type === 'RÊVE');
                 const nightmareBox = loc.specialBoxes.find((b) => b.type === 'CAUCHEMAR');
+                const combinedBox = loc.specialBoxes.find((b) => b.type === 'RÊVE_ET_CAUCHEMAR');
                 const menhirBoxes = loc.specialBoxes.filter((b) => b.type === 'MENHIR');
                 return (
                   <div className="pt-8 mt-8 border-t border-white/10 space-y-3">
@@ -469,11 +505,12 @@ export function ExplorationView({
                       </p>
                     </div>
                     <div className="space-y-2.5">
-                      {(dreamBox || nightmareBox) && (
+                      {(dreamBox || nightmareBox || combinedBox) && (
                         <TwilightDrawer
                           key={`${loc.id}-twilight`}
                           dreamBox={dreamBox}
                           nightmareBox={nightmareBox}
+                          combinedBox={combinedBox}
                           context={{ kind: 'location', locationId: loc.id }}
                           checkedStatuses={checkedStatuses}
                           onNavigate={onNavigate}

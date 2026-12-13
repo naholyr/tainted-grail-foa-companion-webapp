@@ -3,7 +3,8 @@ import { PNG } from '../.tmp/extractor/node_modules/pngjs/lib/png.js';
 import fs from 'fs';
 import path from 'path';
 
-const PDF_PATH = '.tmp/journal.pdf';
+const REPO_PDF_PATH = 'exploration-journal/FR_TG_CB_Journal_210x280mm_bleed5mm [200 pages]_lowres.pdf';
+const PDF_PATH = fs.existsSync(REPO_PDF_PATH) ? REPO_PDF_PATH : '.tmp/journal.pdf';
 const RENDER_DIR = '.tmp/render_150';
 const OUT_ASSETS = 'public/journal-assets';
 const OUT_DATA = 'src/data/journalData.js';
@@ -775,21 +776,57 @@ for (const lg of lieuxGroups) {
     });
 
     const boxRectsForPage = [];
+    const specialHdrRe = /^(?:RÊVE\s+ET\s+CAUCHEMAR(?:\s+|$)|(?:RÊVE|CAUCHEMAR|MENHIR)$)/i;
+    const stripInlineCombinedHeader = (line) => {
+      let remaining = 'Rêve et Cauchemar';
+      const newTokens = [];
+      let stripping = true;
+      for (const tok of line.tokens) {
+        if (!stripping || tok.kind !== 'text') {
+          stripping = false;
+          newTokens.push(tok);
+          continue;
+        }
+        const s = tok.str;
+        const m = s.match(/^\s*Rêve\s+et\s+Cauchemar\s*/i);
+        if (m && remaining) {
+          remaining = '';
+          const rest = s.slice(m[0].length);
+          if (rest) newTokens.push({ ...tok, str: rest });
+          stripping = false;
+        } else {
+          newTokens.push(tok);
+          stripping = false;
+        }
+      }
+      const plainText = newTokens.map(t => t.kind === 'text' ? t.str : ` [[icon:${t.iconId}]] `).join('').replace(/\s+/g, ' ').trim();
+      const rawTextNoIcons = newTokens.filter(t => t.kind === 'text').map(t => t.str).join('').replace(/\s+/g, ' ').trim();
+      return { ...line, tokens: newTokens, plainText, rawTextNoIcons };
+    };
+
     for (const r of pi.mergedRects) {
       const insideLines = allLinesRaw.filter(l => l.x >= r.x1 - 5 && l.x <= r.x2 + 5 && l.y >= r.y1 && l.y <= r.y2);
-      const hasSpecialHeader = insideLines.some(l => l.y <= r.y2 - 15 && /^(RÊVE|CAUCHEMAR|MENHIR)$/i.test(l.rawTextNoIcons));
+      const hasSpecialHeader = insideLines.some(l => l.y <= r.y2 - 15 && specialHdrRe.test(l.rawTextNoIcons));
       if (hasSpecialHeader) {
         // Restrict box height to start at header line top (-18pt) so preceding unboxed content is never swallowed
-        const firstHdr = insideLines.find(l => l.y <= r.y2 - 15 && /^(RÊVE|CAUCHEMAR|MENHIR)$/i.test(l.rawTextNoIcons));
+        const firstHdr = insideLines.find(l => l.y <= r.y2 - 15 && specialHdrRe.test(l.rawTextNoIcons));
         const effectiveRect = { ...r, y1: Math.max(r.y1, firstHdr.y - 22) };
         const boxLines = insideLines.filter(l => l.y >= effectiveRect.y1);
         boxRectsForPage.push(effectiveRect);
-        // Split boxLines into RÊVE, CAUCHEMAR, MENHIR sub-boxes
+        // Split boxLines into RÊVE, CAUCHEMAR, RÊVE_ET_CAUCHEMAR, MENHIR sub-boxes
         let curType = null, curBuf = [];
         for (const il of boxLines) {
           il._page = p;
           il._allColLines = boxLines;
-          if (/^(RÊVE|CAUCHEMAR|MENHIR)$/i.test(il.rawTextNoIcons)) {
+          if (/^RÊVE\s+ET\s+CAUCHEMAR(?:\s+|$)/i.test(il.rawTextNoIcons)) {
+            if (curType && curBuf.length > 0) {
+              specialBoxes.push({ type: curType, blocks: parseBlocksFromLines(curBuf, pageInfos) });
+            }
+            curType = 'RÊVE_ET_CAUCHEMAR';
+            curBuf = [];
+            const stripped = stripInlineCombinedHeader(il);
+            if (stripped.rawTextNoIcons.length > 0) curBuf.push(stripped);
+          } else if (/^(RÊVE|CAUCHEMAR|MENHIR)$/i.test(il.rawTextNoIcons)) {
             if (curType && curBuf.length > 0) {
               specialBoxes.push({ type: curType, blocks: parseBlocksFromLines(curBuf, pageInfos) });
             }

@@ -85,7 +85,7 @@ export interface LocationSection {
 }
 
 export interface SpecialBox {
-  type: 'RÊVE' | 'CAUCHEMAR' | 'MENHIR';
+  type: 'RÊVE' | 'CAUCHEMAR' | 'RÊVE_ET_CAUCHEMAR' | 'MENHIR';
   blocks: JournalBlock[];
 }
 

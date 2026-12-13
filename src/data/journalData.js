@@ -2154,15 +2154,17 @@ export const JOURNAL_DATA = {
                   "v": "– fin de l’exploration."
                 }
               ]
-            },
+            }
+          ]
+        }
+      },
+      "specialBoxes": [
+        {
+          "type": "RÊVE_ET_CAUCHEMAR",
+          "blocks": [
             {
               "type": "paragraph",
               "runs": [
-                {
-                  "t": "text",
-                  "v": "Rêve et Cauchemar ",
-                  "italic": true
-                },
                 {
                   "t": "text",
                   "v": "Si vous "
@@ -2254,8 +2256,7 @@ export const JOURNAL_DATA = {
             }
           ]
         }
-      },
-      "specialBoxes": []
+      ]
     },
     "103": {
       "id": "103",
@@ -8777,21 +8778,27 @@ export const JOURNAL_DATA = {
                   "v": "Allez à l’entrée 3."
                 }
               ]
-            },
+            }
+          ]
+        }
+      },
+      "specialBoxes": [
+        {
+          "type": "RÊVE_ET_CAUCHEMAR",
+          "blocks": [
             {
               "type": "paragraph",
               "runs": [
                 {
                   "t": "text",
-                  "v": "Rêve et Cauchemar Ce n’est pas un endroit fait pour rêver. Votre sommeil est aussi froid et silencieux que les pierres qui forment l’île. Si l’on considère toutes les horreurs dont elles ont été témoins, c’est peut-être une bénédiction.",
+                  "v": "Ce n’est pas un endroit fait pour rêver. Votre sommeil est aussi froid et silencieux que les pierres qui forment l’île. Si l’on considère toutes les horreurs dont elles ont été témoins, c’est peut-être une bénédiction.",
                   "italic": true
                 }
               ]
             }
           ]
         }
-      },
-      "specialBoxes": []
+      ]
     },
     "110": {
       "id": "110",
@@ -24590,11 +24597,23 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Fin de l’exploration. "
-                },
+                  "v": "Fin de l’exploration."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "specialBoxes": [
+        {
+          "type": "RÊVE_ET_CAUCHEMAR",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
                 {
                   "t": "text",
-                  "v": "Rêve et Cauchemar Tout est sombre. La seule source de lumière, faible est glaciale, se trouve loin au-dessus. Vous nagez à l’intérieur de la tour, sillonnez des couloirs vides et dévorez des poissons crus, attendant que quelque chose se produise. Que votre peuple gagne la guerre contre les humains et vous punisse. Que les humains finissent par massacrer votre race. Que votre enfant, perfidement assassiné par ses ennemis, piégé entre la vie et la mort dans un cycle éternel, se réincarne en un être inférieur. Les siècles s’écoulent et vous êtes toujours là, dans ces eaux sombres et glaciales, seule, abandonnée et presque oubliée, à attendre.",
+                  "v": "Tout est sombre. La seule source de lumière, faible est glaciale, se trouve loin au-dessus. Vous nagez à l’intérieur de la tour, sillonnez des couloirs vides et dévorez des poissons crus, attendant que quelque chose se produise. Que votre peuple gagne la guerre contre les humains et vous punisse. Que les humains finissent par massacrer votre race. Que votre enfant, perfidement assassiné par ses ennemis, piégé entre la vie et la mort dans un cycle éternel, se réincarne en un être inférieur. Les siècles s’écoulent et vous êtes toujours là, dans ces eaux sombres et glaciales, seule, abandonnée et presque oubliée, à attendre.",
                   "italic": true
                 }
               ]
@@ -24619,8 +24638,7 @@ export const JOURNAL_DATA = {
             }
           ]
         }
-      },
-      "specialBoxes": []
+      ]
     },
     "123": {
       "id": "123",
@@ -33945,13 +33963,20 @@ export const JOURNAL_DATA = {
                   "v": "Fin de l’exploration."
                 }
               ]
-            },
+            }
+          ]
+        }
+      },
+      "specialBoxes": [
+        {
+          "type": "RÊVE_ET_CAUCHEMAR",
+          "blocks": [
             {
               "type": "paragraph",
               "runs": [
                 {
                   "t": "text",
-                  "v": "Rêve et Cauchemar Votre rêve est empli de haine et de ressentiment. Vous n’",
+                  "v": "Votre rêve est empli de haine et de ressentiment. Vous n’",
                   "italic": true
                 },
                 {
@@ -33995,8 +34020,7 @@ export const JOURNAL_DATA = {
             }
           ]
         }
-      },
-      "specialBoxes": []
+      ]
     },
     "137": {
       "id": "137",
@@ -42571,11 +42595,23 @@ export const JOURNAL_DATA = {
               "runs": [
                 {
                   "t": "text",
-                  "v": "Fin de l’exploration. "
-                },
+                  "v": "Fin de l’exploration."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "specialBoxes": [
+        {
+          "type": "RÊVE_ET_CAUCHEMAR",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
                 {
                   "t": "text",
-                  "v": "Rêve et Cauchemar Dans votre rêve, l’entité du broch vous attire à elle, vous domine et vous dévore. Au lieu d’être broyé et dissout par les acides gastriques, vous basculez dans un monde infernal tourbillonnant. Il vous est impossible de vous orienter. Des âmes en peine flottent autour de vous. Chaque fois que l’une d’entre elle vous frôle, des murmures assourdissants vous vrillent les tympans et des images de connaissances oubliées défilent devant vos yeux, brûlant votre esprit, incapable de résister à de tels assauts.",
+                  "v": "Dans votre rêve, l’entité du broch vous attire à elle, vous domine et vous dévore. Au lieu d’être broyé et dissout par les acides gastriques, vous basculez dans un monde infernal tourbillonnant. Il vous est impossible de vous orienter. Des âmes en peine flottent autour de vous. Chaque fois que l’une d’entre elle vous frôle, des murmures assourdissants vous vrillent les tympans et des images de connaissances oubliées défilent devant vos yeux, brûlant votre esprit, incapable de résister à de tels assauts.",
                   "italic": true
                 }
               ]
@@ -42618,8 +42654,7 @@ export const JOURNAL_DATA = {
             }
           ]
         }
-      },
-      "specialBoxes": []
+      ]
     },
     "150": {
       "id": "150",
@@ -48575,13 +48610,20 @@ export const JOURNAL_DATA = {
                   "v": "Retournez à l’entrée 24."
                 }
               ]
-            },
+            }
+          ]
+        }
+      },
+      "specialBoxes": [
+        {
+          "type": "RÊVE_ET_CAUCHEMAR",
+          "blocks": [
             {
               "type": "paragraph",
               "runs": [
                 {
                   "t": "text",
-                  "v": "Rêve et Cauchemar Vous vous trouvez sous une canopée de fougères. Elles doivent vraiment être immenses ! Petit à petit vous vous rendez compte que ce n’est pas elles qui sont en hauteur, mais vous qui êtes loin dessous, dans les profondeurs de la terre. Ignorant la puanteur qui vient d’un côté et le froid qui arrive de l’autre, vous avancez dans l’obscurité.",
+                  "v": "Vous vous trouvez sous une canopée de fougères. Elles doivent vraiment être immenses ! Petit à petit vous vous rendez compte que ce n’est pas elles qui sont en hauteur, mais vous qui êtes loin dessous, dans les profondeurs de la terre. Ignorant la puanteur qui vient d’un côté et le froid qui arrive de l’autre, vous avancez dans l’obscurité.",
                   "italic": true
                 }
               ]
@@ -48613,8 +48655,7 @@ export const JOURNAL_DATA = {
             }
           ]
         }
-      },
-      "specialBoxes": []
+      ]
     },
     "154": {
       "id": "154",
@@ -58764,13 +58805,20 @@ export const JOURNAL_DATA = {
               "type": "dial",
               "src": "/journal-assets/dials/dial_p129_c1_269.png",
               "alt": "Combinaison de cadrans à déchiffrer"
-            },
+            }
+          ]
+        }
+      },
+      "specialBoxes": [
+        {
+          "type": "RÊVE_ET_CAUCHEMAR",
+          "blocks": [
             {
               "type": "paragraph",
               "runs": [
                 {
                   "t": "text",
-                  "v": "Rêve et Cauchemar Lorsque la nuit tombe, vous vous couchez dans l’herbe sous un ciel limpide. Avant de vous endormir, vous remarquez quelque chose d’un peu dérangeant. Les étoiles… elles ne sont pas normales ! Les Guerriers Jumeaux, le Phoque et son Petit et même la Coupe à Bord Rouge, toutes les constellations ont disparu, remplacées par des astres inconnus. Avant que vous ne puissiez donner un sens à tout ça, vous glissez dans un rêve.",
+                  "v": "Lorsque la nuit tombe, vous vous couchez dans l’herbe sous un ciel limpide. Avant de vous endormir, vous remarquez quelque chose d’un peu dérangeant. Les étoiles… elles ne sont pas normales ! Les Guerriers Jumeaux, le Phoque et son Petit et même la Coupe à Bord Rouge, toutes les constellations ont disparu, remplacées par des astres inconnus. Avant que vous ne puissiez donner un sens à tout ça, vous glissez dans un rêve.",
                   "italic": true
                 }
               ]
@@ -58820,8 +58868,7 @@ export const JOURNAL_DATA = {
             }
           ]
         }
-      },
-      "specialBoxes": []
+      ]
     },
     "165": {
       "id": "165",
