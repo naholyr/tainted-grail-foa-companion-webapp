@@ -5,7 +5,16 @@ import type { NavTarget, PlayerNote, SpecialBox } from '../types/journal';
 import { trackEvent } from '../utils/analytics';
 import { assetUrl } from '../utils/assetUrl';
 import { normalizeLocationInitialTarget } from '../utils/textParser';
+import {
+  boxTrackId,
+  introTrackId,
+  secretTrackId,
+  sectionTrackId,
+  useNarrationManifest,
+  type NarrationTrackEntry,
+} from '../hooks/useNarrationManifest';
 import { BlockRenderer } from './BlockRenderer';
+import { NarrationPlayer } from './NarrationPlayer';
 
 interface ExplorationViewProps {
   current: NavTarget | null;
@@ -30,6 +39,7 @@ function TwilightDrawer({
   onNavigate,
   onFinishExploration,
   onSetStatusParts,
+  getTrack,
 }: {
   dreamBox?: SpecialBox;
   nightmareBox?: SpecialBox;
@@ -39,6 +49,7 @@ function TwilightDrawer({
   onNavigate: (target: NavTarget) => void;
   onFinishExploration: () => void;
   onSetStatusParts: (name: string, parts: number[], add: boolean) => void;
+  getTrack: (trackId: string | null) => NarrationTrackEntry | null;
 }) {
   const [active, setActive] = useState<'RÊVE' | 'CAUCHEMAR' | 'RÊVE_ET_CAUCHEMAR' | null>(null);
 
@@ -148,8 +159,19 @@ function TwilightDrawer({
         </div>
       </div>
 
-      {selectedBox && (
-        <div className="px-4 pb-4 pt-3 border-t border-white/10 bg-[#14161b]">
+      {selectedBox && active && (
+        <div className="px-4 pb-4 pt-3 border-t border-white/10 bg-[#14161b] space-y-3">
+          <NarrationPlayer
+            trackId={boxTrackId(context.locationId, active, 0)}
+            track={getTrack(boxTrackId(context.locationId, active, 0))}
+            label={
+              active === 'RÊVE'
+                ? 'Narration · Rêve'
+                : active === 'CAUCHEMAR'
+                  ? 'Narration · Cauchemar'
+                  : 'Narration · Rêve et Cauchemar'
+            }
+          />
           <BlockRenderer
             blocks={selectedBox.blocks}
             context={context}
@@ -166,18 +188,22 @@ function TwilightDrawer({
 
 function MenhirDrawer({
   box,
+  menhirIndex,
   context,
   checkedStatuses,
   onNavigate,
   onFinishExploration,
   onSetStatusParts,
+  getTrack,
 }: {
   box: SpecialBox;
+  menhirIndex: number;
   context: { kind: 'location'; locationId: string };
   checkedStatuses: Record<string, number[]>;
   onNavigate: (target: NavTarget) => void;
   onFinishExploration: () => void;
   onSetStatusParts: (name: string, parts: number[], add: boolean) => void;
+  getTrack: (trackId: string | null) => NarrationTrackEntry | null;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -219,7 +245,12 @@ function MenhirDrawer({
       </div>
 
       {open && (
-        <div className="px-4 pb-4 pt-3 border-t border-white/10 bg-[#14161b]">
+        <div className="px-4 pb-4 pt-3 border-t border-white/10 bg-[#14161b] space-y-3">
+          <NarrationPlayer
+            trackId={boxTrackId(context.locationId, 'MENHIR', menhirIndex)}
+            track={getTrack(boxTrackId(context.locationId, 'MENHIR', menhirIndex))}
+            label="Narration · Menhir"
+          />
           <BlockRenderer
             blocks={box.blocks}
             context={context}
@@ -253,6 +284,7 @@ export function ExplorationView({
   const [noteSavedNotice, setNoteSavedNotice] = useState(false);
   const [directLocCode, setDirectLocCode] = useState('');
   const [directLocError, setDirectLocError] = useState('');
+  const { getTrack } = useNarrationManifest();
 
   const activeLocationId = current?.kind === 'location' ? current.locationId : null;
   const loc = activeLocationId ? JOURNAL_DATA.locations[activeLocationId] : null;
@@ -460,6 +492,11 @@ export function ExplorationView({
                       <h2 className="font-display text-xl font-semibold text-[#d4a359]">
                         Introduction
                       </h2>
+                      <NarrationPlayer
+                        trackId={introTrackId(loc.id)}
+                        track={getTrack(introTrackId(loc.id))}
+                        label={`Narration · ${loc.name}`}
+                      />
                       <BlockRenderer
                         blocks={loc.intro}
                         context={{ kind: 'location', locationId: loc.id }}
@@ -484,6 +521,11 @@ export function ExplorationView({
                         Entrée {activeSection.id} — {loc.name}
                       </h2>
                     </div>
+                    <NarrationPlayer
+                      trackId={sectionTrackId(loc.id, activeSection.id)}
+                      track={getTrack(sectionTrackId(loc.id, activeSection.id))}
+                      label={`Narration · Entrée ${activeSection.id}`}
+                    />
                     <BlockRenderer
                       blocks={activeSection.blocks}
                       context={{ kind: 'location', locationId: loc.id }}
@@ -537,17 +579,20 @@ export function ExplorationView({
                           onNavigate={onNavigate}
                           onFinishExploration={onFinishExploration}
                           onSetStatusParts={onSetStatusParts}
+                          getTrack={getTrack}
                         />
                       )}
                       {menhirBoxes.map((box, bi) => (
                         <MenhirDrawer
                           key={`${loc.id}-menhir-${bi}`}
                           box={box}
+                          menhirIndex={bi}
                           context={{ kind: 'location', locationId: loc.id }}
                           checkedStatuses={checkedStatuses}
                           onNavigate={onNavigate}
                           onFinishExploration={onFinishExploration}
                           onSetStatusParts={onSetStatusParts}
+                          getTrack={getTrack}
                         />
                       ))}
                     </div>
@@ -567,6 +612,12 @@ export function ExplorationView({
                   Secret {secret.id}
                 </h1>
               </div>
+
+              <NarrationPlayer
+                trackId={secretTrackId(secret.id)}
+                track={getTrack(secretTrackId(secret.id))}
+                label={`Narration · Secret ${secret.id}`}
+              />
 
               <BlockRenderer
                 blocks={secret.blocks}

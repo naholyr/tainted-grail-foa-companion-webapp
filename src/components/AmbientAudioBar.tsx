@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, ListMusic, Pause, Play, RotateCcw, Shuffle, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
 import { AMBIENT_PRESETS, type AmbientPreset, type AmbientTrack } from '../data/ambientPlaylist';
 import { trackEvent } from '../utils/analytics';
+import { NARRATION_DUCK_EVENT } from './NarrationPlayer';
 
 const AUDIO_PREFS_KEY = 'tainted-grail-audio-v1';
 
@@ -271,6 +272,7 @@ export function AmbientAudioBar({
   const playerReadyRef = useRef(false);
   const pendingPlayRef = useRef(false);
   const consecutiveErrorsRef = useRef(0);
+  const duckedRef = useRef(false);
 
   // Refs synced for event callbacks inside YT.Player
   const stateRef = useRef({
@@ -304,6 +306,21 @@ export function AmbientAudioBar({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [drawerOpen, closeDrawer]);
+
+  useEffect(() => {
+    const onDuck = (e: Event) => {
+      const active = Boolean((e as CustomEvent<{ active: boolean }>).detail?.active);
+      duckedRef.current = active;
+      const player = playerRef.current;
+      if (!player || !playerReadyRef.current || stateRef.current.muted) return;
+      const targetVol = active
+        ? Math.max(5, Math.round(stateRef.current.volume * 0.25))
+        : stateRef.current.volume;
+      player.setVolume(targetVol);
+    };
+    window.addEventListener(NARRATION_DUCK_EVENT, onDuck);
+    return () => window.removeEventListener(NARRATION_DUCK_EVENT, onDuck);
+  }, []);
 
   const playPresetTrackAt = useCallback(
     (trackIdx: number, autoStart: boolean, tracksOverride?: AmbientTrack[]) => {
@@ -554,7 +571,8 @@ export function AmbientAudioBar({
     if (nextVol > 0 && muted) setMuted(false);
     const player = playerRef.current;
     if (player && playerReadyRef.current) {
-      player.setVolume(nextVol);
+      const effectiveVol = duckedRef.current ? Math.max(5, Math.round(nextVol * 0.25)) : nextVol;
+      player.setVolume(effectiveVol);
       if (nextVol > 0) player.unMute();
     }
   };
@@ -565,8 +583,15 @@ export function AmbientAudioBar({
     setMuted(nextMuted);
     const player = playerRef.current;
     if (player && playerReadyRef.current) {
-      if (nextMuted) player.mute();
-      else player.unMute();
+      if (nextMuted) {
+        player.mute();
+      } else {
+        const targetVol = duckedRef.current
+          ? Math.max(5, Math.round(stateRef.current.volume * 0.25))
+          : stateRef.current.volume;
+        player.setVolume(targetVol);
+        player.unMute();
+      }
     }
   };
 
