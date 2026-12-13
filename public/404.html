@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirection…</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var parts = l.pathname.split('/').filter(Boolean);
+        var appRoutes = ['location', 'secret', 'locations'];
+        var keep = parts.length > 0 && appRoutes.indexOf(parts[0]) === -1 ? 1 : 0;
+        var base = '/' + parts.slice(0, keep).join('/');
+        if (base === '/') base = '';
+        var rest = '/' + parts.slice(keep).join('/');
+        var target =
+          l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          base +
+          '/?p=' +
+          encodeURIComponent(rest + l.search) +
+          l.hash;
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -189,7 +189,17 @@ function findMatchingPresetBySource(source: CustomSource | null): AmbientPreset 
   return AMBIENT_PRESETS.find((p) => p.legacySourceIds?.includes(rawId)) ?? null;
 }
 
-export function AmbientAudioBar() {
+interface AmbientAudioBarProps {
+  drawerOpen?: boolean;
+  onOpenDrawer?: () => void;
+  onCloseDrawer?: () => void;
+}
+
+export function AmbientAudioBar({
+  drawerOpen: controlledDrawerOpen,
+  onOpenDrawer,
+  onCloseDrawer,
+}: AmbientAudioBarProps = {}) {
   const initialPrefs = useMemo(loadPrefs, []);
   const initialParsedUrl = useMemo(
     () => parseYouTubeUrl(initialPrefs.customUrl),
@@ -227,7 +237,30 @@ export function AmbientAudioBar() {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [uncontrolledDrawerOpen, setUncontrolledDrawerOpen] = useState(false);
+  const isControlledDrawer = controlledDrawerOpen !== undefined;
+  const drawerOpen = isControlledDrawer ? controlledDrawerOpen : uncontrolledDrawerOpen;
+  const closeDrawer = useCallback(() => {
+    if (isControlledDrawer) {
+      onCloseDrawer?.();
+    } else {
+      setUncontrolledDrawerOpen(false);
+    }
+  }, [isControlledDrawer, onCloseDrawer]);
+  const toggleDrawer = useCallback(() => {
+    if (isControlledDrawer) {
+      if (controlledDrawerOpen) {
+        onCloseDrawer?.();
+      } else {
+        onOpenDrawer?.();
+      }
+    } else {
+      setUncontrolledDrawerOpen((v) => {
+        if (!v) trackEvent('music-playlist-open');
+        return !v;
+      });
+    }
+  }, [isControlledDrawer, controlledDrawerOpen, onCloseDrawer, onOpenDrawer]);
   const [errorMsg, setErrorMsg] = useState('');
   const [customDraftError, setCustomDraftError] = useState('');
   const [liveCustomTitle, setLiveCustomTitle] = useState('');
@@ -266,11 +299,11 @@ export function AmbientAudioBar() {
   useEffect(() => {
     if (!drawerOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDrawerOpen(false);
+      if (e.key === 'Escape') closeDrawer();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [drawerOpen]);
+  }, [drawerOpen, closeDrawer]);
 
   const playPresetTrackAt = useCallback(
     (trackIdx: number, autoStart: boolean, tracksOverride?: AmbientTrack[]) => {
@@ -681,7 +714,7 @@ export function AmbientAudioBar() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setDrawerOpen(false)}
+                  onClick={closeDrawer}
                   className="p-1.5 rounded text-[#a8a095] hover:text-[#ede7dc] hover:bg-white/5 cursor-pointer"
                   aria-label="Fermer la liste de lecture"
                 >
@@ -931,12 +964,7 @@ export function AmbientAudioBar() {
 
             <button
               type="button"
-              onClick={() =>
-                setDrawerOpen((v) => {
-                  if (!v) trackEvent('music-playlist-open');
-                  return !v;
-                })
-              }
+              onClick={toggleDrawer}
               aria-expanded={drawerOpen}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 drawerOpen

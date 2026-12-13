@@ -143,6 +143,35 @@ export function useCompanionState() {
     }));
   }, []);
 
+  const syncCurrentFromRoute = useCallback((next: NavTarget | null) => {
+    setState((prev) => {
+      const same =
+        (prev.current === null && next === null) ||
+        (prev.current !== null &&
+          next !== null &&
+          prev.current.kind === next.kind &&
+          (prev.current.kind === 'secret' && next.kind === 'secret'
+            ? prev.current.secretId === next.secretId
+            : prev.current.kind === 'location' && next.kind === 'location'
+              ? prev.current.locationId === next.locationId &&
+                prev.current.sectionId === next.sectionId
+              : false));
+      if (same) return prev;
+
+      const discovered =
+        next && next.kind === 'location' && !prev.discoveredLocations.includes(next.locationId)
+          ? [...prev.discoveredLocations, next.locationId]
+          : prev.discoveredLocations;
+
+      return {
+        ...prev,
+        current: next,
+        history: prev.current ? [...prev.history.slice(-39), prev.current] : prev.history,
+        discoveredLocations: discovered,
+      };
+    });
+  }, []);
+
   const toggleStatusPart = useCallback((name: string, part: number) => {
     setState((prev) => {
       const existing = prev.checkedStatuses[name] || [];
@@ -256,6 +285,7 @@ export function useCompanionState() {
     navigateTo,
     navigateBack,
     finishExploration,
+    syncCurrentFromRoute,
     toggleStatusPart,
     setStatusParts,
     addCustomStatus,

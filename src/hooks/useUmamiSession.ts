@@ -1,65 +1,84 @@
 import { useEffect, useRef } from 'react';
-import type { NavTarget } from '../types/journal';
 import { trackEvent } from '../utils/analytics';
+import { type AppRoute, type ModalHash, routeToPath } from '../utils/router';
 
-function formatNavTargetKey(target: NavTarget | null): string {
-  if (!target) return 'home';
-  if (target.kind === 'secret') return `secret:${target.secretId}`;
-  return `location:${target.locationId}${target.sectionId ? `#${target.sectionId}` : ''}`;
-}
-
-export function useUmamiSession(tab: string, current: NavTarget | null) {
-  const initialTabRef = useRef(true);
-  const initialNavRef = useRef(true);
-  const prevNavKeyRef = useRef<string>(formatNavTargetKey(current));
-  const prevLocationIdRef = useRef<string | null>(
-    current?.kind === 'location' ? current.locationId : null
+export function useUmamiSession(route: AppRoute, modal: ModalHash | null) {
+  const initialRouteRef = useRef(true);
+  const prevPathRef = useRef<string>(routeToPath(route));
+  const prevTabRef = useRef<'exploration' | 'index'>(
+    route.kind === 'index' ? 'index' : 'exploration'
   );
+  const prevLocationIdRef = useRef<string | null>(
+    route.kind === 'location' ? route.locationId : null
+  );
+  const prevModalRef = useRef<ModalHash | null>(null);
 
   useEffect(() => {
-    if (initialTabRef.current) {
-      initialTabRef.current = false;
+    const nextTab = route.kind === 'index' ? 'index' : 'exploration';
+    const nextPath = routeToPath(route);
+
+    if (initialRouteRef.current) {
+      initialRouteRef.current = false;
+      prevPathRef.current = nextPath;
+      prevTabRef.current = nextTab;
+      prevLocationIdRef.current = route.kind === 'location' ? route.locationId : null;
       return;
     }
-    trackEvent('tab-change', { tab });
-  }, [tab]);
 
-  useEffect(() => {
-    const nextKey = formatNavTargetKey(current);
-    if (initialNavRef.current) {
-      initialNavRef.current = false;
-      prevNavKeyRef.current = nextKey;
-      prevLocationIdRef.current = current?.kind === 'location' ? current.locationId : null;
+    if (nextTab !== prevTabRef.current) {
+      prevTabRef.current = nextTab;
+      trackEvent('tab-change', { tab: nextTab });
+    }
+
+    if (nextPath === prevPathRef.current) return;
+    prevPathRef.current = nextPath;
+
+    if (route.kind === 'index') {
       return;
     }
-    if (nextKey === prevNavKeyRef.current) return;
-    prevNavKeyRef.current = nextKey;
 
-    if (!current) {
+    if (route.kind === 'home') {
       prevLocationIdRef.current = null;
       trackEvent('exploration-finish');
-    } else if (current.kind === 'secret') {
-      prevLocationIdRef.current = null;
-      trackEvent('enter-secret', { secretId: current.secretId });
-    } else {
-      const enteringNewLocation = prevLocationIdRef.current !== current.locationId;
-      prevLocationIdRef.current = current.locationId;
-      if (enteringNewLocation) {
-        trackEvent('enter-location', { locationId: current.locationId });
-      }
-      if (current.sectionId !== null) {
-        trackEvent('enter-location-section', {
-          locationId: current.locationId,
-          sectionId: current.sectionId,
-        });
-      } else if (!enteringNewLocation) {
-        trackEvent('enter-location-section', {
-          locationId: current.locationId,
-          sectionId: 'intro',
-        });
-      }
+      return;
     }
-  }, [current]);
+
+    if (route.kind === 'secret') {
+      prevLocationIdRef.current = null;
+      trackEvent('enter-secret', { secretId: route.secretId });
+      return;
+    }
+
+    const enteringNewLocation = prevLocationIdRef.current !== route.locationId;
+    prevLocationIdRef.current = route.locationId;
+    if (enteringNewLocation) {
+      trackEvent('enter-location', { locationId: route.locationId });
+    }
+    if (route.sectionId !== null) {
+      trackEvent('enter-location-section', {
+        locationId: route.locationId,
+        sectionId: route.sectionId,
+      });
+    } else if (!enteringNewLocation) {
+      trackEvent('enter-location-section', {
+        locationId: route.locationId,
+        sectionId: 'intro',
+      });
+    }
+  }, [route]);
+
+  useEffect(() => {
+    const prev = prevModalRef.current;
+    prevModalRef.current = modal;
+    if (!modal || modal === prev) return;
+    if (modal === 'notes') {
+      trackEvent('notes-open');
+    } else if (modal === 'statuses') {
+      trackEvent('statuses-open');
+    } else if (modal === 'music') {
+      trackEvent('music-playlist-open');
+    }
+  }, [modal]);
 
   useEffect(() => {
     let visibleSince: number | null = document.visibilityState === 'visible' ? Date.now() : null;

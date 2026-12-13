@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Download, Upload, X } from 'lucide-react';
 import { JOURNAL_DATA } from './data/journalData.js';
 import { AmbientAudioBar } from './components/AmbientAudioBar';
@@ -6,19 +6,20 @@ import { ExplorationView } from './components/ExplorationView';
 import { IndexView } from './components/IndexView';
 import { NotesView } from './components/NotesView';
 import { StatusTrackerView } from './components/StatusTrackerView';
+import { useAppRouter } from './hooks/useAppRouter';
 import { useCompanionState } from './hooks/useCompanionState';
 import { useUmamiSession } from './hooks/useUmamiSession';
+import type { NavTarget } from './types/journal';
 import { trackEvent } from './utils/analytics';
+import { routeToTarget, targetToRoute } from './utils/router';
 import { normalizeLocationInitialTarget } from './utils/textParser';
-
-type AppTab = 'exploration' | 'index';
 
 export default function App() {
   const {
     state,
     navigateTo,
-    navigateBack,
     finishExploration,
+    syncCurrentFromRoute,
     toggleStatusPart,
     setStatusParts,
     addCustomStatus,
@@ -28,10 +29,9 @@ export default function App() {
     importSave,
   } = useCompanionState();
 
-  const [tab, setTab] = useState<AppTab>('exploration');
-  useUmamiSession(tab, state.current);
-  const [statusesOpen, setStatusesOpen] = useState(false);
-  const [notesOpen, setNotesOpen] = useState(false);
+  const { route, modal, navigateRoute, openModal, closeModal } = useAppRouter(state.current);
+  useUmamiSession(route, modal);
+
   const [jumpOpen, setJumpOpen] = useState(false);
   const [jumpType, setJumpType] = useState<'location' | 'secret'>('location');
   const [jumpCode, setJumpCode] = useState('');
@@ -39,18 +39,63 @@ export default function App() {
   const [footerNotice, setFooterNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const footerImportRef = useRef<HTMLInputElement>(null);
 
+  const tab = route.kind === 'index' ? 'index' : 'exploration';
+  const statusesOpen = modal === 'statuses';
+  const notesOpen = modal === 'notes';
+  const musicOpen = modal === 'music';
+
+  // Keep persisted exploration state synchronized with URL route (deep links + Back/Forward)
+  useEffect(() => {
+    if (route.kind === 'index') return;
+    syncCurrentFromRoute(routeToTarget(route));
+  }, [route, syncCurrentFromRoute]);
+
   useEffect(() => {
     if (!statusesOpen && !notesOpen && !jumpOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setStatusesOpen(false);
-        setNotesOpen(false);
-        setJumpOpen(false);
+        if (jumpOpen) setJumpOpen(false);
+        else if (statusesOpen || notesOpen) closeModal();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [statusesOpen, notesOpen, jumpOpen]);
+  }, [statusesOpen, notesOpen, jumpOpen, closeModal]);
+
+  const handleNavigate = useCallback(
+    (target: NavTarget) => {
+      navigateTo(target);
+      navigateRoute(targetToRoute(target));
+    },
+    [navigateTo, navigateRoute]
+  );
+
+  const handleFinishExploration = useCallback(() => {
+    finishExploration();
+    navigateRoute({ kind: 'home' });
+  }, [finishExploration, navigateRoute]);
+
+  const handleGoToExplorationTab = useCallback(() => {
+    navigateRoute(targetToRoute(state.current));
+  }, [navigateRoute, state.current]);
+
+  const handleImportWithRouting = useCallback(
+    (rawJson: string): boolean => {
+      const ok = importSave(rawJson);
+      if (ok) {
+        try {
+          const parsed = JSON.parse(rawJson) as { current?: NavTarget | null };
+          if (parsed.current !== undefined) {
+            navigateRoute(targetToRoute(parsed.current));
+          }
+        } catch {
+          // Ignore secondary parse failures
+        }
+      }
+      return ok;
+    },
+    [importSave, navigateRoute]
+  );
 
   const handleJumpSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,7 +110,7 @@ export default function App() {
         setJumpError(`Le lieu ${cleaned} n’existe pas.`);
         return;
       }
-      navigateTo(normalizeLocationInitialTarget(cleaned));
+      handleNavigate(normalizeLocationInitialTarget(cleaned));
     } else {
       const normalized = String(Number.parseInt(cleaned, 10));
       const targetId = JOURNAL_DATA.secrets[normalized]
@@ -78,7 +123,7 @@ export default function App() {
         return;
       }
       jumpTarget = targetId;
-      navigateTo({ kind: 'secret', secretId: targetId });
+      handleNavigate({ kind: 'secret', secretId: targetId });
     }
     trackEvent('jump-submit', {
       type: jumpType,
@@ -87,7 +132,6 @@ export default function App() {
     setJumpCode('');
     setJumpError('');
     setJumpOpen(false);
-    setTab('exploration');
   };
 
   const handleExportAll = () => {
@@ -107,7 +151,7 @@ export default function App() {
     const file = e.target.files?.[0];
     if (!file) return;
     const text = await file.text();
-    const ok = importSave(text);
+    const ok = handleImportWithRouting(text);
     trackEvent('save-import', { origin: 'footer', success: ok });
     setFooterNotice(
       ok
@@ -118,6 +162,9 @@ export default function App() {
     setTimeout(() => setFooterNotice(null), 3500);
   };
 
+  const activeExplorationTarget =
+    route.kind === 'index' ? state.current : routeToTarget(route);
+
   return (
     <div className="min-h-screen bg-[#111317] text-[#ede7dc] flex flex-col">
       {/* Top Bar: strict 3-zone contract */}
@@ -126,7 +173,7 @@ export default function App() {
           {/* Zone 1: Brand wordmark */}
           <button
             type="button"
-            onClick={() => setTab('exploration')}
+            onClick={handleGoToExplorationTab}
             className="font-display text-sm sm:text-base font-bold tracking-wide text-[#f3ede2] hover:text-[#e2b874] transition-colors truncate min-w-0 cursor-pointer text-left"
           >
             Tainted Grail - Chute d'Avalon - Compagnon
@@ -137,28 +184,28 @@ export default function App() {
             aria-label="Navigation principale"
             className="flex items-center gap-4 sm:gap-6 overflow-x-auto"
           >
-            {(
-              [
-                { id: 'exploration', label: 'Exploration' },
-                { id: 'index', label: 'Index' },
-              ] as const
-            ).map((item) => {
-              const active = tab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setTab(item.id)}
-                  className={`py-1 text-xs sm:text-sm font-medium transition-colors border-b-2 whitespace-nowrap shrink-0 cursor-pointer ${
-                    active
-                      ? 'text-[#e2b874] border-[#d4a359]'
-                      : 'text-[#b8b0a4] border-transparent hover:text-[#ede7dc] hover:border-white/25'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+            <button
+              type="button"
+              onClick={handleGoToExplorationTab}
+              className={`py-1 text-xs sm:text-sm font-medium transition-colors border-b-2 whitespace-nowrap shrink-0 cursor-pointer ${
+                tab === 'exploration'
+                  ? 'text-[#e2b874] border-[#d4a359]'
+                  : 'text-[#b8b0a4] border-transparent hover:text-[#ede7dc] hover:border-white/25'
+              }`}
+            >
+              Exploration
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateRoute({ kind: 'index' })}
+              className={`py-1 text-xs sm:text-sm font-medium transition-colors border-b-2 whitespace-nowrap shrink-0 cursor-pointer ${
+                tab === 'index'
+                  ? 'text-[#e2b874] border-[#d4a359]'
+                  : 'text-[#b8b0a4] border-transparent hover:text-[#ede7dc] hover:border-white/25'
+              }`}
+            >
+              Index
+            </button>
           </nav>
 
           {/* Zone 3: 1 primary action */}
@@ -182,30 +229,24 @@ export default function App() {
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {tab === 'exploration' && (
           <ExplorationView
-            current={state.current}
+            current={activeExplorationTarget}
             history={state.history}
             checkedStatuses={state.checkedStatuses}
             notes={state.notes}
-            onNavigate={(target) => navigateTo(target)}
-            onBack={navigateBack}
-            onFinishExploration={finishExploration}
+            onNavigate={handleNavigate}
+            onBack={() => window.history.back()}
+            onFinishExploration={handleFinishExploration}
             onSetStatusParts={setStatusParts}
             onUpsertNote={upsertNote}
-            onOpenStatuses={() => setStatusesOpen(true)}
-            onOpenNotes={() => {
-              trackEvent('notes-open');
-              setNotesOpen(true);
-            }}
+            onOpenStatuses={() => openModal('statuses')}
+            onOpenNotes={() => openModal('notes')}
           />
         )}
 
         {tab === 'index' && (
           <IndexView
             discoveredLocations={state.discoveredLocations}
-            onNavigate={(target) => {
-              navigateTo(target);
-              setTab('exploration');
-            }}
+            onNavigate={handleNavigate}
           />
         )}
       </main>
@@ -249,13 +290,17 @@ export default function App() {
         </div>
       </footer>
 
-      <AmbientAudioBar />
+      <AmbientAudioBar
+        drawerOpen={musicOpen}
+        onOpenDrawer={() => openModal('music')}
+        onCloseDrawer={closeModal}
+      />
 
       {/* Notes Modal */}
       {notesOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
-          onClick={() => setNotesOpen(false)}
+          onClick={closeModal}
           role="dialog"
           aria-modal="true"
           aria-label="Carnet de campagne"
@@ -269,13 +314,9 @@ export default function App() {
               fullState={state}
               onUpsertNote={upsertNote}
               onDeleteNote={deleteNote}
-              onNavigate={(target) => {
-                navigateTo(target);
-                setTab('exploration');
-                setNotesOpen(false);
-              }}
-              onImportSave={importSave}
-              onClose={() => setNotesOpen(false)}
+              onNavigate={handleNavigate}
+              onImportSave={handleImportWithRouting}
+              onClose={closeModal}
             />
           </div>
         </div>
@@ -285,7 +326,7 @@ export default function App() {
       {statusesOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
-          onClick={() => setStatusesOpen(false)}
+          onClick={closeModal}
           role="dialog"
           aria-modal="true"
           aria-label="Gestion des statuts de campagne"
@@ -299,8 +340,11 @@ export default function App() {
               customStatuses={state.customStatuses}
               onTogglePart={toggleStatusPart}
               onAddCustomStatus={addCustomStatus}
-              onResetCampaign={resetCampaign}
-              onClose={() => setStatusesOpen(false)}
+              onResetCampaign={() => {
+                resetCampaign();
+                navigateRoute({ kind: 'home' });
+              }}
+              onClose={closeModal}
             />
           </div>
         </div>
