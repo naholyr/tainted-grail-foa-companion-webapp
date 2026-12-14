@@ -51,6 +51,44 @@ const GEMINI_VOICES = [
   { name: 'Vindemiatrix', gender: 'F', timbre: 'Douce, posée', darkFantasy: false },
 ];
 
+const CHIRP3_FRENCH_VOICES = [
+  { name: 'fr-FR-Chirp3-HD-Charon', gender: 'H', timbre: 'Posée, grave et solennelle', darkFantasy: true },
+  { name: 'fr-FR-Chirp3-HD-Algenib', gender: 'H', timbre: 'Rocailleuse, grave', darkFantasy: true },
+  { name: 'fr-FR-Chirp3-HD-Algieba', gender: 'H', timbre: 'Veloutée, registre grave', darkFantasy: true },
+  { name: 'fr-FR-Chirp3-HD-Orus', gender: 'H', timbre: 'Ferme, calme et autoritaire', darkFantasy: true },
+  { name: 'fr-FR-Chirp3-HD-Fenrir', gender: 'H', timbre: 'Intense, dramatique', darkFantasy: true },
+  { name: 'fr-FR-Chirp3-HD-Gacrux', gender: 'F', timbre: 'Mûre, posée et grave', darkFantasy: true },
+  { name: 'fr-FR-Chirp3-HD-Achird', gender: 'H', timbre: 'Chaleureuse, posée', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Alnilam', gender: 'H', timbre: 'Assurée, ferme', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Enceladus', gender: 'H', timbre: 'Soufflée, intime', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Iapetus', gender: 'H', timbre: 'Claire, articulée', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Achernar', gender: 'F', timbre: 'Douce', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Aoede', gender: 'F', timbre: 'Légère, naturelle', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Autonoe', gender: 'F', timbre: 'Lumineuse', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Callirrhoe', gender: 'F', timbre: 'Détendue', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Despina', gender: 'F', timbre: 'Fluide, douce', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Erinome', gender: 'F', timbre: 'Claire', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Kore', gender: 'F', timbre: 'Ferme, nette', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Laomedeia', gender: 'F', timbre: 'Vive', darkFantasy: false },
+  { name: 'fr-FR-Chirp3-HD-Leda', gender: 'F', timbre: 'Juvénile', darkFantasy: false },
+];
+
+const OPENAI_VOICES = [
+  { name: 'onyx', gender: 'H', timbre: 'Grave, profonde et autoritaire', darkFantasy: true },
+  { name: 'ash', gender: 'H', timbre: 'Posée, claire et théâtrale', darkFantasy: true },
+  { name: 'ballad', gender: 'H', timbre: 'Mélodique, conteur dramatique', darkFantasy: true },
+  { name: 'cedar', gender: 'H', timbre: 'Chaleureuse, naturelle et posée', darkFantasy: true },
+  { name: 'sage', gender: 'F', timbre: 'Calme, mûre et solennelle', darkFantasy: true },
+  { name: 'verse', gender: 'H', timbre: 'Expressive, souple', darkFantasy: false },
+  { name: 'fable', gender: 'N', timbre: 'Narrative, chaleureuse', darkFantasy: false },
+  { name: 'echo', gender: 'H', timbre: 'Douce, modérée', darkFantasy: false },
+  { name: 'alloy', gender: 'N', timbre: 'Équilibrée, neutre', darkFantasy: false },
+  { name: 'coral', gender: 'F', timbre: 'Chaleureuse, vivante', darkFantasy: false },
+  { name: 'marin', gender: 'F', timbre: 'Naturelle, articulée', darkFantasy: false },
+  { name: 'nova', gender: 'F', timbre: 'Énergique, claire', darkFantasy: false },
+  { name: 'shimmer', gender: 'F', timbre: 'Douce, lumineuse', darkFantasy: false },
+];
+
 const EDGE_FRENCH_VOICES = [
   { name: 'fr-FR-HenriNeural', gender: 'H', note: 'Français (France), grave et posée — recommandée sans clé API' },
   { name: 'fr-FR-RemyMultilingualNeural', gender: 'H', note: 'Français (France), multilingue, très naturelle' },
@@ -84,6 +122,19 @@ const STYLE_BY_TONE = {
     'Narrateur de dark fantasy en français. Voix profonde, ancienne et solennelle, grave comme un rite ancestral gravé dans la pierre.',
 };
 
+function normalizeChirp3Voice(voiceName) {
+  if (!voiceName) return 'fr-FR-Chirp3-HD-Charon';
+  if (/^fr-[A-Z]{2}-/.test(voiceName) || voiceName.includes('-Chirp3-')) {
+    return voiceName;
+  }
+  return `fr-FR-Chirp3-HD-${voiceName}`;
+}
+
+function extractChirp3LanguageCode(voiceName) {
+  const m = voiceName.match(/^([a-z]{2}-[A-Z]{2})-/);
+  return m ? m[1] : 'fr-FR';
+}
+
 function printHelp() {
   console.log(`
 Générateur local par batch — Narration Dark Fantasy (Chroniques d'Avalon)
@@ -92,11 +143,17 @@ Usage:
   node scripts/generate_narration.mjs [options]
 
 Options:
-  --engine=gemini|edge       Moteur vocal (défaut: gemini)
-  --model=<id>               Modèle Gemini TTS (défaut: gemini-3.8-flash-tts)
-                             Alternative plus légère: gemini-3.8-flash-lite-tts
-  --voice=<nom>              Voix (défaut Gemini: Charon | défaut Edge: fr-FR-HenriNeural)
-  --list-voices              Affiche les voix disponibles (avec et sans clé API) puis quitte
+  --engine=gemini|chirp3|gpt4|edge
+                             Moteur vocal (défaut: gemini)
+                             - gemini : Gemini TTS (style libre + balises <breath>)
+                             - chirp3 : Google Cloud TTS Chirp 3: HD (1M car./mois gratuits)
+                             - gpt4   : OpenAI TTS (gpt-4o-mini-tts avec instructions)
+                             - edge   : Edge-TTS local sans clé API
+  --model=<id>               Modèle (gemini: gemini-3.8-flash-tts / gemini-3.8-flash-lite-tts
+                             | gpt4: gpt-4o-mini-tts / tts-1-hd)
+  --voice=<nom>              Voix (défaut gemini: Charon | chirp3: fr-FR-Chirp3-HD-Charon
+                             | gpt4: onyx | edge: fr-FR-HenriNeural)
+  --list-voices              Affiche les voix disponibles puis quitte
   --sample-voices            Génère de courts extraits comparatifs dans .tmp/voice-samples/
   --voices=<v1,v2|all>       Liste de voix pour --sample-voices (défaut: sélection dark fantasy)
   --sample-text=<texte>      Texte personnalisé pour --sample-voices
@@ -112,7 +169,9 @@ Options:
   --help                     Affiche cette aide
 
 Variables d'environnement (via .env.local ou shell, jamais commitées):
-  GEMINI_API_KEY             Clé API Gemini requise pour --engine=gemini
+  GEMINI_API_KEY             Requise pour --engine=gemini
+  GOOGLE_CLOUD_TTS_API_KEY   (ou GOOGLE_CLOUD_API_KEY / GOOGLE_CLOUD_ACCESS_TOKEN) pour --engine=chirp3
+  OPENAI_API_KEY             Requise pour --engine=gpt4
 `);
 }
 
@@ -120,7 +179,8 @@ function parseArgs(argv) {
   const opts = {
     engine: 'gemini',
     engineExplicit: false,
-    model: 'gemini-3.8-flash-tts',
+    model: '',
+    modelExplicit: false,
     voice: '',
     listVoices: false,
     sampleVoices: false,
@@ -150,8 +210,10 @@ function parseArgs(argv) {
     else if (arg.startsWith('--engine=')) {
       opts.engine = arg.split('=')[1];
       opts.engineExplicit = true;
-    } else if (arg.startsWith('--model=')) opts.model = arg.split('=')[1];
-    else if (arg.startsWith('--voice=')) opts.voice = arg.split('=')[1];
+    } else if (arg.startsWith('--model=')) {
+      opts.model = arg.split('=')[1];
+      opts.modelExplicit = true;
+    } else if (arg.startsWith('--voice=')) opts.voice = arg.split('=')[1];
     else if (arg.startsWith('--voices=')) opts.voices = arg.split('=')[1];
     else if (arg.startsWith('--sample-text=')) opts.sampleText = arg.slice('--sample-text='.length);
     else if (arg.startsWith('--mode=')) opts.mode = arg.split('=')[1];
@@ -161,9 +223,20 @@ function parseArgs(argv) {
     else if (arg.startsWith('--delay=')) opts.delay = Math.max(0, Number.parseInt(arg.split('=')[1], 10) || 0);
   }
 
-  if (!opts.voice) {
-    opts.voice = opts.engine === 'edge' ? 'fr-FR-HenriNeural' : 'Charon';
+  if (!opts.modelExplicit) {
+    if (opts.engine === 'gpt4') opts.model = 'gpt-4o-mini-tts';
+    else if (opts.engine === 'gemini') opts.model = 'gemini-3.8-flash-tts';
   }
+
+  if (!opts.voice) {
+    if (opts.engine === 'edge') opts.voice = 'fr-FR-HenriNeural';
+    else if (opts.engine === 'chirp3') opts.voice = 'fr-FR-Chirp3-HD-Charon';
+    else if (opts.engine === 'gpt4') opts.voice = 'onyx';
+    else opts.voice = 'Charon';
+  } else if (opts.engine === 'chirp3') {
+    opts.voice = normalizeChirp3Voice(opts.voice);
+  }
+
   return opts;
 }
 
@@ -406,14 +479,76 @@ function splitLongText(text, maxChars = 2200) {
   return chunks;
 }
 
+function extractWavFmtAndPcm(wavBuf) {
+  if (
+    wavBuf.length < 44 ||
+    wavBuf.toString('ascii', 0, 4) !== 'RIFF' ||
+    wavBuf.toString('ascii', 8, 12) !== 'WAVE'
+  ) {
+    return { fmtChunk: null, pcm: wavBuf.subarray(44) };
+  }
+
+  let offset = 12;
+  let fmtChunk = null;
+  let pcm = null;
+
+  while (offset + 8 <= wavBuf.length) {
+    const chunkId = wavBuf.toString('ascii', offset, offset + 4);
+    const chunkSize = wavBuf.readUInt32LE(offset + 4);
+    const dataStart = offset + 8;
+
+    if (chunkId === 'fmt ') {
+      const end = Math.min(wavBuf.length, dataStart + chunkSize);
+      fmtChunk = wavBuf.subarray(dataStart, end);
+    } else if (chunkId === 'data') {
+      const validSize =
+        chunkSize === 0xffffffff || dataStart + chunkSize > wavBuf.length
+          ? wavBuf.length - dataStart
+          : chunkSize;
+      pcm = wavBuf.subarray(dataStart, dataStart + validSize);
+      break;
+    }
+
+    // RIFF chunks are padded to even byte boundaries
+    const step = chunkSize + (chunkSize % 2);
+    offset = dataStart + step;
+    if (chunkSize === 0xffffffff) break;
+  }
+
+  return {
+    fmtChunk,
+    pcm: pcm ?? wavBuf.subarray(44),
+  };
+}
+
 function concatWavBuffers(wavBuffers) {
   if (wavBuffers.length === 1) return wavBuffers[0];
-  const header = Buffer.from(wavBuffers[0].subarray(0, 44));
-  const pcmParts = wavBuffers.map((b, i) => (i === 0 ? b.subarray(44) : b.subarray(44)));
+  const parsed = wavBuffers.map(extractWavFmtAndPcm);
+  const fmtChunk = parsed[0].fmtChunk;
+
+  if (!fmtChunk) {
+    const header = Buffer.from(wavBuffers[0].subarray(0, 44));
+    const pcmParts = parsed.map((p) => p.pcm);
+    const totalPcmBytes = pcmParts.reduce((sum, p) => sum + p.length, 0);
+    header.writeUInt32LE(36 + totalPcmBytes, 4);
+    header.writeUInt32LE(totalPcmBytes, 40);
+    return Buffer.concat([header, ...pcmParts]);
+  }
+
+  const pcmParts = parsed.map((p) => p.pcm);
   const totalPcmBytes = pcmParts.reduce((sum, p) => sum + p.length, 0);
-  // Update RIFF chunk size (offset 4) and data subchunk size (offset 40)
-  header.writeUInt32LE(36 + totalPcmBytes, 4);
-  header.writeUInt32LE(totalPcmBytes, 40);
+  const headerSize = 12 + 8 + fmtChunk.length + 8;
+  const header = Buffer.alloc(headerSize);
+  header.write('RIFF', 0, 'ascii');
+  header.writeUInt32LE(headerSize - 8 + totalPcmBytes, 4);
+  header.write('WAVE', 8, 'ascii');
+  header.write('fmt ', 12, 'ascii');
+  header.writeUInt32LE(fmtChunk.length, 16);
+  fmtChunk.copy(header, 20);
+  const dataHeaderOffset = 20 + fmtChunk.length;
+  header.write('data', dataHeaderOffset, 'ascii');
+  header.writeUInt32LE(totalPcmBytes, dataHeaderOffset + 4);
+
   return Buffer.concat([header, ...pcmParts]);
 }
 
@@ -625,6 +760,205 @@ async function generateGeminiWav(ttsAi, text, tone, opts) {
   return concatWavBuffers(wavBuffers);
 }
 
+function resolveGoogleCloudAuth() {
+  const apiKey = process.env.GOOGLE_CLOUD_TTS_API_KEY || process.env.GOOGLE_CLOUD_API_KEY || '';
+  if (apiKey) return { type: 'apiKey', value: apiKey.trim() };
+
+  const accessToken = process.env.GOOGLE_CLOUD_ACCESS_TOKEN || '';
+  if (accessToken) return { type: 'bearer', value: accessToken.trim() };
+
+  if (hasCommand('gcloud')) {
+    try {
+      const token = execFileSync('gcloud', ['auth', 'print-access-token'], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+      if (token) return { type: 'bearer', value: token };
+    } catch {
+      // Ignore if gcloud is not logged in
+    }
+  }
+  return null;
+}
+
+function parseRetryAfterHeader(headers) {
+  const msHeader = headers.get('retry-after-ms');
+  if (msHeader) {
+    const ms = Number.parseFloat(msHeader);
+    if (Number.isFinite(ms) && ms >= 0) return ms / 1000;
+  }
+  const secHeader = headers.get('retry-after');
+  if (secHeader) {
+    const sec = Number.parseFloat(secHeader);
+    if (Number.isFinite(sec) && sec >= 0) return sec;
+  }
+  return null;
+}
+
+async function generateChirp3Wav(auth, text, opts) {
+  const chunks = splitLongText(text, 2200);
+  const wavBuffers = [];
+  const languageCode = extractChirp3LanguageCode(opts.voice);
+  const url =
+    auth.type === 'apiKey'
+      ? `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(auth.value)}`
+      : 'https://texttospeech.googleapis.com/v1/text:synthesize';
+
+  const headers = { 'Content-Type': 'application/json' };
+  if (auth.type === 'bearer') {
+    headers.Authorization = `Bearer ${auth.value}`;
+  }
+  if (process.env.GOOGLE_CLOUD_PROJECT) {
+    headers['X-Goog-User-Project'] = process.env.GOOGLE_CLOUD_PROJECT;
+  }
+
+  for (const chunkText of chunks) {
+    let attempt = 0;
+    while (true) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          input: { text: chunkText },
+          voice: {
+            languageCode,
+            name: opts.voice,
+          },
+          audioConfig: {
+            audioEncoding: 'LINEAR16',
+          },
+        }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (!data?.audioContent) {
+          throw new Error('Réponse Google Cloud TTS sans données audio.');
+        }
+        wavBuffers.push(Buffer.from(data.audioContent, 'base64'));
+        break;
+      }
+
+      const rawText = await res.text();
+      attempt++;
+      const info = parseGeminiErrorInfo(new Error(rawText));
+      const headerRetry = parseRetryAfterHeader(res.headers);
+      const retrySec = info.retryAfterSec ?? headerRetry;
+      const quotaDesc = formatViolationsSummary(info.violations);
+
+      if (info.isDailyQuota) {
+        const resetDate = nextPacificMidnight();
+        const localReset = resetDate.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+        throw new DailyQuotaError(
+          `Quota journalier Google Cloud TTS atteint (${quotaDesc || info.status || res.status}). Renouvellement estimé le ${localReset}.`
+        );
+      }
+
+      if ((res.status === 429 || res.status === 503) && attempt <= 4) {
+        const waitMs =
+          retrySec !== null
+            ? Math.min(180000, Math.ceil(retrySec * 1000) + 1000)
+            : Math.min(60000, 4000 * Math.pow(2, attempt - 1));
+        const retryAt = new Date(Date.now() + waitMs).toLocaleTimeString('fr-FR', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+        const delaySource = retrySec !== null ? 'délai API' : 'backoff';
+        console.warn(
+          `  ⏳ Limite Chirp 3: HD atteinte (HTTP ${res.status}${quotaDesc ? ` · ${quotaDesc}` : ''}) — attente ${Math.round(waitMs / 1000)}s (${delaySource}), nouvelle tentative à ${retryAt}...`
+        );
+        await sleep(waitMs);
+        continue;
+      }
+
+      throw new Error(`HTTP ${res.status} — ${info.apiMessage || rawText}`);
+    }
+  }
+
+  return concatWavBuffers(wavBuffers);
+}
+
+async function generateOpenAiWav(apiKey, text, tone, opts) {
+  const chunks = splitLongText(text, 2200);
+  const wavBuffers = [];
+  const style = STYLE_BY_TONE[tone] || STYLE_BY_TONE.default;
+  const supportsInstructions = opts.model.startsWith('gpt-4o');
+
+  for (const chunkText of chunks) {
+    let attempt = 0;
+    while (true) {
+      const payload = {
+        model: opts.model,
+        voice: opts.voice,
+        input: chunkText,
+        response_format: 'wav',
+      };
+      if (supportsInstructions) {
+        payload.instructions = style;
+      }
+
+      const res = await fetch('https://api.openai.com/v1/audio/speech', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.ok) {
+        const arrBuf = await res.arrayBuffer();
+        wavBuffers.push(Buffer.from(arrBuf));
+        break;
+      }
+
+      const rawText = await res.text();
+      attempt++;
+      let errJson = null;
+      try {
+        errJson = JSON.parse(rawText);
+      } catch {
+        errJson = null;
+      }
+
+      const errObj = errJson?.error || {};
+      const errCode = errObj.code || '';
+      const errType = errObj.type || '';
+      const errMessage = errObj.message || rawText;
+
+      if (errCode === 'insufficient_quota' || errType === 'insufficient_quota') {
+        throw new DailyQuotaError(
+          `Quota ou crédit OpenAI épuisé (${errCode || errType}) : ${errMessage}`
+        );
+      }
+
+      const retrySec = parseRetryAfterHeader(res.headers);
+      if ((res.status === 429 || res.status >= 500) && attempt <= 4) {
+        const waitMs =
+          retrySec !== null
+            ? Math.min(180000, Math.ceil(retrySec * 1000) + 1000)
+            : Math.min(60000, 4000 * Math.pow(2, attempt - 1));
+        const retryAt = new Date(Date.now() + waitMs).toLocaleTimeString('fr-FR', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+        const delaySource = retrySec !== null ? 'délai API' : 'backoff';
+        console.warn(
+          `  ⏳ Limite OpenAI atteinte (HTTP ${res.status}${errCode ? ` · ${errCode}` : ''}) — attente ${Math.round(waitMs / 1000)}s (${delaySource}), nouvelle tentative à ${retryAt}...`
+        );
+        await sleep(waitMs);
+        continue;
+      }
+
+      throw new Error(`HTTP ${res.status}${errCode ? ` · ${errCode}` : ''} — ${errMessage}`);
+    }
+  }
+
+  return concatWavBuffers(wavBuffers);
+}
+
 function probeDurationSeconds(filePath, hasFfprobe) {
   if (!hasFfprobe) return undefined;
   try {
@@ -710,8 +1044,10 @@ function syncManifestFromDisk(hasFfprobe) {
   console.log(`Manifest synchronisé : ${Object.keys(nextTracks).length} piste(s) indexée(s) dans ${path.relative(process.cwd(), MANIFEST_PATH)}`);
 }
 
-function printAvailableVoices(opts) {
+async function printAvailableVoices(opts) {
   const showGemini = !opts.engineExplicit || opts.engine === 'gemini';
+  const showChirp3 = !opts.engineExplicit || opts.engine === 'chirp3';
+  const showGpt4 = !opts.engineExplicit || opts.engine === 'gpt4';
   const showEdge = !opts.engineExplicit || opts.engine === 'edge';
 
   if (showGemini) {
@@ -723,6 +1059,58 @@ function printAvailableVoices(opts) {
     console.log('\n  ★ = recommandées pour une ambiance dark fantasy');
     console.log('  Tester des extraits : npm run generate:narration -- --sample-voices');
     console.log('  Ou cibler des voix  : npm run generate:narration -- --sample-voices --voices=Algenib,Charon,Algieba');
+  }
+
+  if (showChirp3) {
+    console.log('\n=== Voix Google Cloud Chirp 3: HD en français (1M car./mois gratuits) ===');
+    let printedLive = false;
+    const gcpAuth = resolveGoogleCloudAuth();
+    if (gcpAuth) {
+      try {
+        const url =
+          gcpAuth.type === 'apiKey'
+            ? `https://texttospeech.googleapis.com/v1/voices?languageCode=fr-FR&key=${encodeURIComponent(gcpAuth.value)}`
+            : 'https://texttospeech.googleapis.com/v1/voices?languageCode=fr-FR';
+        const headers = gcpAuth.type === 'bearer' ? { Authorization: `Bearer ${gcpAuth.value}` } : {};
+        const res = await fetch(url, { headers });
+        if (res.ok) {
+          const data = await res.json();
+          const liveChirp = (data.voices || [])
+            .filter((v) => v.name?.includes('Chirp3-HD'))
+            .sort((a, b) => a.name.localeCompare(b.name));
+          if (liveChirp.length > 0) {
+            const knownMap = new Map(CHIRP3_FRENCH_VOICES.map((v) => [v.name, v]));
+            for (const v of liveChirp) {
+              const meta = knownMap.get(v.name);
+              const star = meta?.darkFantasy ? '★' : ' ';
+              const gender = v.ssmlGender === 'MALE' ? 'H' : v.ssmlGender === 'FEMALE' ? 'F' : '?';
+              console.log(`  ${star} ${v.name.padEnd(28)} [${gender}] ${meta?.timbre || 'Chirp 3: HD'}`);
+            }
+            printedLive = true;
+          }
+        }
+      } catch {
+        // Fallback to static list below
+      }
+    }
+    if (!printedLive) {
+      for (const v of CHIRP3_FRENCH_VOICES) {
+        const star = v.darkFantasy ? '★' : ' ';
+        console.log(`  ${star} ${v.name.padEnd(28)} [${v.gender}] ${v.timbre}`);
+      }
+    }
+    console.log('\n  Astuce : --voice=Charon suffit avec --engine=chirp3 (préfixé automatiquement en fr-FR-Chirp3-HD-Charon).');
+    console.log('  Tester des extraits : npm run generate:narration -- --engine=chirp3 --sample-voices');
+  }
+
+  if (showGpt4) {
+    console.log('\n=== Voix OpenAI gpt-4o-mini-tts (avec OPENAI_API_KEY + instructions dark fantasy) ===');
+    for (const v of OPENAI_VOICES) {
+      const star = v.darkFantasy ? '★' : ' ';
+      console.log(`  ${star} ${v.name.padEnd(15)} [${v.gender}] ${v.timbre}`);
+    }
+    console.log('\n  ★ = recommandées pour une ambiance dark fantasy');
+    console.log('  Tester des extraits : npm run generate:narration -- --engine=gpt4 --sample-voices');
   }
 
   if (showEdge) {
@@ -760,20 +1148,21 @@ async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
   const sampleText = (opts.sampleText || DEFAULT_SAMPLE_TEXT).trim();
   let voiceList;
   if (opts.voices === 'all') {
-    voiceList =
-      opts.engine === 'edge'
-        ? EDGE_FRENCH_VOICES.map((v) => v.name)
-        : GEMINI_VOICES.map((v) => v.name);
+    if (opts.engine === 'edge') voiceList = EDGE_FRENCH_VOICES.map((v) => v.name);
+    else if (opts.engine === 'chirp3') voiceList = CHIRP3_FRENCH_VOICES.map((v) => v.name);
+    else if (opts.engine === 'gpt4') voiceList = OPENAI_VOICES.map((v) => v.name);
+    else voiceList = GEMINI_VOICES.map((v) => v.name);
   } else if (opts.voices) {
     voiceList = opts.voices
       .split(',')
       .map((s) => s.trim())
-      .filter(Boolean);
+      .filter(Boolean)
+      .map((v) => (opts.engine === 'chirp3' ? normalizeChirp3Voice(v) : v));
   } else {
-    voiceList =
-      opts.engine === 'edge'
-        ? EDGE_FRENCH_VOICES.slice(0, 6).map((v) => v.name)
-        : GEMINI_VOICES.filter((v) => v.darkFantasy).map((v) => v.name);
+    if (opts.engine === 'edge') voiceList = EDGE_FRENCH_VOICES.slice(0, 6).map((v) => v.name);
+    else if (opts.engine === 'chirp3') voiceList = CHIRP3_FRENCH_VOICES.filter((v) => v.darkFantasy).map((v) => v.name);
+    else if (opts.engine === 'gpt4') voiceList = OPENAI_VOICES.filter((v) => v.darkFantasy).map((v) => v.name);
+    else voiceList = GEMINI_VOICES.filter((v) => v.darkFantasy).map((v) => v.name);
   }
 
   const outSampleDir = path.join(SAMPLES_DIR, opts.engine);
@@ -789,11 +1178,14 @@ async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
   }
 
   let ttsAi = null;
+  let chirp3Auth = null;
+  let openAiKey = '';
+
   if (opts.engine === 'gemini') {
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
     if (!apiKey) {
       console.error(
-        'Erreur : GEMINI_API_KEY est absente. Utilisez --engine=edge pour générer des extraits sans clé API, ou renseignez GEMINI_API_KEY dans .env.local.'
+        'Erreur : GEMINI_API_KEY est absente. Renseignez GEMINI_API_KEY dans .env.local ou choisissez un autre --engine.'
       );
       process.exit(1);
     }
@@ -802,8 +1194,27 @@ async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
       apiVersion: 'v1beta',
       httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
     });
-  } else if (opts.engine === 'edge' && !hasCommand('edge-tts')) {
-    console.error('Erreur : la commande "edge-tts" est introuvable (installez-la avec: pip install edge-tts).');
+  } else if (opts.engine === 'chirp3') {
+    chirp3Auth = resolveGoogleCloudAuth();
+    if (!chirp3Auth) {
+      console.error(
+        'Erreur : authentification Google Cloud TTS absente. Définissez GOOGLE_CLOUD_TTS_API_KEY (ou GOOGLE_CLOUD_API_KEY / GOOGLE_CLOUD_ACCESS_TOKEN) dans .env.local.'
+      );
+      process.exit(1);
+    }
+  } else if (opts.engine === 'gpt4') {
+    openAiKey = process.env.OPENAI_API_KEY || '';
+    if (!openAiKey) {
+      console.error('Erreur : OPENAI_API_KEY est absente. Renseignez-la dans .env.local.');
+      process.exit(1);
+    }
+  } else if (opts.engine === 'edge') {
+    if (!hasCommand('edge-tts')) {
+      console.error('Erreur : la commande "edge-tts" est introuvable (installez-la avec: pip install edge-tts).');
+      process.exit(1);
+    }
+  } else {
+    console.error(`Moteur inconnu : ${opts.engine}`);
     process.exit(1);
   }
 
@@ -818,11 +1229,16 @@ async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
 
     console.log(`[${i + 1}/${voiceList.length}] Génération extrait : ${voiceName}`);
     try {
-      if (opts.engine === 'gemini') {
-        const wavBuffer = await generateGeminiWav(ttsAi, sampleText, 'default', {
-          ...opts,
-          voice: voiceName,
-        });
+      if (opts.engine === 'gemini' || opts.engine === 'chirp3' || opts.engine === 'gpt4') {
+        let wavBuffer;
+        if (opts.engine === 'gemini') {
+          wavBuffer = await generateGeminiWav(ttsAi, sampleText, 'default', { ...opts, voice: voiceName });
+        } else if (opts.engine === 'chirp3') {
+          wavBuffer = await generateChirp3Wav(chirp3Auth, sampleText, { ...opts, voice: voiceName });
+        } else {
+          wavBuffer = await generateOpenAiWav(openAiKey, sampleText, 'default', { ...opts, voice: voiceName });
+        }
+
         if (format === 'wav' && (!opts.master || !hasFfmpeg)) {
           fs.writeFileSync(outPath, wavBuffer);
         } else {
@@ -855,7 +1271,7 @@ async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
       console.error(`  ✖ Échec pour ${voiceName}:`, err?.message || err);
       if (fs.existsSync(tmpRawPath)) fs.unlinkSync(tmpRawPath);
       if (err instanceof DailyQuotaError) {
-        console.error('  ⛔ Arrêt des extraits : le quota journalier est épuisé.');
+        console.error('  ⛔ Arrêt des extraits : le quota est épuisé.');
         break;
       }
     }
@@ -874,7 +1290,7 @@ async function main() {
   const format = opts.format || (hasFfmpeg ? 'opus' : 'wav');
 
   if (opts.listVoices) {
-    printAvailableVoices(opts);
+    await printAvailableVoices(opts);
     return;
   }
 
@@ -907,6 +1323,8 @@ async function main() {
     0
   );
 
+  const engineDetails = [opts.engine, opts.model, opts.voice].filter(Boolean).join(' · ');
+  console.log(`Moteur : ${engineDetails}`);
   console.log(`Entrées éligibles (${opts.mode}) : ${filteredUnits.length}`);
   console.log(`Déjà générées : ${filteredUnits.length - pendingUnits.length}`);
   console.log(`À générer dans ce batch : ${toProcess.length} (~${totalChars.toLocaleString('fr-FR')} caractères, format ${format})`);
@@ -915,9 +1333,9 @@ async function main() {
     console.log('\nAperçu des 3 premières pistes :');
     for (const u of toProcess.slice(0, 3)) {
       const preview =
-        opts.engine === 'edge'
-          ? u.paragraphs.map((p) => p.raw).join(' ').slice(0, 220)
-          : buildGeminiText(u.paragraphs, opts.model).slice(0, 220);
+        opts.engine === 'gemini'
+          ? buildGeminiText(u.paragraphs, opts.model).slice(0, 220)
+          : u.paragraphs.map((p) => p.raw).join(' ').slice(0, 220);
       console.log(`- [${u.id}] ${u.label} (${u.tone})`);
       console.log(`  ${preview.replace(/\n/g, ' ')}…`);
     }
@@ -930,6 +1348,9 @@ async function main() {
   }
 
   let ttsAi = null;
+  let chirp3Auth = null;
+  let openAiKey = '';
+
   if (opts.engine === 'gemini') {
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
     if (!apiKey) {
@@ -943,6 +1364,22 @@ async function main() {
       apiVersion: 'v1beta',
       httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
     });
+  } else if (opts.engine === 'chirp3') {
+    chirp3Auth = resolveGoogleCloudAuth();
+    if (!chirp3Auth) {
+      console.error(
+        'Erreur : authentification Google Cloud TTS absente. Définissez GOOGLE_CLOUD_TTS_API_KEY (ou GOOGLE_CLOUD_API_KEY / GOOGLE_CLOUD_ACCESS_TOKEN) dans .env.local.'
+      );
+      process.exit(1);
+    }
+  } else if (opts.engine === 'gpt4') {
+    openAiKey = process.env.OPENAI_API_KEY || '';
+    if (!openAiKey) {
+      console.error(
+        'Erreur : OPENAI_API_KEY est absente. Définissez-la dans .env.local (ignoré par git) ou dans votre shell.'
+      );
+      process.exit(1);
+    }
   } else if (opts.engine === 'edge') {
     if (!hasCommand('edge-tts')) {
       console.error('Erreur : la commande "edge-tts" est introuvable (installez-la avec: pip install edge-tts).');
@@ -966,9 +1403,19 @@ async function main() {
     console.log(`[${i + 1}/${toProcess.length}] ${unit.id} — ${unit.label}`);
 
     try {
-      if (opts.engine === 'gemini') {
-        const spokenText = buildGeminiText(unit.paragraphs, opts.model);
-        const wavBuffer = await generateGeminiWav(ttsAi, spokenText, unit.tone, opts);
+      if (opts.engine === 'gemini' || opts.engine === 'chirp3' || opts.engine === 'gpt4') {
+        let wavBuffer;
+        if (opts.engine === 'gemini') {
+          const spokenText = buildGeminiText(unit.paragraphs, opts.model);
+          wavBuffer = await generateGeminiWav(ttsAi, spokenText, unit.tone, opts);
+        } else if (opts.engine === 'chirp3') {
+          const plainText = unit.paragraphs.map((p) => p.raw).join('\n\n');
+          wavBuffer = await generateChirp3Wav(chirp3Auth, plainText, opts);
+        } else {
+          const plainText = unit.paragraphs.map((p) => p.raw).join('\n\n');
+          wavBuffer = await generateOpenAiWav(openAiKey, plainText, unit.tone, opts);
+        }
+
         if (format === 'wav' && (!opts.master || !hasFfmpeg)) {
           fs.writeFileSync(outPath, wavBuffer);
         } else {
