@@ -1116,9 +1116,9 @@ async function printAvailableVoices(opts) {
 
   if (showEdge) {
     console.log('\n=== Voix Edge-TTS en français (sans clé API, via `pip install edge-tts`) ===');
-    if (hasCommand('edge-tts')) {
+    if (hasCommand(EDGE_TTS_CMD)) {
       try {
-        const raw = execFileSync('edge-tts', ['--list-voices'], { encoding: 'utf8' });
+        const raw = execFileSync(EDGE_TTS_CMD, ['--list-voices'], { encoding: 'utf8' });
         const frLines = raw
           .split(/\r?\n/)
           .filter((l) => /\bfr-/i.test(l));
@@ -1210,7 +1210,7 @@ async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
       process.exit(1);
     }
   } else if (opts.engine === 'edge') {
-    if (!hasCommand('edge-tts')) {
+    if (!hasCommand(EDGE_TTS_CMD)) {
       console.error('Erreur : la commande "edge-tts" est introuvable (installez-la avec: pip install edge-tts).');
       process.exit(1);
     }
