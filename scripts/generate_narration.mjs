@@ -12,6 +12,7 @@ dotenv.config({ path: '.env', quiet: true });
 const OUT_DIR = path.resolve('public/journal-assets/audio');
 const MANIFEST_PATH = path.join(OUT_DIR, 'manifest.json');
 const TMP_DIR = path.resolve('.tmp/narration');
+const EDGE_TTS_CMD = './venv/bin/edge-tts';
 
 const SAMPLES_DIR = path.resolve('.tmp/voice-samples');
 
@@ -1381,7 +1382,7 @@ async function main() {
       process.exit(1);
     }
   } else if (opts.engine === 'edge') {
-    if (!hasCommand('edge-tts')) {
+    if (!hasCommand(EDGE_TTS_CMD)) {
       console.error('Erreur : la commande "edge-tts" est introuvable (installez-la avec: pip install edge-tts).');
       process.exit(1);
     }
@@ -1436,7 +1437,7 @@ async function main() {
         const prosody = prosodyByTone[unit.tone] || prosodyByTone.default;
         fs.writeFileSync(txtPath, plainText, 'utf8');
         execFileSync(
-          'edge-tts',
+          EDGE_TTS_CMD,
           [
             '--voice',
             opts.voice,
