@@ -123,6 +123,82 @@ const STYLE_BY_TONE = {
     'Narrateur de dark fantasy en français. Voix profonde, ancienne et solennelle, grave comme un rite ancestral gravé dans la pierre.',
 };
 
+const CHIRP3_RATE_BY_TONE = {
+  default: 0.96,
+  reve: 0.90,
+  cauchemar: 0.93,
+  reve_et_cauchemar: 0.91,
+  menhir: 0.90,
+};
+
+const EDGE_PROSODY_BY_TONE = {
+  default: { rate: '-6%', pitch: '-3Hz' },
+  reve: { rate: '-12%', pitch: '-2Hz' },
+  cauchemar: { rate: '-10%', pitch: '-7Hz' },
+  reve_et_cauchemar: { rate: '-11%', pitch: '-5Hz' },
+  menhir: { rate: '-12%', pitch: '-6Hz' },
+};
+
+function parseRateMultiplier(raw, fallback = 1.0) {
+  if (!raw) return fallback;
+  const val = String(raw).trim().toLowerCase();
+  const named = {
+    'x-slow': 0.78,
+    slow: 0.88,
+    medium: 1.0,
+    normal: 1.0,
+    fast: 1.12,
+    'x-fast': 1.25,
+  };
+  if (val in named) return named[val];
+  if (val.endsWith('%')) {
+    const pct = Number.parseFloat(val.slice(0, -1));
+    if (Number.isFinite(pct)) return Math.min(4.0, Math.max(0.25, Math.round((1 + pct / 100) * 100) / 100));
+  }
+  const num = Number.parseFloat(val);
+  if (Number.isFinite(num) && num > 0) {
+    return Math.min(4.0, Math.max(0.25, Math.round(num * 100) / 100));
+  }
+  return fallback;
+}
+
+function toEdgeRateString(rateOpt, tone) {
+  if (!rateOpt) return (EDGE_PROSODY_BY_TONE[tone] || EDGE_PROSODY_BY_TONE.default).rate;
+  const trimmed = String(rateOpt).trim();
+  if (/^[+-]?\d+(?:\.\d+)?%$/.test(trimmed)) {
+    return trimmed.startsWith('+') || trimmed.startsWith('-') ? trimmed : `+${trimmed}`;
+  }
+  const mult = parseRateMultiplier(trimmed, 1.0);
+  const pct = Math.round((mult - 1) * 100);
+  return `${pct >= 0 ? '+' : ''}${pct}%`;
+}
+
+function parsePauseArg(raw, fallbackMs) {
+  if (raw === undefined || raw === null || raw === '') return fallbackMs;
+  const val = String(raw).trim().toLowerCase();
+  if (val === 'none' || val === 'off' || val === '0') return 0;
+  if (val === 'short') return 250;
+  if (val === 'normal' || val === 'medium') return 450;
+  if (val === 'long') return 750;
+  if (val.endsWith('ms')) {
+    const n = Number.parseFloat(val.slice(0, -2));
+    return Number.isFinite(n) ? Math.max(0, Math.round(n)) : fallbackMs;
+  }
+  if (val.endsWith('s')) {
+    const n = Number.parseFloat(val.slice(0, -1));
+    return Number.isFinite(n) ? Math.max(0, Math.round(n * 1000)) : fallbackMs;
+  }
+  const n = Number.parseFloat(val);
+  return Number.isFinite(n) ? Math.max(0, Math.round(n)) : fallbackMs;
+}
+
+function msToChirpMarkupTag(ms) {
+  if (!ms || ms <= 0) return '';
+  if (ms < 350) return '[pause short]';
+  if (ms < 650) return '[pause]';
+  return '[pause long]';
+}
+
 function normalizeChirp3Voice(voiceName) {
   if (!voiceName) return 'fr-FR-Chirp3-HD-Charon';
   if (/^fr-[A-Z]{2}-/.test(voiceName) || voiceName.includes('-Chirp3-')) {
@@ -143,7 +219,7 @@ Générateur local par batch — Narration Dark Fantasy (Chroniques d'Avalon)
 Usage:
   node scripts/generate_narration.mjs [options]
 
-Options:
+Options moteur & voix:
   --engine=gemini|chirp3|gpt4|edge
                              Moteur vocal (défaut: gemini)
                              - gemini : Gemini TTS (style libre + balises <breath>)
@@ -158,6 +234,25 @@ Options:
   --sample-voices            Génère de courts extraits comparatifs dans .tmp/voice-samples/
   --voices=<v1,v2|all>       Liste de voix pour --sample-voices (défaut: sélection dark fantasy)
   --sample-text=<texte>      Texte personnalisé pour --sample-voices
+
+Options de prosodie & formatage du texte:
+  --rate=<val>               Débit global : multiplicateur (0.92, 1.0, 1.1), pourcentage (-8%),
+                             ou mot-clé (x-slow, slow, medium, fast). Surcharge le profil par ton.
+  --pitch=<val>              Hauteur de voix pour edge-tts (ex: -4Hz, -2st). Défaut par ton.
+  --pause=<val>              Pause entre paragraphes sur chirp3 : ms (450), short, normal, long, none
+                             (défaut: 450 ms).
+  --ellipsis-pause=<val>     Pause sur "…" sur chirp3 : ms (280), short, normal, long, none
+                             (défaut: 280 ms).
+  --chirp-input=markup|ssml|text
+                             Format envoyé à Chirp 3: HD (défaut: markup)
+                             - markup : balises natives [pause short] / [pause] / [pause long]
+                             - ssml   : SSML <speak><p>...</p><break time="..."/></speak>
+                             - text   : texte brut sans balises
+  --style=<texte>            Remplace la consigne de style dark fantasy (gemini / gpt4)
+  --style-append=<texte>     Ajoute une précision au style existant (gemini / gpt4)
+  --no-breath                Désactive l'insertion auto de <breath> sur gemini-3.8-flash-tts
+
+Options de batch & export:
   --mode=narrative|all       Texte lu (défaut: narrative = prose narrative en italique uniquement)
   --format=opus|mp3|wav      Format final stocké dans le repo (défaut: opus si ffmpeg présent, sinon wav)
   --master / --no-master     Mastering audio dark fantasy via ffmpeg (défaut: activé si ffmpeg présent)
@@ -166,7 +261,7 @@ Options:
   --delay=<ms>               Pause entre requêtes API (défaut: 1500 ms)
   --force                    Régénère même si le fichier audio existe déjà
   --sync-manifest            Reconstruit manifest.json à partir des fichiers présents puis quitte
-  --dry-run                  Affiche le plan de génération et un aperçu des textes sans appeler d'API
+  --dry-run                  Affiche le plan de génération et un aperçu des payloads sans appeler d'API
   --help                     Affiche cette aide
 
 Variables d'environnement (via .env.local ou shell, jamais commitées):
@@ -183,6 +278,14 @@ function parseArgs(argv) {
     model: '',
     modelExplicit: false,
     voice: '',
+    rate: '',
+    pitch: '',
+    pauseMs: 450,
+    ellipsisPauseMs: 280,
+    chirpInput: 'markup',
+    style: '',
+    styleAppend: '',
+    breath: true,
     listVoices: false,
     sampleVoices: false,
     voices: '',
@@ -208,18 +311,33 @@ function parseArgs(argv) {
     else if (arg === '--sample-voices') opts.sampleVoices = true;
     else if (arg === '--master') opts.master = true;
     else if (arg === '--no-master') opts.master = false;
+    else if (arg === '--breath') opts.breath = true;
+    else if (arg === '--no-breath') opts.breath = false;
     else if (arg.startsWith('--engine=')) {
       opts.engine = arg.split('=')[1];
       opts.engineExplicit = true;
     } else if (arg.startsWith('--model=')) {
       opts.model = arg.split('=')[1];
       opts.modelExplicit = true;
-    } else if (arg.startsWith('--voice=')) opts.voice = arg.split('=')[1];
-    else if (arg.startsWith('--voices=')) opts.voices = arg.split('=')[1];
+    } else if (arg.startsWith('--voice=')) opts.voice = arg.slice('--voice='.length);
+    else if (arg.startsWith('--rate=')) opts.rate = arg.slice('--rate='.length);
+    else if (arg.startsWith('--pitch=')) opts.pitch = arg.slice('--pitch='.length);
+    else if (arg.startsWith('--pause=')) opts.pauseMs = parsePauseArg(arg.slice('--pause='.length), 450);
+    else if (arg.startsWith('--ellipsis-pause=')) opts.ellipsisPauseMs = parsePauseArg(arg.slice('--ellipsis-pause='.length), 280);
+    else if (arg.startsWith('--chirp-input=')) {
+      const val = arg.slice('--chirp-input='.length).trim().toLowerCase();
+      if (val === 'markup' || val === 'ssml' || val === 'text') opts.chirpInput = val;
+      else {
+        console.error(`Option --chirp-input invalide : "${val}" (attendu : markup | ssml | text)`);
+        process.exit(1);
+      }
+    } else if (arg.startsWith('--style=')) opts.style = arg.slice('--style='.length);
+    else if (arg.startsWith('--style-append=')) opts.styleAppend = arg.slice('--style-append='.length);
+    else if (arg.startsWith('--voices=')) opts.voices = arg.slice('--voices='.length);
     else if (arg.startsWith('--sample-text=')) opts.sampleText = arg.slice('--sample-text='.length);
     else if (arg.startsWith('--mode=')) opts.mode = arg.split('=')[1];
     else if (arg.startsWith('--format=')) opts.format = arg.split('=')[1];
-    else if (arg.startsWith('--only=')) opts.only = arg.split('=')[1];
+    else if (arg.startsWith('--only=')) opts.only = arg.slice('--only='.length);
     else if (arg.startsWith('--limit=')) opts.limit = Number.parseInt(arg.split('=')[1], 10) || Infinity;
     else if (arg.startsWith('--delay=')) opts.delay = Math.max(0, Number.parseInt(arg.split('=')[1], 10) || 0);
   }
@@ -309,8 +427,26 @@ function extractParagraphs(blocks, mode) {
   return paragraphs;
 }
 
-function buildGeminiText(paragraphs, model) {
-  const supportsTags = model === 'gemini-3.8-flash-tts';
+function buildStyleInstruction(tone, opts) {
+  let style = opts.style || STYLE_BY_TONE[tone] || STYLE_BY_TONE.default;
+  if (opts.styleAppend) {
+    style = `${style} ${opts.styleAppend}`;
+  }
+  if (opts.rate) {
+    const mult = parseRateMultiplier(opts.rate, 1.0);
+    if (mult < 0.95) {
+      style = `${style} Adopte un débit lent et posé (environ ${mult}x la vitesse normale).`;
+    } else if (mult > 1.05) {
+      style = `${style} Adopte un débit légèrement plus soutenu (environ ${mult}x la vitesse normale).`;
+    } else {
+      style = `${style} Adopte un débit naturel et régulier (${mult}x).`;
+    }
+  }
+  return style;
+}
+
+function buildGeminiText(paragraphs, opts) {
+  const supportsTags = opts.model === 'gemini-3.8-flash-tts' && opts.breath !== false;
   const out = [];
 
   for (let i = 0; i < paragraphs.length; i++) {
@@ -324,41 +460,46 @@ function buildGeminiText(paragraphs, model) {
   return out.join('\n\n');
 }
 
-function buildEdgeSsml(paragraphs, voice, tone) {
-  const prosodyByTone = {
-    default: { rate: '-6%', pitch: '-3Hz' },
-    reve: { rate: '-12%', pitch: '-2Hz' },
-    cauchemar: { rate: '-10%', pitch: '-7Hz' },
-    reve_et_cauchemar: { rate: '-11%', pitch: '-5Hz' },
-    menhir: { rate: '-12%', pitch: '-6Hz' },
-  };
-  const prosody = prosodyByTone[tone] || prosodyByTone.default;
+function buildChirp3Input(paragraphs, opts) {
+  if (opts.chirpInput === 'text') {
+    return { text: paragraphs.map((p) => p.raw).join('\n\n') };
+  }
 
-  const body = paragraphs
-    .map((p) => {
-      const inner = p.segs
-        .map((seg) => {
-          const escaped = escapeXml(seg.text);
-          if (seg.emphasized || /\b[A-ZÀÂÉÈÊËÎÏÔÙÛÜÇ]{3,}\b/.test(seg.text)) {
-            return `<emphasis level="strong">${escaped}</emphasis>`;
-          }
-          return escaped;
-        })
-        .join('')
-        .replace(/…/g, '…<break time="320ms"/>');
-      return `<p>${inner}</p>`;
-    })
-    .join('<break time="450ms"/>');
+  if (opts.chirpInput === 'ssml') {
+    const paraBreak = opts.pauseMs > 0 ? `<break time="${opts.pauseMs}ms"/>` : '';
+    const ellipsisBreak = opts.ellipsisPauseMs > 0 ? `<break time="${opts.ellipsisPauseMs}ms"/>` : '';
+    const body = paragraphs
+      .map((p) => {
+        let escaped = escapeXml(p.raw);
+        if (ellipsisBreak) {
+          escaped = escaped.replace(/…/g, `…${ellipsisBreak}`);
+        }
+        return `<p>${escaped}</p>`;
+      })
+      .join(paraBreak);
+    return { ssml: `<speak>${body}</speak>` };
+  }
 
-  return [
-    `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="fr-FR">`,
-    `<voice name="${escapeXml(voice)}">`,
-    `<prosody rate="${prosody.rate}" pitch="${prosody.pitch}">`,
-    body,
-    `</prosody>`,
-    `</voice>`,
-    `</speak>`,
-  ].join('');
+  // Default: 'markup' (Chirp 3: HD native [pause short] / [pause] / [pause long])
+  const paraTag = msToChirpMarkupTag(opts.pauseMs);
+  const ellipsisTag = msToChirpMarkupTag(opts.ellipsisPauseMs);
+  const rendered = paragraphs
+    .map((p) => (ellipsisTag ? p.raw.replace(/…/g, `… ${ellipsisTag}`) : p.raw))
+    .join(paraTag ? ` ${paraTag} ` : '\n\n');
+  return { markup: rendered };
+}
+
+function resolveChirp3SpeakingRate(tone, opts) {
+  if (opts.rate) return parseRateMultiplier(opts.rate, 1.0);
+  return CHIRP3_RATE_BY_TONE[tone] ?? CHIRP3_RATE_BY_TONE.default;
+}
+
+function textToParagraphs(text) {
+  return String(text || '')
+    .split(/\n{2,}/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((raw) => ({ segs: [{ text: raw, emphasized: false }], raw }));
 }
 
 function boxTypeToSlug(type) {
@@ -463,20 +604,53 @@ function matchesOnlyFilter(unit, only) {
   return unit.locationId === only || unit.id === only;
 }
 
-function splitLongText(text, maxChars = 2200) {
-  if (text.length <= maxChars) return [text];
-  const paras = text.split('\n\n');
-  const chunks = [];
+function splitParagraphSentences(raw, maxChars) {
+  if (raw.length <= maxChars) return [raw];
+  const sentences = raw.match(/[^.!?…]+[.!?…]+(?:\s|$)|[^.!?…]+$/g) || [raw];
+  const parts = [];
   let buf = '';
-  for (const p of paras) {
-    if (buf && buf.length + p.length + 2 > maxChars) {
-      chunks.push(buf);
-      buf = p;
+  for (const s of sentences) {
+    const trimmed = s.trim();
+    if (!trimmed) continue;
+    if (buf && buf.length + trimmed.length + 1 > maxChars) {
+      parts.push(buf);
+      buf = trimmed;
     } else {
-      buf = buf ? `${buf}\n\n${p}` : p;
+      buf = buf ? `${buf} ${trimmed}` : trimmed;
     }
   }
-  if (buf) chunks.push(buf);
+  if (buf) parts.push(buf);
+  return parts;
+}
+
+function chunkParagraphs(paragraphs, maxChars = 2000) {
+  const expanded = [];
+  for (const p of paragraphs) {
+    if (p.raw.length <= maxChars) {
+      expanded.push(p);
+    } else {
+      for (const piece of splitParagraphSentences(p.raw, maxChars)) {
+        expanded.push({ segs: [{ text: piece, emphasized: false }], raw: piece });
+      }
+    }
+  }
+
+  const chunks = [];
+  let current = [];
+  let currentLen = 0;
+
+  for (const p of expanded) {
+    const added = p.raw.length + (current.length > 0 ? 2 : 0);
+    if (current.length > 0 && currentLen + added > maxChars) {
+      chunks.push(current);
+      current = [p];
+      currentLen = p.raw.length;
+    } else {
+      current.push(p);
+      currentLen += added;
+    }
+  }
+  if (current.length > 0) chunks.push(current);
   return chunks;
 }
 
@@ -627,15 +801,19 @@ function parseGeminiErrorInfo(err) {
     if (m) retryAfterSec = Number.parseFloat(m[1]);
   }
 
+  const isBillingDepleted =
+    code === 402 ||
+    /prepayment credits are depleted|insufficient.*credit|payment required/i.test(apiMessage);
   const isDailyQuota = violations.some((v) => /PerDay|Daily/i.test(v.quotaId || v.quotaMetric));
   const isRateLimit =
-    code === 429 ||
-    code === 503 ||
-    status === 'RESOURCE_EXHAUSTED' ||
-    status === 'UNAVAILABLE' ||
-    rawMsg.includes('429') ||
-    rawMsg.includes('RESOURCE_EXHAUSTED') ||
-    rawMsg.includes('503');
+    !isBillingDepleted &&
+    (code === 429 ||
+      code === 503 ||
+      status === 'RESOURCE_EXHAUSTED' ||
+      status === 'UNAVAILABLE' ||
+      rawMsg.includes('429') ||
+      rawMsg.includes('RESOURCE_EXHAUSTED') ||
+      rawMsg.includes('503'));
 
   return {
     code,
@@ -643,6 +821,7 @@ function parseGeminiErrorInfo(err) {
     apiMessage,
     retryAfterSec,
     violations,
+    isBillingDepleted,
     isDailyQuota,
     isRateLimit,
   };
@@ -663,12 +842,13 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function generateGeminiWav(ttsAi, text, tone, opts) {
-  const chunks = splitLongText(text, 2200);
+async function generateGeminiWav(ttsAi, paragraphs, tone, opts) {
+  const chunks = chunkParagraphs(paragraphs, 2000);
   const wavBuffers = [];
-  const style = STYLE_BY_TONE[tone] || STYLE_BY_TONE.default;
+  const style = buildStyleInstruction(tone, opts);
 
-  for (const chunkText of chunks) {
+  for (const chunkParas of chunks) {
+    const chunkText = buildGeminiText(chunkParas, opts);
     let attempt = 0;
     while (true) {
       try {
@@ -705,6 +885,12 @@ async function generateGeminiWav(ttsAi, text, tone, opts) {
         attempt++;
         const info = parseGeminiErrorInfo(err);
         const quotaDesc = formatViolationsSummary(info.violations);
+
+        if (info.isBillingDepleted) {
+          throw new DailyQuotaError(
+            `Crédits prépayés Gemini épuisés ou manquants (HTTP ${info.code || 402}) : ${info.apiMessage}`
+          );
+        }
 
         if (info.isDailyQuota) {
           const resetDate = nextPacificMidnight();
@@ -796,10 +982,11 @@ function parseRetryAfterHeader(headers) {
   return null;
 }
 
-async function generateChirp3Wav(auth, text, opts) {
-  const chunks = splitLongText(text, 2200);
+async function generateChirp3Wav(auth, paragraphs, tone, opts) {
+  const chunks = chunkParagraphs(paragraphs, 1800);
   const wavBuffers = [];
   const languageCode = extractChirp3LanguageCode(opts.voice);
+  const speakingRate = resolveChirp3SpeakingRate(tone, opts);
   const url =
     auth.type === 'apiKey'
       ? `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(auth.value)}`
@@ -813,20 +1000,22 @@ async function generateChirp3Wav(auth, text, opts) {
     headers['X-Goog-User-Project'] = process.env.GOOGLE_CLOUD_PROJECT;
   }
 
-  for (const chunkText of chunks) {
+  for (const chunkParas of chunks) {
+    const inputPayload = buildChirp3Input(chunkParas, opts);
     let attempt = 0;
     while (true) {
       const res = await fetch(url, {
         method: 'POST',
         headers,
         body: JSON.stringify({
-          input: { text: chunkText },
+          input: inputPayload,
           voice: {
             languageCode,
             name: opts.voice,
           },
           audioConfig: {
             audioEncoding: 'LINEAR16',
+            speakingRate,
           },
         }),
       });
@@ -880,13 +1069,14 @@ async function generateChirp3Wav(auth, text, opts) {
   return concatWavBuffers(wavBuffers);
 }
 
-async function generateOpenAiWav(apiKey, text, tone, opts) {
-  const chunks = splitLongText(text, 2200);
+async function generateOpenAiWav(apiKey, paragraphs, tone, opts) {
+  const chunks = chunkParagraphs(paragraphs, 2000);
   const wavBuffers = [];
-  const style = STYLE_BY_TONE[tone] || STYLE_BY_TONE.default;
+  const style = buildStyleInstruction(tone, opts);
   const supportsInstructions = opts.model.startsWith('gpt-4o');
 
-  for (const chunkText of chunks) {
+  for (const chunkParas of chunks) {
+    const chunkText = chunkParas.map((p) => p.raw).join('\n\n');
     let attempt = 0;
     while (true) {
       const payload = {
@@ -897,6 +1087,8 @@ async function generateOpenAiWav(apiKey, text, tone, opts) {
       };
       if (supportsInstructions) {
         payload.instructions = style;
+      } else if (opts.rate) {
+        payload.speed = parseRateMultiplier(opts.rate, 1.0);
       }
 
       const res = await fetch('https://api.openai.com/v1/audio/speech', {
@@ -1222,6 +1414,8 @@ async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
   fs.mkdirSync(outSampleDir, { recursive: true });
   fs.mkdirSync(TMP_DIR, { recursive: true });
 
+  const sampleParagraphs = textToParagraphs(sampleText);
+
   for (let i = 0; i < voiceList.length; i++) {
     const voiceName = voiceList[i];
     const safeName = voiceName.replace(/[^A-Za-z0-9_.-]/g, '_');
@@ -1233,11 +1427,11 @@ async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
       if (opts.engine === 'gemini' || opts.engine === 'chirp3' || opts.engine === 'gpt4') {
         let wavBuffer;
         if (opts.engine === 'gemini') {
-          wavBuffer = await generateGeminiWav(ttsAi, sampleText, 'default', { ...opts, voice: voiceName });
+          wavBuffer = await generateGeminiWav(ttsAi, sampleParagraphs, 'default', { ...opts, voice: voiceName });
         } else if (opts.engine === 'chirp3') {
-          wavBuffer = await generateChirp3Wav(chirp3Auth, sampleText, { ...opts, voice: voiceName });
+          wavBuffer = await generateChirp3Wav(chirp3Auth, sampleParagraphs, 'default', { ...opts, voice: voiceName });
         } else {
-          wavBuffer = await generateOpenAiWav(openAiKey, sampleText, 'default', { ...opts, voice: voiceName });
+          wavBuffer = await generateOpenAiWav(openAiKey, sampleParagraphs, 'default', { ...opts, voice: voiceName });
         }
 
         if (format === 'wav' && (!opts.master || !hasFfmpeg)) {
@@ -1249,10 +1443,12 @@ async function runVoiceSamples(opts, format, hasFfmpeg, hasFfprobe) {
         }
       } else {
         const txtPath = path.join(TMP_DIR, `sample-${safeName}.txt`);
+        const edgeRate = toEdgeRateString(opts.rate, 'default');
+        const edgePitch = opts.pitch || EDGE_PROSODY_BY_TONE.default.pitch;
         fs.writeFileSync(txtPath, sampleText, 'utf8');
         execFileSync(
           'edge-tts',
-          ['--voice', voiceName, '--rate', '-6%', '--pitch', '-3Hz', '--file', txtPath, '--write-media', tmpRawPath],
+          ['--voice', voiceName, '--rate', edgeRate, '--pitch', edgePitch, '--file', txtPath, '--write-media', tmpRawPath],
           { stdio: 'ignore' }
         );
         fs.unlinkSync(txtPath);
@@ -1326,6 +1522,20 @@ async function main() {
 
   const engineDetails = [opts.engine, opts.model, opts.voice].filter(Boolean).join(' · ');
   console.log(`Moteur : ${engineDetails}`);
+  if (opts.engine === 'chirp3') {
+    const rateLabel = opts.rate ? `${parseRateMultiplier(opts.rate, 1.0)}x` : 'profil par ton (0.90–0.96x)';
+    console.log(
+      `Prosodie Chirp 3 : input=${opts.chirpInput}, speakingRate=${rateLabel}, pause=${opts.pauseMs}ms, ellipsis-pause=${opts.ellipsisPauseMs}ms`
+    );
+  } else if (opts.engine === 'edge') {
+    console.log(
+      `Prosodie Edge : rate=${opts.rate || 'profil par ton (-6% à -12%)'}, pitch=${opts.pitch || 'profil par ton (-2Hz à -7Hz)'}`
+    );
+  } else {
+    console.log(
+      `Prosodie ${opts.engine} : rate=${opts.rate || 'guidé par style'}, breath=${opts.engine === 'gemini' ? opts.breath : 'n/a'}${opts.style ? ', style=personnalisé' : ''}`
+    );
+  }
   console.log(`Entrées éligibles (${opts.mode}) : ${filteredUnits.length}`);
   console.log(`Déjà générées : ${filteredUnits.length - pendingUnits.length}`);
   console.log(`À générer dans ce batch : ${toProcess.length} (~${totalChars.toLocaleString('fr-FR')} caractères, format ${format})`);
@@ -1333,10 +1543,17 @@ async function main() {
   if (opts.dryRun) {
     console.log('\nAperçu des 3 premières pistes :');
     for (const u of toProcess.slice(0, 3)) {
-      const preview =
-        opts.engine === 'gemini'
-          ? buildGeminiText(u.paragraphs, opts.model).slice(0, 220)
-          : u.paragraphs.map((p) => p.raw).join(' ').slice(0, 220);
+      let preview = '';
+      if (opts.engine === 'gemini') {
+        preview = buildGeminiText(u.paragraphs, opts).slice(0, 260);
+      } else if (opts.engine === 'chirp3') {
+        const inputObj = buildChirp3Input(u.paragraphs, opts);
+        const rate = resolveChirp3SpeakingRate(u.tone, opts);
+        const body = inputObj.markup ?? inputObj.ssml ?? inputObj.text ?? '';
+        preview = `[rate=${rate}] ${body.slice(0, 250)}`;
+      } else {
+        preview = u.paragraphs.map((p) => p.raw).join(' ').slice(0, 260);
+      }
       console.log(`- [${u.id}] ${u.label} (${u.tone})`);
       console.log(`  ${preview.replace(/\n/g, ' ')}…`);
     }
@@ -1407,14 +1624,11 @@ async function main() {
       if (opts.engine === 'gemini' || opts.engine === 'chirp3' || opts.engine === 'gpt4') {
         let wavBuffer;
         if (opts.engine === 'gemini') {
-          const spokenText = buildGeminiText(unit.paragraphs, opts.model);
-          wavBuffer = await generateGeminiWav(ttsAi, spokenText, unit.tone, opts);
+          wavBuffer = await generateGeminiWav(ttsAi, unit.paragraphs, unit.tone, opts);
         } else if (opts.engine === 'chirp3') {
-          const plainText = unit.paragraphs.map((p) => p.raw).join('\n\n');
-          wavBuffer = await generateChirp3Wav(chirp3Auth, plainText, opts);
+          wavBuffer = await generateChirp3Wav(chirp3Auth, unit.paragraphs, unit.tone, opts);
         } else {
-          const plainText = unit.paragraphs.map((p) => p.raw).join('\n\n');
-          wavBuffer = await generateOpenAiWav(openAiKey, plainText, unit.tone, opts);
+          wavBuffer = await generateOpenAiWav(openAiKey, unit.paragraphs, unit.tone, opts);
         }
 
         if (format === 'wav' && (!opts.master || !hasFfmpeg)) {
@@ -1427,14 +1641,9 @@ async function main() {
       } else {
         const plainText = unit.paragraphs.map((p) => p.raw).join('\n\n');
         const txtPath = path.join(TMP_DIR, `${unit.id}.txt`);
-        const prosodyByTone = {
-          default: { rate: '-6%', pitch: '-3Hz' },
-          reve: { rate: '-12%', pitch: '-2Hz' },
-          cauchemar: { rate: '-10%', pitch: '-7Hz' },
-          reve_et_cauchemar: { rate: '-11%', pitch: '-5Hz' },
-          menhir: { rate: '-12%', pitch: '-6Hz' },
-        };
-        const prosody = prosodyByTone[unit.tone] || prosodyByTone.default;
+        const baseProsody = EDGE_PROSODY_BY_TONE[unit.tone] || EDGE_PROSODY_BY_TONE.default;
+        const edgeRate = toEdgeRateString(opts.rate, unit.tone);
+        const edgePitch = opts.pitch || baseProsody.pitch;
         fs.writeFileSync(txtPath, plainText, 'utf8');
         execFileSync(
           EDGE_TTS_CMD,
@@ -1442,9 +1651,9 @@ async function main() {
             '--voice',
             opts.voice,
             '--rate',
-            prosody.rate,
+            edgeRate,
             '--pitch',
-            prosody.pitch,
+            edgePitch,
             '--file',
             txtPath,
             '--write-media',

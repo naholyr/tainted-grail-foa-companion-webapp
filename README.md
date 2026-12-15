@@ -85,6 +85,14 @@ OPENAI_API_KEY="votre_cle_openai"
 | `--sample-voices` | *(flag)* | Génère de courts extraits audio comparatifs dans `.tmp/voice-samples/<engine>/` pour comparer les timbres avant un batch complet. |
 | `--voices=<liste>` | `<v1,v2,...>` ou `all` | Cible les voix à générer avec `--sample-voices` (par défaut : uniquement la sélection `★` *dark fantasy* du moteur). |
 | `--sample-text=<texte>` | Phrase par défaut sur Cuanacht | Texte personnalisé utilisé lors de `--sample-voices`. |
+| `--rate=<val>` | Multiplicateur (`0.92`, `1.0`, `1.1`), `%` (`-8%`), ou mot-clé (`x-slow`, `slow`, `medium`, `fast`) | Ajuste le débit de parole et surcharge le profil par ton (`chirp3` via `audioConfig.speakingRate` : `0.90–0.96×` par défaut ; `edge` via `--rate` : `-6%` à `-12%` ; `gemini`/`gpt-4o-mini-tts` via la consigne de style ; `tts-1*` via `speed`). |
+| `--pitch=<val>` | Ex. `-4Hz`, `-2st` | Hauteur de voix pour `edge-tts` (surcharge le profil par ton : `-2Hz` à `-7Hz`). |
+| `--pause=<val>` | ms (`450`), `short`, `normal`, `long`, `none` *(défaut : `450`)* | Pause entre paragraphes sur `chirp3` (traduite en `[pause]` en mode `markup`, ou `<break time="450ms"/>` en mode `ssml`). |
+| `--ellipsis-pause=<val>` | ms (`280`), `short`, `normal`, `long`, `none` *(défaut : `280`)* | Pause insérée après les points de suspension (`…`) sur `chirp3`. |
+| `--chirp-input=<mode>` | `markup` \| `ssml` \| `text` *(défaut : `markup`)* | Format d’entrée envoyé à Chirp 3: HD : `markup` (balises natives `[pause short]` / `[pause]` / `[pause long]`), `ssml` (`<speak><p>...</p><break/></speak>`), ou `text` brut. |
+| `--style=<texte>` | Chaîne libre | Remplace la consigne de style *dark fantasy* envoyée à `gemini` et `gpt4`. |
+| `--style-append=<texte>` | Chaîne libre | Ajoute une précision au style existant de `gemini` et `gpt4` sans réécrire le prompt de base. |
+| `--no-breath` | *(flag)* | Désactive l’insertion automatique des balises `<breath>` sur `gemini-3.8-flash-tts`. |
 | `--mode=<mode>` | `narrative` \| `all`<br>*(défaut : `narrative`)* | `narrative` ne lit que la prose narrative en italique (`901` pistes, ~`379 735` caractères). `all` inclut aussi les titres, choix et textes de règles (`~697 800` caractères). |
 | `--format=<fmt>` | `opus` \| `mp3` \| `wav`<br>*(défaut : `opus` si `ffmpeg` présent, sinon `wav`)* | Format audio final stocké dans `public/journal-assets/audio/`. `.opus` (32 kbps VBR) offre un excellent compromis taille/qualité pour le dépôt Git. |
 | `--master` / `--no-master` | *(défaut : `--master` si `ffmpeg` présent)* | Active ou désactive le mastering *dark fantasy* via `ffmpeg` (passe-haut `75 Hz`, chaleur `+2,5 dB` à `190 Hz`, atténuation `-1,5 dB` à `3,2 kHz`, compression douce et normalisation `loudnorm -16 LUFS`). |
@@ -93,21 +101,42 @@ OPENAI_API_KEY="votre_cle_openai"
 | `--delay=<ms>` | Nombre en ms *(défaut : `1500`)* | Pause entre deux appels API successifs afin d’éviter de saturer les limites par minute (RPM). |
 | `--force` | *(flag)* | Régénère les pistes même si un fichier audio existe déjà sur disque ou dans `manifest.json`. |
 | `--sync-manifest` | *(flag)* | Reconstruit `public/journal-assets/audio/manifest.json` à partir des fichiers présents sur disque (et sonde leurs durées via `ffprobe`) puis quitte. |
-| `--dry-run` | *(flag)* | Affiche le nombre de pistes éligibles, déjà générées, restantes, le volume de caractères et un aperçu des 3 premières pistes (ou la liste des échantillons) sans appeler d’API. |
+| `--dry-run` | *(flag)* | Affiche le nombre de pistes éligibles, déjà générées, restantes, les réglages de prosodie et un aperçu exact des 3 premiers payloads sans appeler d’API. |
 | `-h`, `--help` | *(flag)* | Affiche l’aide en ligne de commande. |
 
 ### Moteurs disponibles
 
-1. **`gemini` (défaut)** : utilise le SDK `@google/genai` (`gemini-3.8-flash-tts` ou `gemini-3.8-flash-lite-tts`). Envoie des consignes de jeu théâtrales adaptées au ton de chaque encadré (`default`, `reve`, `cauchemar`, `reve_et_cauchemar`, `menhir`) via `speechMetadata.style` et insère des balises `<breath>` sur `flash-tts`.
-2. **`chirp3`** : appelle l’API REST Google Cloud Text-to-Speech (`v1/text:synthesize`) avec les voix `fr-FR-Chirp3-HD-*` en `LINEAR16`. N’accepte pas de *style prompt* libre ni de SSML, mais offre **1 million de caractères gratuits par mois** sur Google Cloud.
-3. **`gpt4`** : appelle l’API OpenAI (`/v1/audio/speech`, modèle `gpt-4o-mini-tts` par défaut) au format `wav` en transmettant les consignes *dark fantasy* via le champ `instructions`.
-4. **`edge`** : exécute localement la CLI `edge-tts` sans clé API (voix plus plates/robotiques, utile pour du prototypage rapide hors ligne).
+1. **`gemini` (défaut)** : utilise le SDK `@google/genai` (`gemini-3.8-flash-tts` ou `gemini-3.8-flash-lite-tts`). Envoie des consignes de jeu théâtrales adaptées au ton de chaque encadré (`default`, `reve`, `cauchemar`, `reve_et_cauchemar`, `menhir`) via `speechMetadata.style` et insère des balises `<breath>` sur `flash-tts` (désactivable via `--no-breath`).
+2. **`chirp3`** : appelle l’API REST Google Cloud Text-to-Speech (`v1/text:synthesize`) avec les voix `fr-FR-Chirp3-HD-*` en `LINEAR16`. N’accepte pas de *style prompt* libre, mais gère le débit (`audioConfig.speakingRate`) ainsi que les pauses natives (`markup` par défaut ou `ssml`), avec **1 million de caractères gratuits par mois**.
+3. **`gpt4`** : appelle l’API OpenAI (`/v1/audio/speech`, modèle `gpt-4o-mini-tts` par défaut) au format `wav` en transmettant les consignes *dark fantasy* via le champ `instructions` (nécessite une clé API `platform.openai.com`, distincte d’un abonnement ChatGPT).
+4. **`edge`** : exécute localement la CLI `edge-tts` sans clé API (voix plus plates/robotiques, pilotées par `--rate` et `--pitch`, utile pour du prototypage rapide hors ligne).
+
+### Prosodie, formatage des textes et réglages fins
+
+Le script extrait les paragraphes depuis `src/data/journalData.js` puis les formate différemment selon le moteur :
+
+- **Pourquoi pas `<prosody rate="slow">` sur Chirp 3: HD ?** Google Cloud documente que les voix *Chirp 3: HD* ignorent la balise SSML `<prosody>`. Le débit officiel est piloté numériquement par **`audioConfig.speakingRate`** (`0.25` à `4.0`, surchargé par `--rate`), et les silences sont gérés par l’un des 3 modes de `--chirp-input` :
+  - `markup` *(défaut)* : envoie `input.markup` avec les balises natives Chirp 3: HD : `…` → `… [pause short]` (si `--ellipsis-pause < 350ms`), et saut de paragraphe → `[pause short]` (`< 350ms`), `[pause]` (`350–649ms`), ou `[pause long]` (`>= 650ms`).
+  - `ssml` : envoie `input.ssml` avec la sous-partie SSML officiellement supportée par Chirp 3: HD (`<speak><p>…</p><break time="…ms"/></speak>`).
+  - `text` : texte brut pur sans aucune balise de pause.
+- **Profils par défaut selon le type d’encadré** *(actifs quand `--rate` / `--pitch` ne sont pas forcés)* :
+
+| Ton (`tone`) | Contexte dans le journal | `chirp3` (`speakingRate`) | `edge` (`--rate` / `--pitch`) | `gemini` / `gpt4` |
+| :--- | :--- | :--- | :--- | :--- |
+| `default` | Intros, sections, secrets | `0.96×` | `-6%` / `-3Hz` | Style épique grave & solennel |
+| `reve` | Encadrés *RÊVE* | `0.90×` | `-12%` / `-2Hz` | Murmure onirique, rythme suspendu |
+| `cauchemar` | Encadrés *CAUCHEMAR* | `0.93×` | `-10%` / `-7Hz` | Voix sombre, rauque et oppressante |
+| `reve_et_cauchemar` | Encadrés mixtes | `0.91×` | `-11%` / `-5Hz` | Voix troublée et inquiétante |
+| `menhir` | Encadrés *MENHIR* | `0.90×` | `-12%` / `-6Hz` | Voix profonde, rite ancestral |
+
+- **Particularité OpenAI (`gpt4`)** : `gpt-4o-mini-tts` ignore le paramètre JSON `speed` — si vous passez `--rate`, le script traduit l’indication de rythme directement dans `instructions` (et n’utilise le champ `speed` que sur les anciens modèles `tts-1` / `tts-1-hd`).
+- **Astuce avant un batch** : combinez `--dry-run` pour inspecter exactement les payloads générés (`[rate=...]`, `[pause]`, `<speak>...`, `<breath>`) et `--sample-voices` pour écouter vos réglages dans `.tmp/voice-samples/`.
 
 ### Gestion des quotas et reprises
 
 - **Limites temporaires (`HTTP 429` / `503`)** : le script lit le délai API (`RetryInfo.retryDelay`, `retry-after`, `retry-after-ms`) ou applique un *backoff* exponentiel, affiche la cause et l’heure exacte de la prochaine tentative (jusqu’à 4 essais par segment).
 - **Quota journalier / crédit épuisé** : le script s’arrête proprement (en affichant l’heure locale estimée de réinitialisation sur Gemini/GCP, ou l’erreur `insufficient_quota` sur OpenAI) tout en conservant chaque piste déjà terminée dans `manifest.json`.
-- **Textes longs** : tout passage dépassant `2 200` caractères (comme `secret-405`) est découpé proprement entre paragraphes puis réassemblé sans couture avant l’encodage final.
+- **Textes longs** : tout passage dépassant la limite de découpage (~`1 800`–`2 000` caractères) est scindé par paragraphes/phrases avant formatage (`markup`, `ssml`, `<breath>`), puis réassemblé sans couture avant l’encodage final.
 
 ### Exemples de commandes
 
@@ -116,16 +145,18 @@ OPENAI_API_KEY="votre_cle_openai"
 npm run generate:narration -- --list-voices
 npm run generate:narration -- --list-voices --engine=chirp3
 
-# 2. Générer de courts extraits comparatifs dans .tmp/voice-samples/
-npm run generate:narration -- --engine=chirp3 --sample-voices
-npm run generate:narration -- --engine=gpt4 --sample-voices --voices=onyx,ash,ballad
+# 2. Comparer les voix et régler débit / pauses sur de courts extraits (.tmp/voice-samples/)
+npm run generate:narration -- --engine=chirp3 --sample-voices --voices=Charon,Algenib,Orus --rate=0.92 --pause=long
+npm run generate:narration -- --engine=chirp3 --sample-voices --voices=Charon --chirp-input=ssml --pause=500 --ellipsis-pause=300
+npm run generate:narration -- --engine=gpt4 --sample-voices --voices=onyx,ash,ballad --style-append="Insiste davantage sur les silences."
 
-# 3. Vérifier un plan de génération sans appeler d'API
-npm run generate:narration -- --engine=chirp3 --voice=Charon --dry-run
+# 3. Inspecter exactement les payloads générés sans appeler d'API (--dry-run)
+npm run generate:narration -- --engine=chirp3 --voice=Charon --rate=0.92 --dry-run
+npm run generate:narration -- --engine=chirp3 --chirp-input=ssml --pause=600 --only=secret:405 --dry-run
 
 # 4. Tester sur un seul lieu puis lancer un batch de 50 pistes
-npm run generate:narration -- --engine=chirp3 --voice=Charon --only=101
-npm run generate:narration -- --engine=chirp3 --voice=Charon --limit=50
+npm run generate:narration -- --engine=chirp3 --voice=Charon --rate=0.93 --only=101
+npm run generate:narration -- --engine=chirp3 --voice=Charon --rate=0.93 --limit=50
 
 # 5. Resynchroniser manifest.json après ajout ou suppression manuelle de fichiers audio
 npm run generate:narration -- --sync-manifest
