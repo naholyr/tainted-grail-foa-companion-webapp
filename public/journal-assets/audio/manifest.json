@@ -283,6 +283,18 @@
       "engine": "gemini",
       "voice": "Kore"
     },
+    "loc-106-box-cauchemar-0": {
+      "file": "loc-106-box-cauchemar-0.opus",
+      "duration": 27.6,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-106-box-reve-0": {
+      "file": "loc-106-box-reve-0.opus",
+      "duration": 7.9,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
     "loc-106-intro": {
       "file": "loc-106-intro.opus",
       "duration": 22.7,
@@ -316,6 +328,18 @@
     "loc-106-sec-9": {
       "file": "loc-106-sec-9.opus",
       "duration": 12.9,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-107-intro": {
+      "file": "loc-107-intro.opus",
+      "duration": 36.3,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-107-sec-1": {
+      "file": "loc-107-sec-1.opus",
+      "duration": 38.7,
       "engine": "gemini",
       "voice": "Kore"
     }
