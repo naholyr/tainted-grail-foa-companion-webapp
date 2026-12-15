@@ -87,12 +87,28 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
         notifyDuck(instanceId, true);
         trackEvent('narration-play', { trackId });
       })
-      .catch(() => {
+      .catch((err) => {
         setIsPlaying(false);
-        notifyDuck(instanceId, false);
-        setLoadError(true);
+        if (err.name === 'NotAllowedError') {
+          // Happens when trying to play while user has not interacted yet
+          // Defer to first click anywhere
+          document.addEventListener('click', () => {
+            if (!isPlaying) {
+              handlePlayPause();
+            }
+          }, { once: true })
+        } else {
+          notifyDuck(instanceId, false);
+          setLoadError(true);
+        }
       });
   };
+
+  const startAutoPlay = () => {
+    if (!isPlaying) {
+      handlePlayPause();
+    }
+  }
 
   const handleToggleAutoPlay = useCallback(() => {
     setAutoPlay(!autoPlay);
@@ -128,7 +144,7 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
       audioRef.current.playbackRate = speed;
     }
   }, [speed]);
-  
+
   if (!track || loadError) {
     return null;
   }
@@ -151,8 +167,8 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
         src={audioSrc}
         preload="metadata"
         onCanPlay={() => {
-          if (autoPlay && !isPlaying) {
-            playPauseBtnRef.current?.click()
+          if (autoPlay) {
+            startAutoPlay()
           }
         }}
         onLoadedMetadata={(e) => {
