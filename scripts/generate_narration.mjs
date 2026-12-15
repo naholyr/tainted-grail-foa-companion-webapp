@@ -25,7 +25,7 @@ const GEMINI_VOICES = [
   { name: 'Algieba', gender: 'H', timbre: 'Veloutée, registre grave', darkFantasy: true },
   { name: 'Orus', gender: 'H', timbre: 'Ferme, calme et autoritaire', darkFantasy: true },
   { name: 'Fenrir', gender: 'H', timbre: 'Intense, dramatique', darkFantasy: true },
-  { name: 'Gacrux', gender: 'F', timbre: 'Mûre, posée et grave', darkFantasy: true },
+  { name: 'Gacrux', gender: 'F', timbre: 'Mûre, posée et grave (défaut menhirs)', darkFantasy: true },
   { name: 'Schedar', gender: 'H', timbre: 'Régulière, grave-médium', darkFantasy: false },
   { name: 'Umbriel', gender: 'H', timbre: 'Détendue, grave-médium', darkFantasy: false },
   { name: 'Enceladus', gender: 'H', timbre: 'Soufflée, intime', darkFantasy: false },
@@ -37,9 +37,9 @@ const GEMINI_VOICES = [
   { name: 'Zubenelgenubi', gender: 'H', timbre: 'Décontractée', darkFantasy: false },
   { name: 'Sadaltager', gender: 'H', timbre: 'Posée, érudite', darkFantasy: false },
   { name: 'Sadachbia', gender: 'H', timbre: 'Animée', darkFantasy: false },
-  { name: 'Kore', gender: 'F', timbre: 'Ferme, nette', darkFantasy: false },
+  { name: 'Kore', gender: 'F', timbre: 'Ferme, nette (défaut descriptions)', darkFantasy: true },
   { name: 'Despina', gender: 'F', timbre: 'Fluide, douce', darkFantasy: false },
-  { name: 'Erinome', gender: 'F', timbre: 'Claire', darkFantasy: false },
+  { name: 'Erinome', gender: 'F', timbre: 'Claire, éthérée (défaut rêves/cauchemars)', darkFantasy: true },
   { name: 'Sulafat', gender: 'F', timbre: 'Chaleureuse', darkFantasy: false },
   { name: 'Aoede', gender: 'F', timbre: 'Légère, naturelle', darkFantasy: false },
   { name: 'Leda', gender: 'F', timbre: 'Juvénile', darkFantasy: false },
@@ -112,15 +112,15 @@ const ABBREV_MAP = new Map([
 
 const STYLE_BY_TONE = {
   default:
-    'Narrateur de dark fantasy épique et mélancolique en français (univers sombre de Tainted Grail). Voix grave, posée, théâtrale et solennelle. Respecte les pauses sur les points de suspension, accentue les mots en majuscules ou soulignés, et incarne subtilement les dialogues entre guillemets.',
+    'Narratrice de livre audio dark fantasy en français. Voix féminine mûre, posée, sobre et mélancolique, articulation très nette. Rythme fluide et naturel sans lenteur excessive, pauses mesurées sur la ponctuation, intonation retenue et non théâtrale.',
   reve:
-    'Narrateur de dark fantasy en français. Voix grave mais onirique, murmure solennel, éthéré et mystérieux, rythme lent et suspendu.',
+    'Narratrice de livre audio dark fantasy en français. Voix féminine douce, posée et éthérée, atmosphère onirique et mystérieuse, articulation très nette. Rythme fluide et naturel sans lenteur excessive, pauses mesurées sur la ponctuation.',
   cauchemar:
-    'Narrateur de dark fantasy en français. Voix sombre, rauque et oppressante, tension dramatique contenue, inflexions graves et menaçantes sur les mots accentués.',
+    'Narratrice de livre audio dark fantasy en français. Voix féminine sombre, tendue et inquiétante mais contenue, articulation très nette. Rythme posé et naturel sans lenteur excessive, intonation retenue et non théâtrale.',
   reve_et_cauchemar:
-    'Narrateur de dark fantasy en français. Voix grave, troublée et inquiétante, oscillant entre mystère onirique et menace sourde.',
+    'Narratrice de livre audio dark fantasy en français. Voix féminine troublée, éthérée et inquiétante, oscillant entre douceur onirique et tension sourde, articulation très nette. Rythme fluide et naturel sans emphase excessive.',
   menhir:
-    'Narrateur de dark fantasy en français. Voix profonde, ancienne et solennelle, grave comme un rite ancestral gravé dans la pierre.',
+    'Narratrice de livre audio dark fantasy en français. Voix féminine mûre, posée, sobre et recueillie, teintée de mystère ancien, articulation très nette. Rythme fluide et naturel sans lenteur excessive, intonation retenue et non théâtrale.',
 };
 
 const CHIRP3_RATE_BY_TONE = {
@@ -228,8 +228,14 @@ Options moteur & voix:
                              - edge   : Edge-TTS local sans clé API
   --model=<id>               Modèle (gemini: gemini-3.8-flash-tts / gemini-3.8-flash-lite-tts
                              | gpt4: gpt-4o-mini-tts / tts-1-hd)
-  --voice=<nom>              Voix (défaut gemini: Charon | chirp3: fr-FR-Chirp3-HD-Charon
-                             | gpt4: onyx | edge: fr-FR-HenriNeural)
+  --voice=<nom>              Voix principale / descriptions (défaut gemini: Kore
+                             | chirp3: fr-FR-Chirp3-HD-Charon | gpt4: onyx | edge: fr-FR-HenriNeural)
+  --dream-voice=<nom|same>   Voix dédiée aux Rêves, Cauchemars et Rêve & Cauchemar
+                             (défaut gemini: Erinome ; "same" = identique à --voice)
+  --menhir-voice=<nom|same>  Voix dédiée aux encadrés Menhir (défaut gemini: Gacrux ;
+                             "same" = identique à --voice)
+  --tone-voice=<ton>:<nom>   Surcharge fine par ton (répétable). Tons: default, reve, cauchemar,
+                             reve_et_cauchemar, menhir
   --list-voices              Affiche les voix disponibles puis quitte
   --sample-voices            Génère de courts extraits comparatifs dans .tmp/voice-samples/
   --voices=<v1,v2|all>       Liste de voix pour --sample-voices (défaut: sélection dark fantasy)
@@ -255,7 +261,7 @@ Options de prosodie & formatage du texte:
 Options de batch & export:
   --mode=narrative|all       Texte lu (défaut: narrative = prose narrative en italique uniquement)
   --format=opus|mp3|wav      Format final stocké dans le repo (défaut: opus si ffmpeg présent, sinon wav)
-  --master / --no-master     Mastering audio dark fantasy via ffmpeg (défaut: activé si ffmpeg présent)
+  --master / --no-master     Mastering audio via ffmpeg (défaut: désactivé)
   --only=<filtre>            Filtre ciblé: 101 | 101:intro | 101:sec:1 | secret:1 | secrets | boxes
   --limit=<N>                Nombre maximum de nouveaux fichiers à générer sur ce batch
   --delay=<ms>               Pause entre requêtes API (défaut: 1500 ms)
@@ -271,6 +277,8 @@ Variables d'environnement (via .env.local ou shell, jamais commitées):
 `);
 }
 
+const VALID_TONES = new Set(['default', 'reve', 'cauchemar', 'reve_et_cauchemar', 'menhir']);
+
 function parseArgs(argv) {
   const opts = {
     engine: 'gemini',
@@ -278,6 +286,11 @@ function parseArgs(argv) {
     model: '',
     modelExplicit: false,
     voice: '',
+    dreamVoice: '',
+    dreamVoiceExplicit: false,
+    menhirVoice: '',
+    menhirVoiceExplicit: false,
+    toneVoices: {},
     rate: '',
     pitch: '',
     pauseMs: 450,
@@ -292,7 +305,7 @@ function parseArgs(argv) {
     sampleText: '',
     mode: 'narrative',
     format: '',
-    master: true,
+    master: false,
     only: '',
     limit: Infinity,
     delay: 1500,
@@ -319,8 +332,30 @@ function parseArgs(argv) {
     } else if (arg.startsWith('--model=')) {
       opts.model = arg.split('=')[1];
       opts.modelExplicit = true;
-    } else if (arg.startsWith('--voice=')) opts.voice = arg.slice('--voice='.length);
-    else if (arg.startsWith('--rate=')) opts.rate = arg.slice('--rate='.length);
+    } else if (arg.startsWith('--voice=')) opts.voice = arg.slice('--voice='.length).trim();
+    else if (arg.startsWith('--dream-voice=')) {
+      opts.dreamVoice = arg.slice('--dream-voice='.length).trim();
+      opts.dreamVoiceExplicit = true;
+    } else if (arg.startsWith('--menhir-voice=')) {
+      opts.menhirVoice = arg.slice('--menhir-voice='.length).trim();
+      opts.menhirVoiceExplicit = true;
+    } else if (arg.startsWith('--tone-voice=')) {
+      const rawPair = arg.slice('--tone-voice='.length);
+      const colonIdx = rawPair.indexOf(':');
+      if (colonIdx === -1) {
+        console.error(`Option --tone-voice invalide : "${rawPair}" (attendu : <ton>:<voix>)`);
+        process.exit(1);
+      }
+      const toneName = rawPair.slice(0, colonIdx).trim();
+      const voiceName = rawPair.slice(colonIdx + 1).trim();
+      if (!VALID_TONES.has(toneName) || !voiceName) {
+        console.error(
+          `Option --tone-voice invalide : "${rawPair}" (tons valides : ${Array.from(VALID_TONES).join(', ')})`
+        );
+        process.exit(1);
+      }
+      opts.toneVoices[toneName] = voiceName;
+    } else if (arg.startsWith('--rate=')) opts.rate = arg.slice('--rate='.length);
     else if (arg.startsWith('--pitch=')) opts.pitch = arg.slice('--pitch='.length);
     else if (arg.startsWith('--pause=')) opts.pauseMs = parsePauseArg(arg.slice('--pause='.length), 450);
     else if (arg.startsWith('--ellipsis-pause=')) opts.ellipsisPauseMs = parsePauseArg(arg.slice('--ellipsis-pause='.length), 280);
@@ -351,12 +386,48 @@ function parseArgs(argv) {
     if (opts.engine === 'edge') opts.voice = 'fr-FR-HenriNeural';
     else if (opts.engine === 'chirp3') opts.voice = 'fr-FR-Chirp3-HD-Charon';
     else if (opts.engine === 'gpt4') opts.voice = 'onyx';
-    else opts.voice = 'Charon';
+    else opts.voice = 'Kore';
   } else if (opts.engine === 'chirp3') {
     opts.voice = normalizeChirp3Voice(opts.voice);
   }
 
+  if (!opts.dreamVoiceExplicit && opts.engine === 'gemini') {
+    opts.dreamVoice = 'Erinome';
+  }
+  if (!opts.menhirVoiceExplicit && opts.engine === 'gemini') {
+    opts.menhirVoice = 'Gacrux';
+  }
+
+  if (opts.engine === 'chirp3') {
+    if (opts.dreamVoice && opts.dreamVoice !== 'same') {
+      opts.dreamVoice = normalizeChirp3Voice(opts.dreamVoice);
+    }
+    if (opts.menhirVoice && opts.menhirVoice !== 'same') {
+      opts.menhirVoice = normalizeChirp3Voice(opts.menhirVoice);
+    }
+    for (const [t, v] of Object.entries(opts.toneVoices)) {
+      if (v !== 'same') opts.toneVoices[t] = normalizeChirp3Voice(v);
+    }
+  }
+
   return opts;
+}
+
+function resolveVoiceForTone(tone, opts) {
+  const override = opts.toneVoices?.[tone];
+  if (override) {
+    return override === 'same' ? opts.voice : override;
+  }
+  if (tone === 'reve' || tone === 'cauchemar' || tone === 'reve_et_cauchemar') {
+    if (opts.dreamVoice && opts.dreamVoice !== 'same') {
+      return opts.dreamVoice;
+    }
+    return opts.voice;
+  }
+  if (tone === 'menhir' && opts.menhirVoice && opts.menhirVoice !== 'same') {
+    return opts.menhirVoice;
+  }
+  return opts.voice;
 }
 
 function hasCommand(cmd) {
@@ -1520,7 +1591,29 @@ async function main() {
     0
   );
 
-  const engineDetails = [opts.engine, opts.model, opts.voice].filter(Boolean).join(' · ');
+  const defaultVoice = resolveVoiceForTone('default', opts);
+  const dreamVoice = resolveVoiceForTone('reve', opts);
+  const menhirVoice = resolveVoiceForTone('menhir', opts);
+  const voiceLabels = [
+    `voix=${defaultVoice}`,
+    dreamVoice !== defaultVoice ? `rêves/cauchemars=${dreamVoice}` : null,
+    menhirVoice !== defaultVoice ? `menhir=${menhirVoice}` : null,
+  ].filter(Boolean);
+  const extraToneOverrides = Object.entries(opts.toneVoices)
+    .filter(([t]) => !['default', 'reve', 'menhir'].includes(t))
+    .map(([t, v]) => `${t}=${v === 'same' ? opts.voice : v}`);
+  if (extraToneOverrides.length > 0) {
+    voiceLabels.push(`tons(${extraToneOverrides.join(', ')})`);
+  }
+
+  const engineDetails = [
+    opts.engine,
+    opts.model,
+    ...voiceLabels,
+    `mastering=${opts.master && hasFfmpeg ? 'oui' : 'non'}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
   console.log(`Moteur : ${engineDetails}`);
   if (opts.engine === 'chirp3') {
     const rateLabel = opts.rate ? `${parseRateMultiplier(opts.rate, 1.0)}x` : 'profil par ton (0.90–0.96x)';
@@ -1539,10 +1632,24 @@ async function main() {
   console.log(`Entrées éligibles (${opts.mode}) : ${filteredUnits.length}`);
   console.log(`Déjà générées : ${filteredUnits.length - pendingUnits.length}`);
   console.log(`À générer dans ce batch : ${toProcess.length} (~${totalChars.toLocaleString('fr-FR')} caractères, format ${format})`);
+  if (toProcess.length > 0) {
+    const voiceCounts = new Map();
+    for (const u of toProcess) {
+      const v = resolveVoiceForTone(u.tone, opts);
+      voiceCounts.set(v, (voiceCounts.get(v) || 0) + 1);
+    }
+    if (voiceCounts.size > 1) {
+      const breakdown = Array.from(voiceCounts.entries())
+        .map(([v, count]) => `${v} (${count})`)
+        .join(', ');
+      console.log(`Répartition par voix (batch) : ${breakdown}`);
+    }
+  }
 
   if (opts.dryRun) {
     console.log('\nAperçu des 3 premières pistes :');
     for (const u of toProcess.slice(0, 3)) {
+      const trackVoice = resolveVoiceForTone(u.tone, opts);
       let preview = '';
       if (opts.engine === 'gemini') {
         preview = buildGeminiText(u.paragraphs, opts).slice(0, 260);
@@ -1554,7 +1661,7 @@ async function main() {
       } else {
         preview = u.paragraphs.map((p) => p.raw).join(' ').slice(0, 260);
       }
-      console.log(`- [${u.id}] ${u.label} (${u.tone})`);
+      console.log(`- [${u.id}] ${u.label} (${u.tone} · ${trackVoice})`);
       console.log(`  ${preview.replace(/\n/g, ' ')}…`);
     }
     return;
@@ -1614,21 +1721,23 @@ async function main() {
   let generatedCount = 0;
   for (let i = 0; i < toProcess.length; i++) {
     const unit = toProcess[i];
+    const trackVoice = resolveVoiceForTone(unit.tone, opts);
+    const trackOpts = { ...opts, voice: trackVoice };
     const outFile = `${unit.id}.${format}`;
     const outPath = path.join(OUT_DIR, outFile);
     const tmpRawPath = path.join(TMP_DIR, `${unit.id}.raw.${opts.engine === 'edge' ? 'mp3' : 'wav'}`);
 
-    console.log(`[${i + 1}/${toProcess.length}] ${unit.id} — ${unit.label}`);
+    console.log(`[${i + 1}/${toProcess.length}] ${unit.id} — ${unit.label} [${trackVoice}]`);
 
     try {
       if (opts.engine === 'gemini' || opts.engine === 'chirp3' || opts.engine === 'gpt4') {
         let wavBuffer;
         if (opts.engine === 'gemini') {
-          wavBuffer = await generateGeminiWav(ttsAi, unit.paragraphs, unit.tone, opts);
+          wavBuffer = await generateGeminiWav(ttsAi, unit.paragraphs, unit.tone, trackOpts);
         } else if (opts.engine === 'chirp3') {
-          wavBuffer = await generateChirp3Wav(chirp3Auth, unit.paragraphs, unit.tone, opts);
+          wavBuffer = await generateChirp3Wav(chirp3Auth, unit.paragraphs, unit.tone, trackOpts);
         } else {
-          wavBuffer = await generateOpenAiWav(openAiKey, unit.paragraphs, unit.tone, opts);
+          wavBuffer = await generateOpenAiWav(openAiKey, unit.paragraphs, unit.tone, trackOpts);
         }
 
         if (format === 'wav' && (!opts.master || !hasFfmpeg)) {
@@ -1649,7 +1758,7 @@ async function main() {
           EDGE_TTS_CMD,
           [
             '--voice',
-            opts.voice,
+            trackVoice,
             '--rate',
             edgeRate,
             '--pitch',
@@ -1675,7 +1784,7 @@ async function main() {
         file: outFile,
         ...(duration !== undefined ? { duration } : {}),
         engine: opts.engine,
-        voice: opts.voice,
+        voice: trackVoice,
       };
       saveManifest(manifest);
       generatedCount++;

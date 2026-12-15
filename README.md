@@ -80,7 +80,10 @@ OPENAI_API_KEY="votre_cle_openai"
 | :--- | :--- | :--- |
 | `--engine=<moteur>` | `gemini` \| `chirp3` \| `gpt4` \| `edge`<br>*(défaut : `gemini`)* | Sélectionne le moteur de synthèse vocale (détails ci-dessous). |
 | `--model=<id>` | Défaut selon moteur :<br>`gemini-3.8-flash-tts` (`gemini`)<br>`gpt-4o-mini-tts` (`gpt4`) | Permet de choisir un modèle spécifique (ex. `gemini-3.8-flash-lite-tts` sur `gemini`, ou `tts-1-hd` / `tts-1` sur `gpt4`). |
-| `--voice=<nom>` | Défaut selon moteur :<br>`Charon` (`gemini`)<br>`fr-FR-Chirp3-HD-Charon` (`chirp3`)<br>`onyx` (`gpt4`)<br>`fr-FR-HenriNeural` (`edge`) | Voix utilisée pour la synthèse. Sur `chirp3`, un nom court comme `--voice=Algenib` est automatiquement complété en `fr-FR-Chirp3-HD-Algenib`. |
+| `--voice=<nom>` | Défaut selon moteur :<br>`Kore` (`gemini`)<br>`fr-FR-Chirp3-HD-Charon` (`chirp3`)<br>`onyx` (`gpt4`)<br>`fr-FR-HenriNeural` (`edge`) | Voix principale (descriptions, introductions, secrets). Sur `chirp3`, un nom court comme `--voice=Algenib` est automatiquement complété en `fr-FR-Chirp3-HD-Algenib`. |
+| `--dream-voice=<nom\|same>` | Défaut `gemini` : `Erinome`<br>*(autres moteurs : identique à `--voice`)* | Voix dédiée aux encadrés *Rêve*, *Cauchemar* et *Rêve et Cauchemar*. Passez `--dream-voice=same` pour réutiliser la voix principale partout. |
+| `--menhir-voice=<nom\|same>` | Défaut `gemini` : `Gacrux`<br>*(autres moteurs : identique à `--voice`)* | Voix dédiée aux encadrés *Menhir*. Passez `--menhir-voice=same` pour réutiliser la voix principale. |
+| `--tone-voice=<ton>:<nom>` | `<ton>` parmi `default`, `reve`, `cauchemar`, `reve_et_cauchemar`, `menhir` | Surcharge fine pour un ton spécifique (option répétable, ex. `--tone-voice=cauchemar:Gacrux`). |
 | `--list-voices` | *(flag)* | Affiche les voix disponibles (les voix marquées `★` sont recommandées pour l’ambiance *dark fantasy*) puis quitte. Avec `--engine=chirp3` et une clé valide, interroge l’API en direct. |
 | `--sample-voices` | *(flag)* | Génère de courts extraits audio comparatifs dans `.tmp/voice-samples/<engine>/` pour comparer les timbres avant un batch complet. |
 | `--voices=<liste>` | `<v1,v2,...>` ou `all` | Cible les voix à générer avec `--sample-voices` (par défaut : uniquement la sélection `★` *dark fantasy* du moteur). |
@@ -95,7 +98,7 @@ OPENAI_API_KEY="votre_cle_openai"
 | `--no-breath` | *(flag)* | Désactive l’insertion automatique des balises `<breath>` sur `gemini-3.8-flash-tts`. |
 | `--mode=<mode>` | `narrative` \| `all`<br>*(défaut : `narrative`)* | `narrative` ne lit que la prose narrative en italique (`901` pistes, ~`379 735` caractères). `all` inclut aussi les titres, choix et textes de règles (`~697 800` caractères). |
 | `--format=<fmt>` | `opus` \| `mp3` \| `wav`<br>*(défaut : `opus` si `ffmpeg` présent, sinon `wav`)* | Format audio final stocké dans `public/journal-assets/audio/`. `.opus` (32 kbps VBR) offre un excellent compromis taille/qualité pour le dépôt Git. |
-| `--master` / `--no-master` | *(défaut : `--master` si `ffmpeg` présent)* | Active ou désactive le mastering *dark fantasy* via `ffmpeg` (passe-haut `75 Hz`, chaleur `+2,5 dB` à `190 Hz`, atténuation `-1,5 dB` à `3,2 kHz`, compression douce et normalisation `loudnorm -16 LUFS`). |
+| `--master` / `--no-master` | *(défaut : désactivé)* | Active éventuellement un filtrage audio `ffmpeg` (passe-haut `75 Hz`, EQ, compression et `loudnorm`). Désactivé par défaut afin de préserver le timbre naturel des voix. |
 | `--only=<filtre>` | `101`, `101:intro`, `101:sec:1`, `secret:1`, `secrets`, `boxes` | Filtre les pistes à traiter sur un lieu précis, une entrée, un secret ou une catégorie. |
 | `--limit=<N>` | Nombre entier *(défaut : illimité)* | Plafonne le nombre de nouveaux fichiers générés lors d’une exécution (pratique pour avancer par petits batchs). |
 | `--delay=<ms>` | Nombre en ms *(défaut : `1500`)* | Pause entre deux appels API successifs afin d’éviter de saturer les limites par minute (RPM). |
@@ -121,16 +124,16 @@ Le script extrait les paragraphes depuis `src/data/journalData.js` puis les form
   - `text` : texte brut pur sans aucune balise de pause.
 - **Profils par défaut selon le type d’encadré** *(actifs quand `--rate` / `--pitch` ne sont pas forcés)* :
 
-| Ton (`tone`) | Contexte dans le journal | `chirp3` (`speakingRate`) | `edge` (`--rate` / `--pitch`) | `gemini` / `gpt4` |
-| :--- | :--- | :--- | :--- | :--- |
-| `default` | Intros, sections, secrets | `0.96×` | `-6%` / `-3Hz` | Style épique grave & solennel |
-| `reve` | Encadrés *RÊVE* | `0.90×` | `-12%` / `-2Hz` | Murmure onirique, rythme suspendu |
-| `cauchemar` | Encadrés *CAUCHEMAR* | `0.93×` | `-10%` / `-7Hz` | Voix sombre, rauque et oppressante |
-| `reve_et_cauchemar` | Encadrés mixtes | `0.91×` | `-11%` / `-5Hz` | Voix troublée et inquiétante |
-| `menhir` | Encadrés *MENHIR* | `0.90×` | `-12%` / `-6Hz` | Voix profonde, rite ancestral |
+| Ton (`tone`) | Contexte dans le journal | Voix défaut (`gemini`) | `chirp3` (`speakingRate`) | `edge` (`--rate` / `--pitch`) | `gemini` / `gpt4` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `default` | Intros, sections, secrets | `Kore` | `0.96×` | `-6%` / `-3Hz` | Voix féminine posée, sobre et mélancolique |
+| `reve` | Encadrés *RÊVE* | `Erinome` | `0.90×` | `-12%` / `-2Hz` | Voix féminine douce, éthérée et onirique |
+| `cauchemar` | Encadrés *CAUCHEMAR* | `Erinome` | `0.93×` | `-10%` / `-7Hz` | Voix féminine sombre et tendue, contenue |
+| `reve_et_cauchemar` | Encadrés mixtes | `Erinome` | `0.91×` | `-11%` / `-5Hz` | Voix féminine éthérée et troublée |
+| `menhir` | Encadrés *MENHIR* | `Gacrux` | `0.90×` | `-12%` / `-6Hz` | Voix féminine mûre, posée et recueillie |
 
 - **Particularité OpenAI (`gpt4`)** : `gpt-4o-mini-tts` ignore le paramètre JSON `speed` — si vous passez `--rate`, le script traduit l’indication de rythme directement dans `instructions` (et n’utilise le champ `speed` que sur les anciens modèles `tts-1` / `tts-1-hd`).
-- **Astuce avant un batch** : combinez `--dry-run` pour inspecter exactement les payloads générés (`[rate=...]`, `[pause]`, `<speak>...`, `<breath>`) et `--sample-voices` pour écouter vos réglages dans `.tmp/voice-samples/`.
+- **Astuce avant un batch** : combinez `--dry-run` pour inspecter exactement les payloads générés (`[rate=...]`, `[pause]`, `<speak>...`, `<breath>`, voix assignée par ton) et `--sample-voices` pour écouter vos réglages dans `.tmp/voice-samples/`.
 
 ### Gestion des quotas et reprises
 
@@ -145,20 +148,21 @@ Le script extrait les paragraphes depuis `src/data/journalData.js` puis les form
 npm run generate:narration -- --list-voices
 npm run generate:narration -- --list-voices --engine=chirp3
 
-# 2. Comparer les voix et régler débit / pauses sur de courts extraits (.tmp/voice-samples/)
-npm run generate:narration -- --engine=chirp3 --sample-voices --voices=Charon,Algenib,Orus --rate=0.92 --pause=long
-npm run generate:narration -- --engine=chirp3 --sample-voices --voices=Charon --chirp-input=ssml --pause=500 --ellipsis-pause=300
-npm run generate:narration -- --engine=gpt4 --sample-voices --voices=onyx,ash,ballad --style-append="Insiste davantage sur les silences."
+# 2. Générer avec les voix Gemini par défaut (Kore descriptions, Erinome rêves/cauchemars, Gacrux menhirs)
+npm run generate:narration -- --delay=6500 --limit=95
 
-# 3. Inspecter exactement les payloads générés sans appeler d'API (--dry-run)
-npm run generate:narration -- --engine=chirp3 --voice=Charon --rate=0.92 --dry-run
-npm run generate:narration -- --engine=chirp3 --chirp-input=ssml --pause=600 --only=secret:405 --dry-run
+# 3. Personnaliser les voix par rôle ou par ton
+npm run generate:narration -- --voice=Kore --dream-voice=Erinome --tone-voice=cauchemar:Gacrux --delay=6500
+npm run generate:narration -- --voice=Kore --dream-voice=same --delay=6500
 
-# 4. Tester sur un seul lieu puis lancer un batch de 50 pistes
-npm run generate:narration -- --engine=chirp3 --voice=Charon --rate=0.93 --only=101
-npm run generate:narration -- --engine=chirp3 --voice=Charon --rate=0.93 --limit=50
+# 4. Inspecter exactement les payloads et la répartition des voix (--dry-run)
+npm run generate:narration -- --dry-run
+npm run generate:narration -- --only=boxes --dry-run
 
-# 5. Resynchroniser manifest.json après ajout ou suppression manuelle de fichiers audio
+# 5. Comparer des voix sur de courts extraits (.tmp/voice-samples/)
+npm run generate:narration -- --sample-voices --voices=Kore,Erinome,Gacrux,Vindemiatrix --delay=6500
+
+# 6. Resynchroniser manifest.json après ajout ou suppression manuelle de fichiers audio
 npm run generate:narration -- --sync-manifest
 ```
 
