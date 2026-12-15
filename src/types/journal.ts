@@ -138,4 +138,6 @@ export interface CompanionSaveState {
   customStatuses: StatusDefinition[];
   notes: PlayerNote[];
   discoveredLocations: string[];
+  narrationAutoPlay: boolean;
+  narrationSpeed: number;
 }

@@ -13,6 +13,8 @@ const DEFAULT_STATE: CompanionSaveState = {
   customStatuses: [],
   notes: [],
   discoveredLocations: [],
+  narrationAutoPlay: true,
+  narrationSpeed: 1,
 };
 
 function migrateCheckedStatuses(
@@ -80,6 +82,8 @@ function loadInitialState(): CompanionSaveState {
       discoveredLocations: Array.isArray(parsed.discoveredLocations)
         ? parsed.discoveredLocations
         : [],
+      narrationAutoPlay: Boolean(parsed.narrationAutoPlay ?? true),
+      narrationSpeed: Number(parsed.narrationSpeed) || 1,
     };
   } catch {
     return DEFAULT_STATE;
@@ -273,11 +277,27 @@ export function useCompanionState() {
         discoveredLocations: Array.isArray(parsed.discoveredLocations)
           ? parsed.discoveredLocations
           : [],
+        narrationAutoPlay: Boolean(parsed.narrationAutoPlay ?? true),
+        narrationSpeed: Number(parsed.narrationSpeed) || 1,
       });
       return true;
     } catch {
       return false;
     }
+  }, []);
+
+  const setNarrationAutoPlay = useCallback((enabled: boolean) => {
+    setState((prev) => ({
+      ...prev,
+      narrationAutoPlay: enabled,
+    }));
+  }, []);
+
+  const setNarrationSpeed = useCallback((speed: number) => {
+    setState((prev) => ({
+      ...prev,
+      narrationSpeed: speed,
+    }));
   }, []);
 
   return {
@@ -293,5 +313,7 @@ export function useCompanionState() {
     deleteNote,
     resetCampaign,
     importSave,
+    setNarrationAutoPlay,
+    setNarrationSpeed,
   };
 }

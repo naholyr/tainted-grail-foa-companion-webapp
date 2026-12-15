@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Pause, Play, Volume2 } from 'lucide-react';
+import { MessageCircleIcon, MessageCircleOff, Pause, Play, Volume2 } from 'lucide-react';
 import type { NarrationTrackEntry } from '../hooks/useNarrationManifest';
 import { trackEvent } from '../utils/analytics';
 import { assetUrl } from '../utils/assetUrl';
+import { useCompanionState } from '../hooks/useCompanionState';
 
 const NARRATION_CLAIM_EVENT = 'tg-narration-claim';
 export const NARRATION_DUCK_EVENT = 'tg-narration-duck';
@@ -35,19 +36,29 @@ interface NarrationPlayerProps {
   label?: string;
 }
 
-const SPEED_STEPS = [1, 1.15, 1.3] as const;
+const SPEED_STEPS = [1, 1.15, 1.3, 1.5, 2] as const;
 
 export function NarrationPlayer({ trackId, track, label = 'Narration' }: NarrationPlayerProps) {
   const instanceId = useId();
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const playPauseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const {
+    state: { narrationAutoPlay: autoPlay, narrationSpeed: speed },
+    setNarrationAutoPlay: setAutoPlay,
+    setNarrationSpeed: setSpeed,
+  } = useCompanionState()
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(track?.duration ?? 0);
-  const [speedIdx, setSpeedIdx] = useState(0);
   const [loadError, setLoadError] = useState(false);
 
-  const playbackRate = SPEED_STEPS[speedIdx];
+  const handleCycleSpeed = useCallback(() => {
+    const speedIdx = SPEED_STEPS.findIndex((step) => speed <= step);
+    const nextSpeedIdx = (speedIdx + 1) % SPEED_STEPS.length;
+    const nextSpeed = SPEED_STEPS[nextSpeedIdx];
+    setSpeed(nextSpeed);
+  }, [speed, setSpeed]);
 
   const stopPlayback = useCallback(() => {
     const audio = audioRef.current;
@@ -57,6 +68,38 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
     setIsPlaying(false);
     notifyDuck(instanceId, false);
   }, [instanceId]);
+
+  const handlePlayPause = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying) {
+      stopPlayback();
+      return;
+    }
+
+    window.dispatchEvent(new CustomEvent(NARRATION_CLAIM_EVENT, { detail: { id: instanceId } }));
+    audio.playbackRate = speed;
+    audio
+      .play()
+      .then(() => {
+        setIsPlaying(true);
+        notifyDuck(instanceId, true);
+        trackEvent('narration-play', { trackId });
+      })
+      .catch(() => {
+        setIsPlaying(false);
+        notifyDuck(instanceId, false);
+        setLoadError(true);
+      });
+  };
+
+  const handleToggleAutoPlay = useCallback(() => {
+    setAutoPlay(!autoPlay);
+    if (!autoPlay && !isPlaying) {
+      handlePlayPause()
+    }
+  }, [autoPlay, setAutoPlay, isPlaying, setIsPlaying])
 
   useEffect(() => {
     setIsPlaying(false);
@@ -82,50 +125,21 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
 
   useEffect(() => {
     if (audioRef.current) {
-      audioRef.current.playbackRate = playbackRate;
+      audioRef.current.playbackRate = speed;
     }
-  }, [playbackRate]);
-
+  }, [speed]);
+  
   if (!track || loadError) {
     return null;
   }
 
   const audioSrc = assetUrl(`journal-assets/audio/${track.file}`);
 
-  const handleToggle = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (isPlaying) {
-      stopPlayback();
-      return;
-    }
-
-    window.dispatchEvent(new CustomEvent(NARRATION_CLAIM_EVENT, { detail: { id: instanceId } }));
-    audio.playbackRate = playbackRate;
-    audio
-      .play()
-      .then(() => {
-        setIsPlaying(true);
-        notifyDuck(instanceId, true);
-        trackEvent('narration-play', { trackId });
-      })
-      .catch(() => {
-        setIsPlaying(false);
-        notifyDuck(instanceId, false);
-        setLoadError(true);
-      });
-  };
-
   const handleSeek = (nextTime: number) => {
     const audio = audioRef.current;
     if (!audio) return;
     audio.currentTime = nextTime;
     setCurrentTime(nextTime);
-  };
-
-  const handleCycleSpeed = () => {
-    setSpeedIdx((prev) => (prev + 1) % SPEED_STEPS.length);
   };
 
   const effectiveDuration = duration > 0 ? duration : 0;
@@ -136,6 +150,11 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
         ref={audioRef}
         src={audioSrc}
         preload="metadata"
+        onCanPlay={() => {
+          if (autoPlay && !isPlaying) {
+            playPauseBtnRef.current?.click()
+          }
+        }}
         onLoadedMetadata={(e) => {
           const d = e.currentTarget.duration;
           if (Number.isFinite(d) && d > 0) setDuration(d);
@@ -159,7 +178,8 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
 
       <button
         type="button"
-        onClick={handleToggle}
+        ref={playPauseBtnRef}
+        onClick={handlePlayPause}
         aria-label={isPlaying ? `Mettre en pause — ${label}` : `Écouter — ${label}`}
         className={`w-8 h-8 rounded-md flex items-center justify-center transition-colors shrink-0 cursor-pointer ${
           isPlaying
@@ -198,10 +218,20 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
         type="button"
         onClick={handleCycleSpeed}
         title="Vitesse de lecture"
-        aria-label={`Vitesse de lecture ${playbackRate}x`}
+        aria-label={`Vitesse de lecture ${speed}x`}
         className="px-2 py-1 rounded border border-white/12 bg-[#1a1d24] text-[11px] font-mono-num text-[#d7d0c4] hover:border-[#d4a359]/60 hover:text-[#ede7dc] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
       >
-        {playbackRate}×
+        {speed}×
+      </button>
+  
+      <button
+        type="button"
+        onClick={handleToggleAutoPlay}
+        title="Lecture auto"
+        aria-label={`Lecture auto: ${autoPlay ? 'activée' : 'désactivée'}`}
+        className="px-2 py-1 rounded border border-white/12 bg-[#1a1d24] text-[11px] font-mono-num text-[#d7d0c4] hover:border-[#d4a359]/60 hover:text-[#ede7dc] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+      >
+        {autoPlay ? <MessageCircleIcon size={17} /> : <MessageCircleOff size={17} />}
       </button>
     </div>
   );
