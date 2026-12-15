@@ -468,9 +468,86 @@ function runsToPlainSegments(runs, expandAbbrevs) {
   return segments;
 }
 
-function isNarrativeParagraph(block) {
-  if (block.type !== 'paragraph' || !block.runs?.length) return false;
-  return block.runs.every((r) => r.t === 'icon' || r.italic);
+const NON_NARRATIVE_RULE_RE =
+  /\b(?:Gagnez|Perdez|Allez|Défaussez|Piochez|Lancez|Résolvez|Choisissez|Retirez|Attachez|Placez|Mélangez|Fin de l’exploration|lisez ce qui suit|Si vous|Chaque (?:membre|personnage)|FÉLICITATIONS|IMPORTANT|Astuce|Nouvelle tâche|Requiert)\b|\d/;
+
+function isProseItalicRun(run) {
+  return run?.t === 'text' && Boolean(run.italic) && !run.bold;
+}
+
+function repairItalicRuns(runs) {
+  const out = runs.map((r) => ({ ...r }));
+  for (let i = 0; i < out.length; i++) {
+    const r = out[i];
+    if (r.t !== 'text' || r.italic || r.bold) continue;
+    const trimmed = r.v.trim();
+    if (!trimmed) continue;
+
+    const prev = out[i - 1];
+    const next = out[i + 1];
+    const prevOk = !prev || isProseItalicRun(prev);
+    const nextOk = !next || isProseItalicRun(next);
+    const prevIsItalic = isProseItalicRun(prev);
+    const nextIsItalic = isProseItalicRun(next);
+
+    const isTinyPunctOrFrag =
+      (/^[.,;:!?…«»"'()—–-]+$/.test(trimmed) || (trimmed.length <= 3 && !/\d/.test(trimmed))) &&
+      prevOk &&
+      nextOk &&
+      (prevIsItalic || nextIsItalic);
+    const isBrokenWordFrag =
+      /^(?:avez|vous avez)$/i.test(trimmed) &&
+      prevOk &&
+      nextOk &&
+      (prevIsItalic || nextIsItalic);
+    const isSandwichedWord =
+      prevIsItalic && nextIsItalic && trimmed.length <= 24 && !NON_NARRATIVE_RULE_RE.test(r.v);
+
+    if (isTinyPunctOrFrag || isBrokenWordFrag || isSandwichedWord) {
+      r.italic = true;
+    }
+  }
+  return out;
+}
+
+function extractNarrativeRuns(block) {
+  if (block.type !== 'paragraph' || !block.runs?.length) return null;
+  const repaired = repairItalicRuns(block.runs);
+  const hasNonProse = repaired.some(
+    (r) => r.t === 'text' && r.v.trim().length > 0 && !isProseItalicRun(r)
+  );
+  if (!hasNonProse) return repaired;
+
+  const italicSegs = [];
+  let cur = [];
+  for (const r of repaired) {
+    if (isProseItalicRun(r)) {
+      cur.push(r);
+    } else if (r.t === 'icon' && cur.length > 0) {
+      cur.push(r);
+    } else if (cur.length > 0) {
+      italicSegs.push(cur);
+      cur = [];
+    }
+  }
+  if (cur.length > 0) italicSegs.push(cur);
+
+  const kept = [];
+  for (const seg of italicSegs) {
+    const txt = seg
+      .filter((r) => r.t === 'text')
+      .map((r) => r.v)
+      .join('')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!txt || txt.length < 25) continue;
+    if (/^(?:Le Dernier Chevalier|L’Âge des Légendes|La Chute d’Avalon)\b/i.test(txt) && txt.length < 60) {
+      continue;
+    }
+    if (kept.length > 0) kept.push({ t: 'text', v: ' ' });
+    kept.push(...seg);
+  }
+  return kept.length > 0 ? kept : null;
 }
 
 function extractParagraphs(blocks, mode) {
@@ -479,9 +556,22 @@ function extractParagraphs(blocks, mode) {
 
   for (const b of blocks || []) {
     if (b.type === 'paragraph') {
-      if (mode === 'narrative' && !isNarrativeParagraph(b)) continue;
-      const segs = runsToPlainSegments(b.runs, expandAbbrevs);
-      const raw = segs.map((s) => s.text).join('').replace(/\s+/g, ' ').trim();
+      let runs = b.runs;
+      let extractedMixed = false;
+      if (mode === 'narrative') {
+        const narrRuns = extractNarrativeRuns(b);
+        if (!narrRuns) continue;
+        extractedMixed = narrRuns.length < (b.runs?.length || 0);
+        runs = narrRuns;
+      }
+      const segs = runsToPlainSegments(runs, expandAbbrevs);
+      let raw = segs.map((s) => s.text).join('').replace(/\s+/g, ' ').trim();
+      if (extractedMixed) {
+        raw = raw.replace(/^[–—-]\s+/, '');
+        if (/^[a-zàâäéèêëîïôöùûüçœ]/.test(raw)) {
+          raw = raw[0].toUpperCase() + raw.slice(1);
+        }
+      }
       if (raw) paragraphs.push({ segs, raw });
     } else if (mode === 'all' && b.type === 'subheading') {
       if (b.text?.trim()) {
