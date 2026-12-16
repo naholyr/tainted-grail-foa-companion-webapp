@@ -4,6 +4,7 @@ import type { NarrationTrackEntry } from '../hooks/useNarrationManifest';
 import { trackEvent } from '../utils/analytics';
 import { assetUrl } from '../utils/assetUrl';
 import { useCompanionState } from '../hooks/useCompanionState';
+import { getSharedYTPlayer } from '../utils/ytapi';
 
 const NARRATION_CLAIM_EVENT = 'tg-narration-claim';
 export const NARRATION_DUCK_EVENT = 'tg-narration-duck';
@@ -59,6 +60,24 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
     const nextSpeed = SPEED_STEPS[nextSpeedIdx];
     setSpeed(nextSpeed);
   }, [speed, setSpeed]);
+
+  // Lower ambient volume during audio narration
+  const [originalAmbientVolume, setOriginalAmbientVolume] = useState<number | null>(null)
+  useEffect(() => {
+    // Reset ambient volume when changing trackId to follow changes from user
+    // TODO this is not ideally set and we should better follow user interactions
+    setOriginalAmbientVolume(null)
+  }, [trackId])
+  useEffect(() => {
+    const ytPlayer = getSharedYTPlayer()
+    if (!ytPlayer) return;
+    setOriginalAmbientVolume(prev => prev === null ? ytPlayer.getVolume() : prev);
+    if (isPlaying) {
+      ytPlayer.setVolume(Math.max(ytPlayer.getVolume(), 25));
+    } else {
+      ytPlayer.setVolume(Math.min(originalAmbientVolume, 100));
+    }
+  }, [isPlaying]);
 
   const stopPlayback = useCallback(() => {
     const audio = audioRef.current;
