@@ -1,5 +1,3 @@
-import { use } from "react";
-
 export interface YTPlayerInstance {
   playVideo: () => void;
   pauseVideo: () => void;
@@ -9,12 +7,12 @@ export interface YTPlayerInstance {
   cueVideoById: (videoId: string) => void;
   loadPlaylist: (opts: {
     list: string;
-    listType: "playlist";
+    listType: 'playlist';
     index?: number;
   }) => void;
   cuePlaylist: (opts: {
     list: string;
-    listType: "playlist";
+    listType: 'playlist';
     index?: number;
   }) => void;
   setShuffle: (shufflePlaylist: boolean) => void;
@@ -42,7 +40,7 @@ export interface YTNamespace {
         onStateChange?: (e: { data: number }) => void;
         onError?: (e: { data: number }) => void;
       };
-    },
+    }
   ) => YTPlayerInstance;
   PlayerState: {
     UNSTARTED: number;
@@ -77,36 +75,23 @@ export function loadYouTubeIframeApi(): Promise<YTNamespace> {
         resolve(window.YT);
       } else {
         ytApiPromise = null;
-        reject(new Error("YouTube IFrame API indisponible."));
+        reject(new Error('YouTube IFrame API indisponible.'));
       }
     };
 
-    const existing = document.getElementById("yt-iframe-api-script");
+    const existing = document.getElementById('yt-iframe-api-script');
     if (!existing) {
-      const script = document.createElement("script");
-      script.id = "yt-iframe-api-script";
-      script.src = "https://www.youtube.com/iframe_api";
+      const script = document.createElement('script');
+      script.id = 'yt-iframe-api-script';
+      script.src = 'https://www.youtube.com/iframe_api';
       script.async = true;
       script.onerror = () => {
         ytApiPromise = null;
-        reject(new Error("Impossible de charger YouTube."));
+        reject(new Error('Impossible de charger YouTube.'));
       };
       document.head.appendChild(script);
     }
   });
 
   return ytApiPromise;
-}
-
-let sharedPlayer: YTPlayerInstance | null = null;
-
-export function getSharedYTPlayer() {
-  return sharedPlayer;
-}
-
-export function initSharedYTPlayer(instance: YTPlayerInstance) {
-  if (sharedPlayer) {
-    throw new Error("You cannot set YTPlayer instance twice");
-  }
-  sharedPlayer = instance;
 }

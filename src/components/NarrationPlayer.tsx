@@ -1,27 +1,10 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { MessageCircleIcon, MessageCircleOff, Pause, Play, Volume2 } from 'lucide-react';
+import { useAudioContext } from '../contexts/AudioContext';
+import { useCompanionState } from '../hooks/useCompanionState';
 import type { NarrationTrackEntry } from '../hooks/useNarrationManifest';
 import { trackEvent } from '../utils/analytics';
 import { assetUrl } from '../utils/assetUrl';
-import { useCompanionState } from '../hooks/useCompanionState';
-import { getSharedYTPlayer } from '../utils/ytapi';
-
-const NARRATION_CLAIM_EVENT = 'tg-narration-claim';
-export const NARRATION_DUCK_EVENT = 'tg-narration-duck';
-
-const activePlayers = new Set<string>();
-
-function notifyDuck(playerId: string, active: boolean) {
-  if (typeof window === 'undefined') return;
-  if (active) activePlayers.add(playerId);
-  else activePlayers.delete(playerId);
-
-  window.dispatchEvent(
-    new CustomEvent(NARRATION_DUCK_EVENT, {
-      detail: { active: activePlayers.size > 0 },
-    })
-  );
-}
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -43,16 +26,29 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
   const instanceId = useId();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playPauseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const autoPlayBtnRef = useRef<HTMLButtonElement | null>(null);
+  const playAttemptRef = useRef(0);
+
   const {
     state: { narrationAutoPlay: autoPlay, narrationSpeed: speed },
     setNarrationAutoPlay: setAutoPlay,
     setNarrationSpeed: setSpeed,
-  } = useCompanionState()
+  } = useCompanionState();
+  const { activeNarrationId, claimNarration, releaseNarration } = useAudioContext();
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(track?.duration ?? 0);
-  const [loadError, setLoadError] = useState(false);
+  const [errorTrackId, setErrorTrackId] = useState<string | null>(null);
+  const [waitingForGesture, setWaitingForGesture] = useState(false);
+
+  const speedRef = useRef(speed);
+  speedRef.current = speed;
+  const autoPlayRef = useRef(autoPlay);
+  autoPlayRef.current = autoPlay;
+
+  const loadError = errorTrackId === trackId;
+  const audioSrc = track ? assetUrl(`journal-assets/audio/${track.file}`) : undefined;
 
   const handleCycleSpeed = useCallback(() => {
     const speedIdx = SPEED_STEPS.findIndex((step) => speed <= step);
@@ -61,102 +57,132 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
     setSpeed(nextSpeed);
   }, [speed, setSpeed]);
 
-  // Lower ambient volume during audio narration
-  const [originalAmbientVolume, setOriginalAmbientVolume] = useState<number | null>(null)
-  useEffect(() => {
-    // Reset ambient volume when changing trackId to follow changes from user
-    // TODO this is not ideally set and we should better follow user interactions
-    setOriginalAmbientVolume(null)
-  }, [trackId])
-  useEffect(() => {
-    const ytPlayer = getSharedYTPlayer()
-    if (!ytPlayer) return;
-    setOriginalAmbientVolume(prev => prev === null ? ytPlayer.getVolume() : prev);
-    if (isPlaying) {
-      ytPlayer.setVolume(Math.max(ytPlayer.getVolume(), 25));
-    } else {
-      ytPlayer.setVolume(Math.min(originalAmbientVolume, 100));
-    }
-  }, [isPlaying]);
-
   const stopPlayback = useCallback(() => {
+    playAttemptRef.current += 1;
+    setWaitingForGesture(false);
     const audio = audioRef.current;
-    if (audio) {
+    if (audio && !audio.paused) {
       audio.pause();
     }
     setIsPlaying(false);
-    notifyDuck(instanceId, false);
-  }, [instanceId]);
+    releaseNarration(instanceId);
+  }, [instanceId, releaseNarration]);
 
-  const handlePlayPause = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  const startPlayback = useCallback(
+    (auto = false) => {
+      const audio = audioRef.current;
+      if (!audio) return;
 
+      const attemptId = ++playAttemptRef.current;
+      setWaitingForGesture(false);
+      claimNarration(instanceId);
+      audio.playbackRate = speedRef.current;
+
+      audio
+        .play()
+        .then(() => {
+          if (playAttemptRef.current !== attemptId) {
+            if (!audio.paused) audio.pause();
+            return;
+          }
+          trackEvent('narration-play', { trackId, ...(auto ? { auto: true } : {}) });
+        })
+        .catch((err) => {
+          if (playAttemptRef.current !== attemptId) return;
+          if (err?.name === 'AbortError') return;
+          releaseNarration(instanceId);
+          setIsPlaying(false);
+          if (err?.name === 'NotAllowedError') {
+            setWaitingForGesture(true);
+          } else {
+            setErrorTrackId(trackId);
+          }
+        });
+    },
+    [instanceId, trackId, claimNarration, releaseNarration]
+  );
+
+  const handlePlayPause = useCallback(() => {
+    if (!audioRef.current) return;
     if (isPlaying) {
       stopPlayback();
-      return;
+    } else {
+      startPlayback(false);
     }
-
-    window.dispatchEvent(new CustomEvent(NARRATION_CLAIM_EVENT, { detail: { id: instanceId } }));
-    audio.playbackRate = speed;
-    audio
-      .play()
-      .then(() => {
-        setIsPlaying(true);
-        notifyDuck(instanceId, true);
-        trackEvent('narration-play', { trackId });
-      })
-      .catch((err) => {
-        setIsPlaying(false);
-        if (err.name === 'NotAllowedError') {
-          // Happens when trying to play while user has not interacted yet
-          // Defer to first click anywhere
-          document.addEventListener('click', () => {
-            if (!isPlaying) {
-              handlePlayPause();
-            }
-          }, { once: true })
-        } else {
-          notifyDuck(instanceId, false);
-          setLoadError(true);
-        }
-      });
-  };
-
-  const startAutoPlay = () => {
-    if (!isPlaying) {
-      handlePlayPause();
-    }
-  }
+  }, [isPlaying, stopPlayback, startPlayback]);
 
   const handleToggleAutoPlay = useCallback(() => {
-    setAutoPlay(!autoPlay);
-    if (!autoPlay && !isPlaying) {
-      handlePlayPause()
+    const nextAutoPlay = !autoPlay;
+    setAutoPlay(nextAutoPlay);
+    if (!nextAutoPlay) {
+      setWaitingForGesture(false);
+    } else if (!isPlaying) {
+      startPlayback(true);
     }
-  }, [autoPlay, setAutoPlay, isPlaying, setIsPlaying])
+  }, [autoPlay, setAutoPlay, isPlaying, startPlayback]);
 
+  // Reset and optionally auto-play when track changes or unmounts
   useEffect(() => {
+    const audio = audioRef.current;
     setIsPlaying(false);
     setCurrentTime(0);
     setDuration(track?.duration ?? 0);
-    setLoadError(false);
-    notifyDuck(instanceId, false);
-  }, [trackId, track?.duration, instanceId]);
+    setWaitingForGesture(false);
 
-  useEffect(() => {
-    const onClaim = (e: Event) => {
-      const detail = (e as CustomEvent<{ id: string }>).detail;
-      if (detail?.id && detail.id !== instanceId && isPlaying) {
-        stopPlayback();
-      }
-    };
-    window.addEventListener(NARRATION_CLAIM_EVENT, onClaim);
+    if (!track || loadError || !audio) {
+      releaseNarration(instanceId);
+      return;
+    }
+
+    audio.playbackRate = speedRef.current;
+
+    if (autoPlayRef.current) {
+      startPlayback(true);
+    } else {
+      releaseNarration(instanceId);
+    }
+
     return () => {
-      window.removeEventListener(NARRATION_CLAIM_EVENT, onClaim);
-      notifyDuck(instanceId, false);
+      playAttemptRef.current += 1;
+      if (!audio.paused) {
+        audio.pause();
+      }
+      releaseNarration(instanceId);
     };
-  }, [instanceId, isPlaying, stopPlayback]);
+  }, [trackId, track?.file, loadError, instanceId, startPlayback, releaseNarration]);
+
+  // Pause this player if another NarrationPlayer claims active playback
+  useEffect(() => {
+    if (activeNarrationId !== instanceId) {
+      const audio = audioRef.current;
+      if (audio && !audio.paused) {
+        playAttemptRef.current += 1;
+        audio.pause();
+      }
+      setIsPlaying(false);
+      setWaitingForGesture(false);
+    }
+  }, [activeNarrationId, instanceId]);
+
+  // If browser blocked initial autoplay before first gesture, start on next page click
+  useEffect(() => {
+    if (!waitingForGesture || !autoPlay) return;
+    const onFirstGesture = (e: Event) => {
+      const target = e.target as Node | null;
+      if (
+        playPauseBtnRef.current?.contains(target) ||
+        autoPlayBtnRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setWaitingForGesture(false);
+      startPlayback(true);
+    };
+    document.addEventListener('click', onFirstGesture, { once: true });
+    return () => {
+      document.removeEventListener('click', onFirstGesture);
+    };
+  }, [waitingForGesture, autoPlay, startPlayback]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -167,8 +193,6 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
   if (!track || loadError) {
     return null;
   }
-
-  const audioSrc = assetUrl(`journal-assets/audio/${track.file}`);
 
   const handleSeek = (nextTime: number) => {
     const audio = audioRef.current;
@@ -182,32 +206,36 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
   return (
     <div className="rounded-md border border-white/12 bg-[#14161b] px-3 py-2 flex items-center gap-3">
       <audio
+        key={trackId}
         ref={audioRef}
         src={audioSrc}
         preload="metadata"
-        onCanPlay={() => {
-          if (autoPlay) {
-            startAutoPlay()
-          }
-        }}
         onLoadedMetadata={(e) => {
           const d = e.currentTarget.duration;
           if (Number.isFinite(d) && d > 0) setDuration(d);
         }}
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+        onPlay={() => {
+          setIsPlaying(true);
+          setWaitingForGesture(false);
+          claimNarration(instanceId);
+        }}
         onEnded={() => {
+          playAttemptRef.current += 1;
           setIsPlaying(false);
           setCurrentTime(0);
-          notifyDuck(instanceId, false);
+          releaseNarration(instanceId);
         }}
         onPause={() => {
           setIsPlaying(false);
-          notifyDuck(instanceId, false);
+          releaseNarration(instanceId);
         }}
         onError={() => {
+          playAttemptRef.current += 1;
           setIsPlaying(false);
-          notifyDuck(instanceId, false);
-          setLoadError(true);
+          setWaitingForGesture(false);
+          releaseNarration(instanceId);
+          setErrorTrackId(trackId);
         }}
       />
 
@@ -258,13 +286,19 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
       >
         {speed}×
       </button>
-  
+
       <button
         type="button"
+        ref={autoPlayBtnRef}
         onClick={handleToggleAutoPlay}
-        title="Lecture auto"
+        aria-pressed={autoPlay}
+        title={autoPlay ? 'Lecture automatique activée' : 'Lecture automatique désactivée'}
         aria-label={`Lecture auto: ${autoPlay ? 'activée' : 'désactivée'}`}
-        className="px-2 py-1 rounded border border-white/12 bg-[#1a1d24] text-[11px] font-mono-num text-[#d7d0c4] hover:border-[#d4a359]/60 hover:text-[#ede7dc] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        className={`px-2 py-1 rounded border text-[11px] font-mono-num transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+          autoPlay
+            ? 'border-[#d4a359]/50 bg-[#d4a359]/12 text-[#e2b874] hover:bg-[#d4a359]/20'
+            : 'border-white/12 bg-[#1a1d24] text-[#8d857b] hover:border-white/25 hover:text-[#d7d0c4]'
+        }`}
       >
         {autoPlay ? <MessageCircleIcon size={17} /> : <MessageCircleOff size={17} />}
       </button>

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, ListMusic, Pause, Play, RotateCcw, Shuffle, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
 import { AMBIENT_PRESETS, type AmbientPreset, type AmbientTrack } from '../data/ambientPlaylist';
+import { useAudioContext } from '../contexts/AudioContext';
 import { trackEvent } from '../utils/analytics';
-import { NARRATION_DUCK_EVENT } from './NarrationPlayer';
-import { initSharedYTPlayer, loadYouTubeIframeApi, YTPlayerInstance } from '../utils/ytapi';
+import { loadYouTubeIframeApi, YTPlayerInstance } from '../utils/ytapi';
 
 const AUDIO_PREFS_KEY = 'tainted-grail-audio-v1';
 
@@ -148,8 +148,12 @@ export function AmbientAudioBar({
   );
   const [queuePos, setQueuePos] = useState(0);
 
+  const { isNarrationPlaying } = useAudioContext();
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
+  const [playerReady, setPlayerReady] = useState(false);
+  const [duckOverrideVolume, setDuckOverrideVolume] = useState<number | null>(null);
   const [uncontrolledDrawerOpen, setUncontrolledDrawerOpen] = useState(false);
   const isControlledDrawer = controlledDrawerOpen !== undefined;
   const drawerOpen = isControlledDrawer ? controlledDrawerOpen : uncontrolledDrawerOpen;
@@ -184,7 +188,15 @@ export function AmbientAudioBar({
   const playerReadyRef = useRef(false);
   const pendingPlayRef = useRef(false);
   const consecutiveErrorsRef = useRef(0);
-  const duckedRef = useRef(false);
+
+  const isDucked = isNarrationPlaying && !muted && volume > 0;
+  const duckedVolume = volume > 0 ? Math.max(1, Math.round(volume * 0.2)) : 0;
+  const effectiveVolume =
+    muted || volume === 0
+      ? 0
+      : isNarrationPlaying
+        ? (duckOverrideVolume ?? duckedVolume)
+        : volume;
 
   // Refs synced for event callbacks inside YT.Player
   const stateRef = useRef({
@@ -194,12 +206,28 @@ export function AmbientAudioBar({
     queuePos,
     customSource,
     volume,
+    effectiveVolume,
     muted,
   });
-  stateRef.current = { shuffle, tracks: activeTracks, queue, queuePos, customSource, volume, muted };
+  stateRef.current = {
+    shuffle,
+    tracks: activeTracks,
+    queue,
+    queuePos,
+    customSource,
+    volume,
+    effectiveVolume,
+    muted,
+  };
 
   const currentTrackIndex = queue[queuePos] ?? 0;
   const currentTrack = activeTracks[currentTrackIndex] ?? activeTracks[0];
+
+  useEffect(() => {
+    if (!isNarrationPlaying || muted) {
+      setDuckOverrideVolume(null);
+    }
+  }, [isNarrationPlaying, muted]);
 
   useEffect(() => {
     try {
@@ -219,20 +247,17 @@ export function AmbientAudioBar({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [drawerOpen, closeDrawer]);
 
+  // Single source of truth synchronizing derived volume/mute state to the YouTube player
   useEffect(() => {
-    const onDuck = (e: Event) => {
-      const active = Boolean((e as CustomEvent<{ active: boolean }>).detail?.active);
-      duckedRef.current = active;
-      const player = playerRef.current;
-      if (!player || !playerReadyRef.current || stateRef.current.muted) return;
-      const targetVol = active
-        ? Math.max(5, Math.round(stateRef.current.volume * 0.25))
-        : stateRef.current.volume;
-      player.setVolume(targetVol);
-    };
-    window.addEventListener(NARRATION_DUCK_EVENT, onDuck);
-    return () => window.removeEventListener(NARRATION_DUCK_EVENT, onDuck);
-  }, []);
+    const player = playerRef.current;
+    if (!player || !playerReady) return;
+    if (muted) {
+      player.mute();
+    } else {
+      player.setVolume(effectiveVolume);
+      player.unMute();
+    }
+  }, [effectiveVolume, muted, playerReady]);
 
   const playPresetTrackAt = useCallback(
     (trackIdx: number, autoStart: boolean, tracksOverride?: AmbientTrack[]) => {
@@ -339,7 +364,8 @@ export function AmbientAudioBar({
             onReady: () => {
               if (cancelled) return;
               playerReadyRef.current = true;
-              player.setVolume(stateRef.current.volume);
+              setPlayerReady(true);
+              player.setVolume(stateRef.current.effectiveVolume);
               if (stateRef.current.muted) {
                 player.mute();
               } else {
@@ -367,6 +393,13 @@ export function AmbientAudioBar({
                 setIsPlaying(true);
                 setIsBuffering(false);
                 setErrorMsg('');
+
+                if (stateRef.current.muted) {
+                  player.mute();
+                } else {
+                  player.setVolume(stateRef.current.effectiveVolume);
+                  player.unMute();
+                }
 
                 if (stateRef.current.customSource) {
                   const info = player.getVideoData?.();
@@ -418,7 +451,6 @@ export function AmbientAudioBar({
         });
 
         playerRef.current = player;
-        initSharedYTPlayer(player);
       })
       .catch(() => {
         if (!cancelled) {
@@ -429,6 +461,7 @@ export function AmbientAudioBar({
     return () => {
       cancelled = true;
       playerReadyRef.current = false;
+      setPlayerReady(false);
       try {
         playerRef.current?.destroy();
       } catch {
@@ -480,32 +513,28 @@ export function AmbientAudioBar({
   };
 
   const handleVolumeChange = (nextVol: number) => {
-    setVolume(nextVol);
     if (nextVol > 0 && muted) setMuted(false);
-    const player = playerRef.current;
-    if (player && playerReadyRef.current) {
-      const effectiveVol = duckedRef.current ? Math.max(5, Math.round(nextVol * 0.25)) : nextVol;
-      player.setVolume(effectiveVol);
-      if (nextVol > 0) player.unMute();
+    if (isNarrationPlaying) {
+      if (nextVol === 0) {
+        setDuckOverrideVolume(null);
+        setVolume(0);
+      } else if (nextVol >= 1 && nextVol <= 20) {
+        setDuckOverrideVolume(null);
+        setVolume(Math.min(100, Math.round(nextVol / 0.2)));
+      } else {
+        setDuckOverrideVolume(nextVol);
+        setVolume((prev) => Math.max(prev, nextVol));
+      }
+      return;
     }
+    setDuckOverrideVolume(null);
+    setVolume(nextVol);
   };
 
   const handleToggleMute = () => {
     const nextMuted = !muted;
     trackEvent('music-mute', { muted: nextMuted });
     setMuted(nextMuted);
-    const player = playerRef.current;
-    if (player && playerReadyRef.current) {
-      if (nextMuted) {
-        player.mute();
-      } else {
-        const targetVol = duckedRef.current
-          ? Math.max(5, Math.round(stateRef.current.volume * 0.25))
-          : stateRef.current.volume;
-        player.setVolume(targetVol);
-        player.unMute();
-      }
-    }
   };
 
   const handleSelectTrack = (trackIdx: number) => {
@@ -878,25 +907,36 @@ export function AmbientAudioBar({
                 type="button"
                 onClick={handleToggleMute}
                 className="p-2 rounded-md text-[#b8b0a4] hover:text-[#ede7dc] hover:bg-white/6 transition-colors cursor-pointer"
-                aria-label={muted || volume === 0 ? 'Réactiver le son' : 'Couper le son'}
-                title={muted || volume === 0 ? 'Réactiver le son' : 'Muet'}
+                aria-label={muted || effectiveVolume === 0 ? 'Réactiver le son' : 'Couper le son'}
+                title={muted || effectiveVolume === 0 ? 'Réactiver le son' : 'Muet'}
               >
-                {muted || volume === 0 ? (
+                {muted || effectiveVolume === 0 ? (
                   <VolumeX className="w-4 h-4 text-[#8d857b]" />
                 ) : (
-                  <Volume2 className="w-4 h-4" />
+                  <Volume2 className={`w-4 h-4 ${isDucked ? 'text-[#d4a359]' : ''}`} />
                 )}
               </button>
               <input
                 type="range"
                 min={0}
                 max={100}
-                value={muted ? 0 : volume}
+                value={effectiveVolume}
                 onChange={(e) => handleVolumeChange(Number(e.target.value))}
-                onPointerUp={() => trackEvent('music-volume', { volume: muted ? 0 : volume })}
-                onKeyUp={() => trackEvent('music-volume', { volume: muted ? 0 : volume })}
-                aria-label="Volume de la musique"
-                className="hidden sm:block w-20 accent-[#d4a359] cursor-pointer"
+                onPointerUp={() => trackEvent('music-volume', { volume: effectiveVolume })}
+                onKeyUp={() => trackEvent('music-volume', { volume: effectiveVolume })}
+                aria-label={
+                  isDucked
+                    ? `Volume de la musique (réduit pendant la narration, normal ${volume}%)`
+                    : 'Volume de la musique'
+                }
+                title={
+                  isDucked
+                    ? `Volume réduit pendant la narration (normal : ${volume}%)`
+                    : `Volume : ${muted ? 0 : volume}%`
+                }
+                className={`hidden sm:block w-20 cursor-pointer transition-opacity ${
+                  isDucked ? 'accent-[#b88d4c] opacity-80' : 'accent-[#d4a359]'
+                }`}
               />
             </div>
 
