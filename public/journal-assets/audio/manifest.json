@@ -342,6 +342,12 @@
       "duration": 38.7,
       "engine": "gemini",
       "voice": "Kore"
+    },
+    "loc-107-sec-3": {
+      "file": "loc-107-sec-3.opus",
+      "duration": 47.8,
+      "engine": "gemini",
+      "voice": "Kore"
     }
   }
 }
