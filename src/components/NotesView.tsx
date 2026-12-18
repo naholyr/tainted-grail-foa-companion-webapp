@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { ArrowRight, Download, Plus, Search, Trash2, Upload, X } from 'lucide-react';
-import { JOURNAL_DATA } from '../data/journalData.js';
+import { useCompanionState } from '../hooks/useCompanionState';
 import type { CompanionSaveState, NavTarget, PlayerNote } from '../types/journal';
 import { trackEvent } from '../utils/analytics';
 import { normalizeLocationInitialTarget } from '../utils/textParser';
@@ -24,6 +24,7 @@ export function NotesView({
   onImportSave,
   onClose,
 }: NotesViewProps) {
+  const { campaign } = useCompanionState();
   const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
@@ -33,8 +34,8 @@ export function NotesView({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const sortedLocations = useMemo(
-    () => Object.values(JOURNAL_DATA.locations).sort((a, b) => Number(a.id) - Number(b.id)),
-    []
+    () => Object.values(campaign.data.locations).sort((a, b) => Number(a.id) - Number(b.id)),
+    [campaign.data]
   );
 
   const filteredNotes = useMemo(() => {
@@ -61,6 +62,7 @@ export function NotesView({
       locationId: locationId || null,
     });
     trackEvent(editingId ? 'note-update' : 'note-create', {
+      campaign: campaign.id,
       hasLocation: Boolean(locationId),
       locationId: locationId || 'none',
     });
@@ -78,14 +80,15 @@ export function NotesView({
   };
 
   const handleExport = () => {
-    trackEvent('save-export', { origin: 'notes' });
-    const blob = new Blob([JSON.stringify(fullState, null, 2)], {
+    trackEvent('save-export', { origin: 'notes', campaign: campaign.id });
+    const payload: CompanionSaveState = { ...fullState, campaignId: campaign.id };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `tainted-grail-avalon-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `${campaign.exportFilenamePrefix}-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -110,7 +113,7 @@ export function NotesView({
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-white/10">
         <div className="space-y-1">
           <h2 className="font-display text-xl sm:text-2xl font-bold text-[#f3ede2]">
-            Carnet de campagne
+            Carnet de campagne · {campaign.name}
           </h2>
           <p className="text-sm text-[#a8a095]">
             <span className="font-mono-num text-[#d4a359]">{notes.length}</span> notes · Sauvegarde et export JSON
@@ -154,9 +157,7 @@ export function NotesView({
         </div>
       </div>
 
-      {importStatus && (
-        <p className="text-xs text-[#d4a359]">{importStatus}</p>
-      )}
+      {importStatus && <p className="text-xs text-[#d4a359]">{importStatus}</p>}
 
       <div className="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-8 items-start">
         {/* Note Composer */}
@@ -177,7 +178,7 @@ export function NotesView({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ex. Enigme du menhir, piste pour Tuathan..."
+              placeholder="Ex. Enigme du menhir, indice de piste..."
               className="w-full px-3 py-2 rounded-md bg-[#111317] border border-white/12 text-sm text-[#ede7dc] placeholder:text-[#6f685f] focus:border-[#d4a359] focus:outline-none"
             />
           </div>
@@ -260,7 +261,7 @@ export function NotesView({
           ) : (
             <div className="space-y-3">
               {filteredNotes.map((n) => {
-                const loc = n.locationId ? JOURNAL_DATA.locations[n.locationId] : null;
+                const loc = n.locationId ? campaign.data.locations[n.locationId] : null;
                 return (
                   <article
                     key={n.id}
@@ -286,8 +287,13 @@ export function NotesView({
                               <button
                                 type="button"
                                 onClick={() => {
-                                  trackEvent('note-navigate-location', { locationId: loc.id });
-                                  onNavigate(normalizeLocationInitialTarget(loc.id));
+                                  trackEvent('note-navigate-location', {
+                                    campaign: campaign.id,
+                                    locationId: loc.id,
+                                  });
+                                  onNavigate(
+                                    normalizeLocationInitialTarget(loc.id, campaign.data)
+                                  );
                                 }}
                                 className="inline-flex items-center gap-1 text-[#d4a359] hover:underline cursor-pointer"
                               >
@@ -310,7 +316,7 @@ export function NotesView({
                         <button
                           type="button"
                           onClick={() => {
-                            trackEvent('note-delete');
+                            trackEvent('note-delete', { campaign: campaign.id });
                             onDeleteNote(n.id);
                           }}
                           aria-label={`Supprimer ${n.title}`}

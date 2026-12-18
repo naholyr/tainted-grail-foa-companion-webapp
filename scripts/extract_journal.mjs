@@ -3,12 +3,126 @@ import { PNG } from '../.tmp/extractor/node_modules/pngjs/lib/png.js';
 import fs from 'fs';
 import path from 'path';
 
-const REPO_PDF_PATH = 'exploration-journal/FR_TG_CB_Journal_210x280mm_bleed5mm [200 pages]_lowres.pdf';
-const PDF_PATH = fs.existsSync(REPO_PDF_PATH) ? REPO_PDF_PATH : '.tmp/journal.pdf';
-const RENDER_DIR = '.tmp/render_150';
-const OUT_ASSETS = 'public/journal-assets';
-const OUT_DATA = 'src/data/journalData.js';
+const CAMPAIGN_PROFILES = {
+  avalon: {
+    id: 'avalon',
+    label: 'La Chute d’Avalon',
+    pdfPaths: [
+      'exploration-journal/FR_TG_CB_Journal_210x280mm_bleed5mm [200 pages]_lowres.pdf',
+      'exploration-journal/FR_TG_CB_Journal_210x280mm_bleed5mm__200_pages__lowres.pdf',
+      'public/assets/aistudio/FR_TG_CB_Journal_210x280mm_bleed5mm__200_pages__lowres_41af9988.pdf',
+      '.tmp/journal.pdf',
+    ],
+    renderDir: '.tmp/render_150',
+    outAssetsDir: 'public/journal-assets',
+    assetWebPrefix: '/journal-assets',
+    outDataFile: 'src/data/journalData.js',
+    exportName: 'JOURNAL_DATA',
+    preloadPages: 0,
+    lieuxStartPage: 6,
+    lieuxEndPage: 152,
+    secretsStartPage: 155,
+    secretsEndPage: 195,
+    skipPages: new Set([153, 154, 189]),
+    singleColPages: new Set([195]),
+    finalEntryId: '801',
+    wideBannerIds: new Set(['199']),
+    legacyNormalize: true,
+    boldFonts: new Set(['g_d0_f4', 'g_d0_f6', 'g_d0_f12']),
+    italicFonts: new Set(['g_d0_f2', 'g_d0_f6', 'g_d0_f8', 'g_d0_f15']),
+    titleFont: null,
+    bannerMode: 'avalon',
+    rectMinW: 235,
+    rectMaxW: 270,
+    rectMinH: 70,
+    rectMaxH: 720,
+    dialMinW: 60,
+    dialMaxW: 300,
+    dialMinH: 60,
+    dialMaxH: 125,
+    rasterMinW: 11,
+    rasterMaxW: 18,
+    rasterMinH: 11,
+    rasterMaxH: 18,
+    vectorMinPathLen: 0,
+    skipEncounterVectors: false,
+  },
+  lk: {
+    id: 'lk',
+    label: 'Le Dernier Chevalier',
+    pdfPaths: [
+      'exploration-journal/FR_TG_SG_LK_Journal_210x280mm_bleeds5mm_[corrected_05_02_2025]_lowres.pdf',
+      '.tmp/lk_journal.pdf',
+    ],
+    renderDir: '.tmp/render_lk_150',
+    outAssetsDir: 'public/journal-assets/lk',
+    assetWebPrefix: '/journal-assets/lk',
+    outDataFile: 'src/data/journalDataLk.js',
+    exportName: 'JOURNAL_DATA_LK',
+    preloadPages: 15,
+    lieuxStartPage: 16,
+    lieuxEndPage: 130,
+    secretsStartPage: 134,
+    secretsEndPage: 197,
+    skipPages: new Set([131, 132, 133, 185, 196]),
+    singleColPages: new Set([197]),
+    finalEntryId: '901',
+    wideBannerIds: new Set(),
+    legacyNormalize: false,
+    boldFonts: new Set(['g_d0_f7', 'g_d0_f9']),
+    italicFonts: new Set(['g_d0_f5']),
+    titleFont: 'g_d0_f2',
+    bannerMode: 'lk',
+    rectMinW: 225,
+    rectMaxW: 275,
+    rectMinH: 25,
+    rectMaxH: 720,
+    dialMinW: 50,
+    dialMaxW: 300,
+    dialMinH: 50,
+    dialMaxH: 135,
+    rasterMinW: 8.5,
+    rasterMaxW: 18,
+    rasterMinH: 8.5,
+    rasterMaxH: 18,
+    vectorMinPathLen: 200,
+    skipEncounterVectors: true,
+  },
+};
 
+function parseCliArgs(argv) {
+  let campaign = 'avalon';
+  for (const arg of argv) {
+    if (arg === '--help' || arg === '-h') {
+      console.log(`Usage: node scripts/extract_journal.mjs [--campaign=avalon|lk]`);
+      process.exit(0);
+    }
+    if (arg.startsWith('--campaign=')) {
+      campaign = arg.slice('--campaign='.length).trim().toLowerCase();
+    }
+  }
+  const profile = CAMPAIGN_PROFILES[campaign];
+  if (!profile) {
+    console.error(`Unknown campaign "${campaign}". Valid values: ${Object.keys(CAMPAIGN_PROFILES).join(', ')}`);
+    process.exit(1);
+  }
+  return profile;
+}
+
+const profile = parseCliArgs(process.argv.slice(2));
+const PDF_PATH = profile.pdfPaths.find((p) => fs.existsSync(p));
+if (!PDF_PATH) {
+  console.error(`Missing PDF for campaign "${profile.id}". Checked: ${profile.pdfPaths.join(', ')}`);
+  process.exit(1);
+}
+const RENDER_DIR = profile.renderDir;
+if (!fs.existsSync(RENDER_DIR)) {
+  console.error(`Missing rendered PNG directory "${RENDER_DIR}" for campaign "${profile.id}".`);
+  process.exit(1);
+}
+const OUT_ASSETS = profile.outAssetsDir;
+const ASSET_PREFIX = profile.assetWebPrefix;
+const OUT_DATA = profile.outDataFile;
 const SCALE = 150 / 72; // ~2.083333
 
 function ensureDir(dir) {
@@ -23,16 +137,19 @@ ensureDir(path.dirname(OUT_DATA));
 
 function mulMat(m1, m2) {
   return [
-    m1[0]*m2[0] + m1[2]*m2[1],
-    m1[1]*m2[0] + m1[3]*m2[1],
-    m1[0]*m2[2] + m1[2]*m2[3],
-    m1[1]*m2[2] + m1[3]*m2[3],
-    m1[0]*m2[4] + m1[2]*m2[5] + m1[4],
-    m1[1]*m2[4] + m1[3]*m2[5] + m1[5],
+    m1[0] * m2[0] + m1[2] * m2[1],
+    m1[1] * m2[0] + m1[3] * m2[1],
+    m1[0] * m2[2] + m1[2] * m2[3],
+    m1[1] * m2[2] + m1[3] * m2[3],
+    m1[0] * m2[4] + m1[2] * m2[5] + m1[4],
+    m1[1] * m2[4] + m1[3] * m2[5] + m1[5],
   ];
 }
 
 function normalizeChars(s) {
+  if (!profile.legacyNormalize) {
+    return s.replace(/\u00a0/g, ' ');
+  }
   return s
     .replace(/Ã/g, 'U')
     .replace(/Ğ/g, 'ç')
@@ -146,16 +263,12 @@ function getRgbSig(obj) {
   return { r: rSum / n, g: gSum / n, b: bSum / n, w: width, h: height };
 }
 
-function classifyRasterIcon(obj) {
+function classifyRasterIconAvalon(obj) {
   const s = getRgbSig(obj);
   if (!s) return null;
-  // White/blank paper artifact
   if (s.r > 220 && s.g > 220 && s.b > 220) return null;
-  // Pure dark square artifact
   if (s.r < 35 && s.g < 35 && s.b < 35) return null;
-  // Red heart (sante) vs solid red cube (marqueur)
   if (s.r > s.g + 40 && s.r > s.b + 40) {
-    // Check center pixel for dark heart vs red cube
     const step = obj.kind === 2 ? 3 : 4;
     const cx = Math.floor(obj.width / 2), cy = Math.floor(obj.height / 2);
     const idx = (cy * obj.width + cx) * step;
@@ -164,11 +277,61 @@ function classifyRasterIcon(obj) {
     if (cr > 140 && cg < 80) return 'marqueur';
     return 'sante';
   }
-  // Green energy
   if (s.g > s.r + 15 && s.g > s.b + 10) return 'energie';
-  // Purple/dark terror (has purple edges, dark center)
   if (s.b >= s.g && s.r >= s.g && s.b > 60) return 'terreur';
   return null;
+}
+
+function classifyRasterIconLk(obj) {
+  const s = getRgbSig(obj);
+  if (!s) return null;
+  if (s.r > 220 && s.g > 220 && s.b > 220) return null;
+  if (s.r < 35 && s.g < 35 && s.b < 35) return null;
+
+  const step = obj.kind === 2 ? 3 : 4;
+  const cx = Math.floor(obj.width / 2), cy = Math.floor(obj.height / 2);
+  const idx = (cy * obj.width + cx) * step;
+  const cr = obj.data[idx], cg = obj.data[idx + 1], cb = obj.data[idx + 2];
+
+  // Exclude blank grey filler rectangles (e.g. p37 17x10 uniform grey)
+  if (Math.abs(s.r - cr) < 15 && Math.abs(s.g - cg) < 15 && Math.abs(s.b - cb) < 15 && s.r > 170) {
+    return null;
+  }
+
+  // Symbole Menhir (dark round purple-grey disk with bright white center pillar)
+  if (s.r < 150 && s.g < 140 && s.b < 140 && cr > 220 && cg > 220 && cb > 220) {
+    return 'menhir_sym';
+  }
+  // Dégât rouge (light background, vivid red slash center)
+  if (s.r > 195 && s.g > 185 && cr > 150 && cg < 85 && cb < 85) {
+    return 'degats_rouge';
+  }
+  // Dégât noir/gris (light background, dark slash center)
+  if (s.r > 190 && s.g > 190 && s.b > 190 && cr < 85 && cg < 85 && cb < 85) {
+    return 'degats';
+  }
+  // Bonus d'attaque (flèche vers le haut)
+  if (s.r >= 165 && s.r < 195 && Math.abs(s.r - s.g) < 10 && Math.abs(s.r - s.b) < 10 && cr < 80) {
+    return 'fleche_haut';
+  }
+  // Santé (cœur rouge) vs Marqueur de combat (cube rouge vif)
+  if (s.r > s.g + 40 && s.r > s.b + 40) {
+    if (cr > 140 && cg < 85 && cb < 85) return 'marqueur';
+    return 'sante';
+  }
+  // Énergie (coureur vert)
+  if (s.g > s.r + 10 && s.g > s.b + 8) {
+    return 'energie';
+  }
+  // Terreur (silhouette violette)
+  if (s.b >= s.g + 5 && s.r >= s.g + 5 && s.b > 60 && s.r < 170) {
+    return 'terreur';
+  }
+  return null;
+}
+
+function classifyRasterIcon(obj) {
+  return profile.id === 'lk' ? classifyRasterIconLk(obj) : classifyRasterIconAvalon(obj);
 }
 
 function saveObjAsPng(obj, outPath) {
@@ -176,10 +339,10 @@ function saveObjAsPng(obj, outPath) {
   const step = kind === 2 ? 3 : 4;
   const png = new PNG({ width, height });
   for (let i = 0; i < width * height; i++) {
-    png.data[i*4] = buf[i*step];
-    png.data[i*4+1] = buf[i*step+1];
-    png.data[i*4+2] = buf[i*step+2];
-    png.data[i*4+3] = step === 4 ? buf[i*step+3] : 255;
+    png.data[i * 4] = buf[i * step];
+    png.data[i * 4 + 1] = buf[i * step + 1];
+    png.data[i * 4 + 2] = buf[i * step + 2];
+    png.data[i * 4 + 3] = step === 4 ? buf[i * step + 3] : 255;
   }
   fs.writeFileSync(outPath, PNG.sync.write(png));
 }
@@ -189,7 +352,6 @@ function getPagePng(p) {
   if (!pagePngCache.has(p)) {
     const file = path.join(RENDER_DIR, `p${String(p).padStart(3, '0')}.png`);
     const png = PNG.sync.read(fs.readFileSync(file));
-    // keep cache bounded
     if (pagePngCache.size > 8) {
       const firstKey = pagePngCache.keys().next().value;
       pagePngCache.delete(firstKey);
@@ -213,36 +375,49 @@ function cropPagePng(p, pdfBox, vpHeight, outPath) {
       const si = ((y1 + y) * src.width + (x1 + x)) * 4;
       const di = (y * w + x) * 4;
       out.data[di] = src.data[si];
-      out.data[di+1] = src.data[si+1];
-      out.data[di+2] = src.data[si+2];
-      out.data[di+3] = 255;
+      out.data[di + 1] = src.data[si + 1];
+      out.data[di + 2] = src.data[si + 2];
+      out.data[di + 3] = 255;
     }
   }
   fs.writeFileSync(outPath, PNG.sync.write(out));
 }
 
-// Known vector icon classification by path length / first point
 const iconsRegistry = {
-  sante: { kind: 'img', src: '/journal-assets/icons/sante.png', label: 'Santé' },
-  energie: { kind: 'img', src: '/journal-assets/icons/energie.png', label: 'Énergie' },
-  terreur: { kind: 'img', src: '/journal-assets/icons/terreur.png', label: 'Terreur' },
-  marqueur: { kind: 'img', src: '/journal-assets/icons/marqueur.png', label: 'Marqueur de combat' },
+  sante: { kind: 'img', src: `${ASSET_PREFIX}/icons/sante.png`, label: 'Santé' },
+  energie: { kind: 'img', src: `${ASSET_PREFIX}/icons/energie.png`, label: 'Énergie' },
+  terreur: { kind: 'img', src: `${ASSET_PREFIX}/icons/terreur.png`, label: 'Terreur' },
+  marqueur: { kind: 'img', src: `${ASSET_PREFIX}/icons/marqueur.png`, label: 'Marqueur de combat' },
 };
-const savedRasterIcons = new Set();
+if (profile.id === 'lk') {
+  iconsRegistry.menhir_sym = { kind: 'img', src: `${ASSET_PREFIX}/icons/menhir_sym.png`, label: 'Symbole Menhir' };
+  iconsRegistry.degats = { kind: 'img', src: `${ASSET_PREFIX}/icons/degats.png`, label: 'Dégât' };
+  iconsRegistry.degats_rouge = { kind: 'img', src: `${ASSET_PREFIX}/icons/degats_rouge.png`, label: 'Dégât rouge' };
+  iconsRegistry.fleche_haut = { kind: 'img', src: `${ASSET_PREFIX}/icons/fleche_haut.png`, label: 'Bonus d’attaque' };
+}
+
+const savedRasterSizes = new Map();
 const vectorKeyToId = new Map();
 
 function classifyVectorSignature(paths, w, h) {
-  const maxLen = Math.max(...paths.map(p => p.d.length));
-  const sig = paths.map(p => p.d.slice(0, 18)).join('|');
-  // Check known shapes from inspection
-  if (maxLen > 7500 && maxLen < 8600) return { id: 'empathie', label: 'Empathie / Charisme' };
-  if (maxLen > 8700 && maxLen < 9600) return { id: 'prudence', label: 'Prudence' };
-  if (maxLen > 6400 && maxLen < 7200) return { id: 'agression', label: 'Agression' };
-  if (maxLen > 3200 && maxLen < 4200) return { id: 'courage', label: 'Courage' };
-  if (maxLen > 10500 && maxLen < 12000) return { id: 'journal', label: 'Journal d’exploration' };
-  if (w >= 11 && w <= 15 && h >= 8 && h <= 12 && maxLen < 3200) return { id: 'pratique', label: 'Pratique' };
-  // Fallback stable hash
-  const key = `${Math.round(w)}x${Math.round(h)}_${Math.round(maxLen/100)}`;
+  const maxLen = Math.max(...paths.map((p) => p.d.length));
+  if (profile.id === 'lk') {
+    if (w < 14 && maxLen >= 6800 && maxLen <= 8200) return { id: 'courage', label: 'Courage' };
+    if (w >= 15.5 && maxLen >= 3000 && maxLen <= 4500) return { id: 'pratique', label: 'Pratique' };
+    if (w >= 15.5 && maxLen >= 6000 && maxLen <= 7300) return { id: 'agression', label: 'Agression' };
+    if (w >= 14.5 && w <= 15.6 && maxLen >= 7400 && maxLen <= 8400) return { id: 'empathie', label: 'Empathie' };
+    if (w >= 14.0 && w <= 15.3 && maxLen >= 8450 && maxLen <= 9800) return { id: 'spiritualite', label: 'Spiritualité' };
+    if (w < 11 && maxLen >= 12000 && maxLen <= 14500) return { id: 'prudence', label: 'Prudence' };
+    if (w >= 12.5 && w <= 14.3 && maxLen >= 4200 && maxLen <= 5500) return { id: 'combat', label: 'Symbole Combat' };
+  } else {
+    if (maxLen > 7500 && maxLen < 8600) return { id: 'empathie', label: 'Empathie / Charisme' };
+    if (maxLen > 8700 && maxLen < 9600) return { id: 'prudence', label: 'Prudence' };
+    if (maxLen > 6400 && maxLen < 7200) return { id: 'agression', label: 'Agression' };
+    if (maxLen > 3200 && maxLen < 4200) return { id: 'courage', label: 'Courage' };
+    if (maxLen > 10500 && maxLen < 12000) return { id: 'journal', label: 'Journal d’exploration' };
+    if (w >= 11 && w <= 15 && h >= 8 && h <= 12 && maxLen < 3200) return { id: 'pratique', label: 'Pratique' };
+  }
+  const key = `${Math.round(w)}x${Math.round(h)}_${Math.round(maxLen / 100)}`;
   if (!vectorKeyToId.has(key)) {
     const id = `sym_${vectorKeyToId.size + 1}`;
     vectorKeyToId.set(key, { id, label: 'Caractéristique' });
@@ -257,6 +432,14 @@ function insideBox(x, y, box, pad = 2) {
 const pdfBytes = new Uint8Array(fs.readFileSync(PDF_PATH));
 const doc = await pdfjsLib.getDocument({ data: pdfBytes, verbosity: 0 }).promise;
 
+if (profile.preloadPages > 0) {
+  console.log(`Preloading pages 1..${profile.preloadPages} to stabilize PDF font IDs...`);
+  for (let p = 1; p <= profile.preloadPages; p++) {
+    const pg = await doc.getPage(p);
+    await pg.getTextContent();
+  }
+}
+
 // Helper to parse one PDF page into structured primitives
 async function analyzePage(p) {
   const page = await doc.getPage(p);
@@ -264,7 +447,7 @@ async function analyzePage(p) {
   const content = await page.getTextContent();
   const ops = await page.getOperatorList();
 
-  // 1. Find Location Tab ID (x < 40 or x > 585)
+  // 1. Find Location Tab ID (x < 42 or x > 582)
   let tabId = null;
   for (const it of content.items) {
     const x = Math.round(it.transform[4]);
@@ -276,7 +459,7 @@ async function analyzePage(p) {
   }
 
   // 2. Collect operators: encounter cards, rounded boxes (for RÊVE/CAUCHEMAR/MENHIR), raster images, vector paths
-  let ctm = [1,0,0,1,0,0];
+  let ctm = [1, 0, 0, 1, 0, 0];
   const stack = [];
   let fillColor = '#2c2e35';
 
@@ -305,33 +488,34 @@ async function analyzePage(p) {
     const fn = ops.fnArray[i];
     const args = ops.argsArray[i];
     if (fn === pdfjsLib.OPS.save) stack.push([...ctm]);
-    else if (fn === pdfjsLib.OPS.restore) ctm = stack.pop() || [1,0,0,1,0,0];
+    else if (fn === pdfjsLib.OPS.restore) ctm = stack.pop() || [1, 0, 0, 1, 0, 0];
     else if (fn === pdfjsLib.OPS.transform) ctm = mulMat(ctm, args);
     else if (fn === pdfjsLib.OPS.setFillRGBColor) {
       if (typeof args[0] === 'string') fillColor = args[0];
-    }
-    else if (fn === pdfjsLib.OPS.paintImageXObject) {
+    } else if (fn === pdfjsLib.OPS.paintImageXObject) {
       const name = args[0];
-      const pts = [[0,0],[1,0],[0,1],[1,1]].map(([u,v]) => [
-        ctm[0]*u + ctm[2]*v + ctm[4],
-        vp.height - (ctm[1]*u + ctm[3]*v + ctm[5])
-      ]);
-      const xs = pts.map(p => p[0]);
-      const ys = pts.map(p => p[1]);
+      const pts = [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+      ].map(([u, v]) => [ctm[0] * u + ctm[2] * v + ctm[4], vp.height - (ctm[1] * u + ctm[3] * v + ctm[5])]);
+      const xs = pts.map((pt) => pt[0]);
+      const ys = pts.map((pt) => pt[1]);
       const x = Math.min(...xs);
       const y = Math.min(...ys);
       const w = Math.max(...xs) - x;
       const h = Math.max(...ys) - y;
       if (w > 580 && h > 780) continue; // full page bg
-      // Encounter right-bar marker
       if (x >= 578 && x <= 590 && w >= 16 && w <= 26 && h >= 240 && h <= 260) {
         encounterBoxes.push({ x1: 418, y1: Math.max(20, y - 12), x2: 608, y2: Math.min(805, y + 265), p });
       }
       let obj = null;
-      try { obj = page.objs.get(name); } catch {}
+      try {
+        obj = page.objs.get(name);
+      } catch {}
       rawImages.push({ name, x, y, w, h, obj });
-    }
-    else if (fn === pdfjsLib.OPS.constructPath && args[2]) {
+    } else if (fn === pdfjsLib.OPS.constructPath && args[2]) {
       const mm = args[2];
       const pw = (mm[2] - mm[0]) * Math.hypot(ctm[0], ctm[1]);
       const ph = (mm[3] - mm[1]) * Math.hypot(ctm[2], ctm[3]);
@@ -344,23 +528,36 @@ async function analyzePage(p) {
       const bMinY = Math.min(by1, by2);
       const bMaxY = Math.max(by1, by2);
       if (bMinY >= 30 && bMinY <= 60 && pw >= 480 && ph >= 50 && ph <= 600) {
-        if (!introBox || (bMaxX - bMinX) > (introBox.x2 - introBox.x1)) {
+        if (!introBox || bMaxX - bMinX > introBox.x2 - introBox.x1) {
           introBox = { x1: bMinX, y1: bMinY, x2: bMaxX, y2: bMaxY };
         }
       }
-      if (pw >= 235 && pw <= 270 && ph >= 70 && ph <= 720 && bx1 > 40 && bx2 < 590) {
+      if (
+        pw >= profile.rectMinW &&
+        pw <= profile.rectMaxW &&
+        ph >= profile.rectMinH &&
+        ph <= profile.rectMaxH &&
+        bMinX > 40 &&
+        bMaxX < 590
+      ) {
         rawRects.push({ x1: bMinX, y1: bMinY, x2: bMaxX, y2: bMaxY });
       }
-    }
-    else if (fn === pdfjsLib.OPS.clip && i + 1 < ops.fnArray.length && ops.fnArray[i+1] === pdfjsLib.OPS.constructPath) {
-      const mm = ops.argsArray[i+1][2];
+    } else if (
+      fn === pdfjsLib.OPS.clip &&
+      i + 1 < ops.fnArray.length &&
+      ops.fnArray[i + 1] === pdfjsLib.OPS.constructPath
+    ) {
+      const mm = ops.argsArray[i + 1][2];
       if (!mm) continue;
       const w = (mm[2] - mm[0]) * Math.hypot(ctm[0], ctm[1]);
       const h = (mm[3] - mm[1]) * Math.hypot(ctm[2], ctm[3]);
       if (w >= 8 && w <= 22 && h >= 8 && h <= 22) {
         const bx = mm[0] * ctm[0] + ctm[4];
         const by = vp.height - (mm[3] * ctm[3] + ctm[5]);
-        const nearText = textItems.some(t => Math.abs((by + h) - t.y) < 10 && Math.abs(bx - t.x) < 260);
+        if (profile.skipEncounterVectors && encounterBoxes.some((eb) => insideBox(bx, by, eb, 4))) {
+          continue;
+        }
+        const nearText = textItems.some((t) => Math.abs(by + h - t.y) < 10 && Math.abs(bx - t.x) < 260);
         if (!nearText) continue;
         let depth = 1;
         let subCtm = [...ctm];
@@ -370,14 +567,20 @@ async function analyzePage(p) {
         for (let j = i + 2; j < ops.fnArray.length && depth > 0; j++) {
           const sfn = ops.fnArray[j];
           const sarg = ops.argsArray[j];
-          if (sfn === pdfjsLib.OPS.save) { depth++; subStack.push([...subCtm]); }
-          else if (sfn === pdfjsLib.OPS.restore) { depth--; subCtm = subStack.pop() || [...ctm]; }
-          else if (sfn === pdfjsLib.OPS.transform) { subCtm = mulMat(subCtm, sarg); }
-          else if (sfn === pdfjsLib.OPS.setFillRGBColor && typeof sarg[0] === 'string') { subFill = sarg[0]; }
-          else if (sfn === pdfjsLib.OPS.constructPath && sarg[1]?.[0]) {
+          if (sfn === pdfjsLib.OPS.save) {
+            depth++;
+            subStack.push([...subCtm]);
+          } else if (sfn === pdfjsLib.OPS.restore) {
+            depth--;
+            subCtm = subStack.pop() || [...ctm];
+          } else if (sfn === pdfjsLib.OPS.transform) {
+            subCtm = mulMat(subCtm, sarg);
+          } else if (sfn === pdfjsLib.OPS.setFillRGBColor && typeof sarg[0] === 'string') {
+            subFill = sarg[0];
+          } else if (sfn === pdfjsLib.OPS.constructPath && sarg[1]?.[0]) {
             const pmm = sarg[2];
-            if (pmm && (pmm[2] - pmm[0]) < 0.2 && (pmm[3] - pmm[1]) < 0.2) continue; // ignore 0x0 dot
-            if (subFill.toLowerCase() === '#fff4e6') continue; // ignore paper bg
+            if (pmm && pmm[2] - pmm[0] < 0.2 && pmm[3] - pmm[1] < 0.2) continue;
+            if (subFill.toLowerCase() === '#fff4e6') continue;
             const relTx = subCtm[4] - (mm[0] * ctm[0] + ctm[4]);
             const relTy = subCtm[5] - (mm[3] * ctm[3] + ctm[5]);
             const d = pathToSvgD(sarg[1][0], relTx, relTy, subCtm[0], subCtm[3]);
@@ -385,13 +588,15 @@ async function analyzePage(p) {
           }
         }
         if (paths.length > 0) {
+          const maxPathLen = Math.max(...paths.map((pt) => pt.d.length));
+          if (maxPathLen < profile.vectorMinPathLen) continue;
           const info = classifyVectorSignature(paths, w, h);
           if (!iconsRegistry[info.id]) {
             iconsRegistry[info.id] = {
               kind: 'svg',
               viewBox: `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`,
-              paths: paths.map(p => ({ d: p.d })),
-              label: info.label
+              paths: paths.map((pt) => ({ d: pt.d })),
+              label: info.label,
             };
           }
           vectorIcons.push({ x: bx, y: by + h, w, h, iconId: info.id });
@@ -403,15 +608,21 @@ async function analyzePage(p) {
   // Classify inline raster icons (outside encounter cards)
   const rasterIcons = [];
   for (const im of rawImages) {
-    if (im.w >= 11 && im.w <= 18 && im.h >= 11 && im.h <= 18) {
-      if (encounterBoxes.some(eb => insideBox(im.x, im.y, eb, 4))) continue;
-      const nearText = textItems.some(t => Math.abs((im.y + im.h) - t.y) < 10 && Math.abs(im.x - t.x) < 260);
+    if (
+      im.w >= profile.rasterMinW &&
+      im.w <= profile.rasterMaxW &&
+      im.h >= profile.rasterMinH &&
+      im.h <= profile.rasterMaxH
+    ) {
+      if (encounterBoxes.some((eb) => insideBox(im.x, im.y, eb, 4))) continue;
+      const nearText = textItems.some((t) => Math.abs(im.y + im.h - t.y) < 10 && Math.abs(im.x - t.x) < 260);
       if (!nearText || !im.obj) continue;
       const iconId = classifyRasterIcon(im.obj);
       if (iconId) {
-        if (!savedRasterIcons.has(iconId)) {
+        const area = im.obj.width * im.obj.height;
+        if (!savedRasterSizes.has(iconId) || area > savedRasterSizes.get(iconId)) {
           saveObjAsPng(im.obj, path.join(OUT_ASSETS, 'icons', `${iconId}.png`));
-          savedRasterIcons.add(iconId);
+          savedRasterSizes.set(iconId, area);
         }
         rasterIcons.push({ x: im.x, y: im.y + im.h, w: im.w, h: im.h, iconId });
       }
@@ -420,8 +631,10 @@ async function analyzePage(p) {
 
   // Merge vertically adjacent rawRects in the same column (for RÊVE/CAUCHEMAR/MENHIR boxes)
   const mergedRects = [];
-  for (const r of rawRects.sort((a,b) => a.y1 - b.y1)) {
-    const match = mergedRects.find(m => Math.abs(m.x1 - r.x1) < 15 && Math.abs(m.x2 - r.x2) < 15 && r.y1 <= m.y2 + 6);
+  for (const r of rawRects.sort((a, b) => a.y1 - b.y1)) {
+    const match = mergedRects.find(
+      (m) => Math.abs(m.x1 - r.x1) < 15 && Math.abs(m.x2 - r.x2) < 15 && r.y1 <= m.y2 + 6
+    );
     if (match) {
       match.x1 = Math.min(match.x1, r.x1);
       match.x2 = Math.max(match.x2, r.x2);
@@ -431,32 +644,46 @@ async function analyzePage(p) {
     }
   }
 
-  return { pageNum: p, vp, tabId, textItems, encounterBoxes, mergedRects, introBox, rawImages, inlineIcons: [...rasterIcons, ...vectorIcons] };
+  return {
+    pageNum: p,
+    vp,
+    tabId,
+    textItems,
+    encounterBoxes,
+    mergedRects,
+    introBox,
+    rawImages,
+    inlineIcons: [...rasterIcons, ...vectorIcons],
+  };
 }
 
 // Group textItems + inlineIcons into lines per column
 function buildLines(pageInfo, filterFn = () => true) {
   const lines = [];
-  const textTokens = pageInfo.textItems.filter(filterFn).map(t => ({ ...t, kind: 'text' }));
+  const isSingleCol = profile.singleColPages.has(pageInfo.pageNum);
+  const textTokens = pageInfo.textItems.filter(filterFn).map((t) => ({ ...t, kind: 'text' }));
   for (const tok of textTokens) {
     if (!tok.str) continue;
-    const col = pageInfo.pageNum === 195 ? 0 : (tok.x > 310 ? 1 : 0);
-    let line = lines.find(l => l.col === col && Math.abs(l.y - tok.y) < 3.5);
+    const col = isSingleCol ? 0 : tok.x > 310 ? 1 : 0;
+    let line = lines.find((l) => l.col === col && Math.abs(l.y - tok.y) < 3.5);
     if (!line) {
       line = { col, y: tok.y, tokens: [] };
       lines.push(line);
     }
     line.tokens.push(tok);
   }
-  // Attach inline icons to closest text line in same col (within 8pt vertically)
-  const iconTokens = pageInfo.inlineIcons.filter(filterFn).map(ic => ({ ...ic, kind: 'icon', str: '', h: 9 }));
+  const iconTokens = pageInfo.inlineIcons.filter(filterFn).map((ic) => ({ ...ic, kind: 'icon', str: '', h: 9 }));
   for (const ic of iconTokens) {
-    const col = pageInfo.pageNum === 195 ? 0 : (ic.x > 310 ? 1 : 0);
-    let bestLine = null, bestDy = 8;
+    const col = isSingleCol ? 0 : ic.x > 310 ? 1 : 0;
+    let bestLine = null,
+      bestDy = 8;
     for (const l of lines) {
       if (l.col !== col) continue;
       const dy = Math.abs(l.y - ic.y);
-      if (dy < bestDy) { bestDy = dy; bestLine = l; }
+      if (dy < bestDy) {
+        bestDy = dy;
+        bestLine = l;
+      }
     }
     if (bestLine) {
       bestLine.tokens.push(ic);
@@ -465,9 +692,21 @@ function buildLines(pageInfo, filterFn = () => true) {
   for (const l of lines) {
     l.tokens.sort((a, b) => a.x - b.x);
     l.x = l.tokens[0]?.x || 0;
-    l.maxH = Math.max(...l.tokens.filter(t => t.kind === 'text' && t.str.trim()).map(t => t.h), 0);
-    l.plainText = l.tokens.map(t => t.kind === 'text' ? t.str : ` [[icon:${t.iconId}]] `).join('').replace(/\s+/g, ' ').trim();
-    l.rawTextNoIcons = l.tokens.filter(t => t.kind === 'text').map(t => t.str).join('').replace(/\s+/g, ' ').trim();
+    l.maxH = Math.max(
+      ...l.tokens.filter((t) => t.kind === 'text' && t.str.trim()).map((t) => t.h),
+      0
+    );
+    l.plainText = l.tokens
+      .map((t) => (t.kind === 'text' ? t.str : ` [[icon:${t.iconId}]] `))
+      .join('')
+      .replace(/\s+/g, ' ')
+      .trim();
+    l.rawTextNoIcons = l.tokens
+      .filter((t) => t.kind === 'text')
+      .map((t) => t.str)
+      .join('')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
   lines.sort((a, b) => a.col - b.col || a.y - b.y);
   return lines;
@@ -483,18 +722,17 @@ function linesToRuns(lineGroup) {
       if (tok.kind === 'icon') {
         lineTokens.push({ t: 'icon', id: tok.iconId, label: iconsRegistry[tok.iconId]?.label || tok.iconId });
       } else {
-        let s = tok.str;
+        const s = tok.str;
         if (!s) continue;
         if (lineTokens.length === 0 && !s.trim()) continue;
-        const isBold = tok.font === 'g_d0_f4' || tok.font === 'g_d0_f6' || tok.font === 'g_d0_f12';
-        const isItalic = tok.font === 'g_d0_f2' || tok.font === 'g_d0_f6' || tok.font === 'g_d0_f8' || tok.font === 'g_d0_f15';
+        const isBold = profile.boldFonts.has(tok.font);
+        const isItalic = profile.italicFonts.has(tok.font);
         lineTokens.push({ t: 'text', v: s, bold: isBold || undefined, italic: isItalic || undefined });
       }
     }
     while (lineTokens.length > 0 && lineTokens[lineTokens.length - 1].t === 'text' && !lineTokens[lineTokens.length - 1].v.trim()) {
       lineTokens.pop();
     }
-    // Check hyphen join between end of previous line and start of this line
     if (tokens.length > 0 && lineTokens.length > 0) {
       const prev = tokens[tokens.length - 1];
       const next = lineTokens[0];
@@ -506,10 +744,10 @@ function linesToRuns(lineGroup) {
         const firstSpace = nextTrim.search(/[\s.,;:!?»)]/);
         const firstWord = firstSpace === -1 ? nextTrim : nextTrim.slice(0, firstSpace);
         if (shouldJoinHyphen(lastWord, firstWord)) {
-          prev.v = prevTrim.slice(0, -1); // strip trailing '-'
-          next.v = nextTrim; // join without space!
+          prev.v = prevTrim.slice(0, -1);
+          next.v = nextTrim;
         } else if (/[a-zàâäéèêëîïôöùûüçœ]-$/i.test(lastWord) && /^[a-zàâäéèêëîïôöùûüçœ]/i.test(firstWord)) {
-          prev.v = prevTrim; // keep real hyphen without trailing space
+          prev.v = prevTrim;
           next.v = nextTrim;
         } else {
           tokens.push({ t: 'text', v: ' ', bold: prev.bold, italic: prev.italic });
@@ -520,7 +758,6 @@ function linesToRuns(lineGroup) {
     }
     tokens.push(...lineTokens);
   }
-  // Merge adjacent text runs with identical bold/italic
   const merged = [];
   for (const r of tokens) {
     if (r.t === 'text') {
@@ -534,32 +771,29 @@ function linesToRuns(lineGroup) {
       merged.push(r);
     }
   }
-  // Clean leading/trailing spaces & collapse double spaces
   for (const r of merged) {
     if (r.t === 'text') r.v = r.v.replace(/ {2,}/g, ' ');
   }
   if (merged[0]?.t === 'text') merged[0].v = merged[0].v.replace(/^\s+/, '');
   const last = merged[merged.length - 1];
   if (last?.t === 'text') last.v = last.v.replace(/\s+$/, '');
-  return merged.filter(r => r.t === 'icon' || r.v.length > 0);
+  return merged.filter((r) => r.t === 'icon' || r.v.length > 0);
 }
 
 // Convert lines into structured blocks (paragraphs, choices, dials, subheadings)
-function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
+function parseBlocksFromLines(lines, pageInfoMap) {
   const blocks = [];
   let i = 0;
-  const colStarts = [56, 65, 314, 323];
 
   function isBulletLine(l) {
-    const firstNonEmpty = l.tokens.find(t => t.kind === 'text' && t.str.trim());
+    const firstNonEmpty = l.tokens.find((t) => t.kind === 'text' && t.str.trim());
     return firstNonEmpty && firstNonEmpty.str.trim() === 'o';
   }
 
   function stripBulletToken(l) {
-    const idx = l.tokens.findIndex(t => t.kind === 'text' && t.str.trim() === 'o');
+    const idx = l.tokens.findIndex((t) => t.kind === 'text' && t.str.trim() === 'o');
     if (idx === -1) return l;
     const copy = { ...l, tokens: l.tokens.slice(idx + 1) };
-    // strip leading space token
     while (copy.tokens[0]?.kind === 'text' && !copy.tokens[0].str.trim()) copy.tokens.shift();
     return copy;
   }
@@ -567,13 +801,18 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
   function detectDialAfterLine(l, prevL = null) {
     const txt = l.rawTextNoIcons;
     const combinedTxt = prevL ? `${prevL.rawTextNoIcons} ${txt}` : txt;
-    if (!/(allez\s+à|livre\s+des\s+secrets)\s*:$/i.test(txt) && !/(allez\s+à|livre\s+des\s+secrets)\s*:$/i.test(combinedTxt)) return null;
+    if (
+      !/(allez\s+à|livre\s+des\s+secrets)\s*:$/i.test(txt) &&
+      !/(allez\s+à|livre\s+des\s+secrets)\s*:$/i.test(combinedTxt)
+    ) {
+      return null;
+    }
     const pi = pageInfoMap.get(l._page);
     if (!pi) return null;
     const col = l.col;
     const sameColLines = l._allColLines;
     const myIdx = sameColLines.indexOf(l);
-    const nextLine = myIdx >= 0 ? sameColLines.slice(myIdx + 1).find(x => x.rawTextNoIcons.length > 0) : null;
+    const nextLine = myIdx >= 0 ? sameColLines.slice(myIdx + 1).find((x) => x.rawTextNoIcons.length > 0) : null;
     const yStart = l.y + 3;
     const yEnd = nextLine ? nextLine.y - 3 : 805;
 
@@ -581,20 +820,30 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
       if (!targetPi || bandYMax - bandYMin < 35) return null;
       const xMin = targetCol === 0 ? 35 : 285;
       const xMax = targetCol === 0 ? 360 : 595;
-      const candidates = targetPi.rawImages.filter(im =>
-        im.h >= 60 && im.h <= 125 && im.w >= 60 && im.w <= 300 &&
-        im.x >= xMin && (im.x + im.w) <= xMax &&
-        im.y >= bandYMin && (im.y + im.h) <= bandYMax
+      const candidates = targetPi.rawImages.filter(
+        (im) =>
+          im.h >= profile.dialMinH &&
+          im.h <= profile.dialMaxH &&
+          im.w >= profile.dialMinW &&
+          im.w <= profile.dialMaxW &&
+          im.x >= xMin &&
+          im.x + im.w <= xMax &&
+          im.y >= bandYMin &&
+          im.y + im.h <= bandYMax
       );
       if (candidates.length === 0) return null;
-      // Pick the topmost horizontal row of dial-cup images
       candidates.sort((a, b) => a.y - b.y || a.x - b.x);
       const anchorY = candidates[0].y;
-      const row = candidates.filter(im => Math.abs(im.y - anchorY) <= 15);
-      let minX = 999, minY = 999, maxX = -999, maxY = -999;
+      const row = candidates.filter((im) => Math.abs(im.y - anchorY) <= 15);
+      let minX = 999,
+        minY = 999,
+        maxX = -999,
+        maxY = -999;
       for (const im of row) {
-        minX = Math.min(minX, im.x); minY = Math.min(minY, im.y);
-        maxX = Math.max(maxX, im.x + im.w); maxY = Math.max(maxY, im.y + im.h);
+        minX = Math.min(minX, im.x);
+        minY = Math.min(minY, im.y);
+        maxX = Math.max(maxX, im.x + im.w);
+        maxY = Math.max(maxY, im.y + im.h);
       }
       return {
         pageNum: targetPi.pageNum,
@@ -608,7 +857,6 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
 
     let band = findDialBand(pi, col, yStart, yEnd);
     if (!band && yEnd - yStart < 95) {
-      // Dial wrapped to top of next column or next page
       if (col === 0) {
         band = findDialBand(pi, 1, 25, 165);
       } else {
@@ -617,21 +865,24 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
     }
     if (!band || band.maxY - band.minY < 32 || band.maxX - band.minX < 50) return null;
     const fname = `dial_p${pi.pageNum}_c${col}_${Math.round(l.y)}.png`;
-    cropPagePng(band.pageNum, { x1: band.minX, y1: band.minY, x2: band.maxX, y2: band.maxY }, band.vpHeight, path.join(OUT_ASSETS, 'dials', fname));
-    return { type: 'dial', src: `/journal-assets/dials/${fname}`, alt: 'Combinaison de cadrans à déchiffrer' };
+    cropPagePng(
+      band.pageNum,
+      { x1: band.minX, y1: band.minY, x2: band.maxX, y2: band.maxY },
+      band.vpHeight,
+      path.join(OUT_ASSETS, 'dials', fname)
+    );
+    return { type: 'dial', src: `${ASSET_PREFIX}/dials/${fname}`, alt: 'Combinaison de cadrans à déchiffrer' };
   }
 
   while (i < lines.length) {
     const l = lines[i];
 
-    // Special subheadings (like Règles de Tuathan in Secret 605)
     if (l.maxH >= 15 && l.rawTextNoIcons.length > 2) {
       blocks.push({ type: 'subheading', text: l.rawTextNoIcons });
       i++;
       continue;
     }
 
-    // Bullet list (choices)
     if (isBulletLine(l)) {
       const items = [];
       while (i < lines.length && isBulletLine(lines[i])) {
@@ -647,10 +898,15 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
           const relX = (ln) => ln.x - (ln.col === 1 ? 314 : 56) - (ln._page % 2 === 1 ? 9 : 0);
           if (isBulletLine(nl)) {
             if (nl._page === bulletLine._page && nl.col === bulletLine.col && nl.x > bulletX + 8) {
-              // Nested sub-bullet!
               const subLines = [stripBulletToken(nl)];
               i++;
-              while (i < lines.length && !isBulletLine(lines[i]) && lines[i].maxH < 15 && lines[i].x > nl.x + 5 && lines[i].y - subLines[subLines.length-1].y < 16) {
+              while (
+                i < lines.length &&
+                !isBulletLine(lines[i]) &&
+                lines[i].maxH < 15 &&
+                lines[i].x > nl.x + 5 &&
+                lines[i].y - subLines[subLines.length - 1].y < 16
+              ) {
                 subLines.push(lines[i]);
                 i++;
               }
@@ -660,10 +916,9 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
               break;
             }
           }
-          // Continuation of this bullet? (indented past bulletX relative to its column, close vertical gap)
           const prevLine = mainLines[mainLines.length - 1];
           const sameCol = nl._page === prevLine._page && nl.col === prevLine.col;
-          const isClose = !sameCol ? true : (nl.y - prevLine.y < 15.5);
+          const isClose = !sameCol ? true : nl.y - prevLine.y < 15.5;
           if (relX(nl) > relX(bulletLine) + 6 && isClose && !dialBlock) {
             mainLines.push(nl);
             const maybeDial = detectDialAfterLine(nl, prevLine);
@@ -682,7 +937,6 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
       continue;
     }
 
-    // Regular paragraph: collect lines until blank gap (>14.5px), bullet, heading, or dial
     const paraLines = [l];
     let dialBlock = detectDialAfterLine(l);
     i++;
@@ -691,9 +945,13 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
       if (isBulletLine(nl) || nl.maxH >= 15) break;
       const prev = paraLines[paraLines.length - 1];
       const sameCol = nl._page === prev._page && nl.col === prev.col;
-      if (sameCol && (nl.y - prev.y) > 14.2) break;
-      const prevAllItalic = prev.tokens.filter(t=>t.kind==='text').every(t=>t.font==='g_d0_f2'||t.font==='g_d0_f8'||t.font==='g_d0_f15');
-      const nextAllItalic = nl.tokens.filter(t=>t.kind==='text').every(t=>t.font==='g_d0_f2'||t.font==='g_d0_f8'||t.font==='g_d0_f15');
+      if (sameCol && nl.y - prev.y > 14.2) break;
+      const prevAllItalic = prev.tokens
+        .filter((t) => t.kind === 'text')
+        .every((t) => profile.italicFonts.has(t.font));
+      const nextAllItalic = nl.tokens
+        .filter((t) => t.kind === 'text')
+        .every((t) => profile.italicFonts.has(t.font));
       if (prevAllItalic !== nextAllItalic && /[.!?»]$/.test(prev.rawTextNoIcons)) break;
       paraLines.push(nl);
       dialBlock = detectDialAfterLine(nl, prev);
@@ -710,20 +968,103 @@ function parseBlocksFromLines(lines, pageInfoMap, contextMeta) {
   return blocks;
 }
 
+function formatLocationName(rawTitle) {
+  return rawTitle
+    .toLowerCase()
+    .replace(/(^|[\s’-])([a-zà-üœ])/g, (m, p1, p2) => p1 + p2.toUpperCase())
+    .replace(/\b(De|Du|Des|La|Le|Les|À|L’|D’|En|Sous|Aux|Au|Et|Sur|Par)\b/g, (m, w, off) =>
+      off === 0 ? w : w.toLowerCase()
+    );
+}
+
+function extractBannerBounds(firstPage, locId) {
+  if (profile.bannerMode === 'lk') {
+    const titleMaxY = firstPage.textItems
+      .filter((it) => it.font === profile.titleFont && it.h >= 16 && it.x <= 308 && it.y <= 340 && it.str.trim() !== locId)
+      .reduce((mx, it) => Math.max(mx, it.y), 0);
+
+    const artwork = firstPage.rawImages
+      .filter(
+        (im) =>
+          im.x >= 50 &&
+          im.x + im.w <= 322 &&
+          im.y >= 38 &&
+          im.y <= 55 &&
+          im.w >= 230 &&
+          im.w <= 260 &&
+          im.h >= 100 &&
+          im.h <= 600 &&
+          im.y + im.h >= titleMaxY + 8
+      )
+      .sort((a, b) => b.w * b.h - a.w * a.h)[0];
+
+    if (artwork) {
+      return {
+        bMinX: artwork.x,
+        bMinY: artwork.y,
+        bMaxX: artwork.x + artwork.w,
+        bMaxY: artwork.y + artwork.h,
+      };
+    }
+
+    let bMinX = 999,
+      bMinY = 999,
+      bMaxX = -999,
+      bMaxY = -999;
+    for (const im of firstPage.rawImages) {
+      const isDialSquare = im.w <= 95 && im.h <= 95 && im.y > 200;
+      const isParchmentTile = Math.abs(im.w - 215.8) < 2 && im.y > 160;
+      if (
+        !isDialSquare &&
+        !isParchmentTile &&
+        im.x >= 45 &&
+        im.x + im.w <= 322 &&
+        im.y >= 32 &&
+        im.y + im.h <= 355 &&
+        im.w > 25 &&
+        im.h > 25 &&
+        im.w < 320
+      ) {
+        bMinX = Math.min(bMinX, im.x);
+        bMinY = Math.min(bMinY, im.y);
+        bMaxX = Math.max(bMaxX, im.x + im.w);
+        bMaxY = Math.max(bMaxY, im.y + im.h);
+      }
+    }
+    return { bMinX, bMinY, bMaxX, bMaxY };
+  }
+
+  const maxAllowedX = profile.wideBannerIds.has(locId) ? 580 : 310;
+  let bMinX = 999,
+    bMinY = 999,
+    bMaxX = -999,
+    bMaxY = -999;
+  for (const im of firstPage.rawImages) {
+    if (im.x >= 45 && im.x + im.w <= maxAllowedX && im.y >= 32 && im.y + im.h <= 355 && im.w > 25 && im.h > 25 && im.w < 580) {
+      bMinX = Math.min(bMinX, im.x);
+      bMinY = Math.min(bMinY, im.y);
+      bMaxX = Math.max(bMaxX, im.x + im.w);
+      bMaxY = Math.max(bMaxY, im.y + im.h);
+    }
+  }
+  return { bMinX, bMinY, bMaxX, bMaxY };
+}
+
 // ==========================================
 // MAIN EXTRACTION
 // ==========================================
-console.log('Analyzing PDF pages 6..195...');
+console.log(`[${profile.id}] Analyzing PDF pages ${profile.lieuxStartPage}..${profile.secretsEndPage}...`);
 const pageInfos = new Map();
-for (let p = 6; p <= 195; p++) {
-  if (p === 153 || p === 154 || p === 189) continue;
+for (let p = profile.lieuxStartPage; p <= profile.secretsEndPage; p++) {
+  if (profile.skipPages.has(p)) continue;
   pageInfos.set(p, await analyzePage(p));
 }
 
-// 1. Group Lieux (pages 6..152)
+// 1. Group Lieux
 const lieuxGroups = [];
 let currentLieu = null;
-for (let p = 6; p <= 152; p++) {
+for (let p = profile.lieuxStartPage; p <= profile.lieuxEndPage; p++) {
+  if (profile.skipPages.has(p)) continue;
   const pi = pageInfos.get(p);
   const tid = pi.tabId;
   if (tid && (!currentLieu || currentLieu.id !== tid)) {
@@ -734,91 +1075,108 @@ for (let p = 6; p <= 152; p++) {
   }
 }
 
-console.log(`Found ${lieuxGroups.length} Lieux.`);
+console.log(`[${profile.id}] Found ${lieuxGroups.length} Lieux.`);
 
 const locations = {};
 const encountersSaved = new Set();
 
 for (const lg of lieuxGroups) {
   const firstPage = pageInfos.get(lg.pages[0]);
-  const maxAllowedX = lg.id === '199' ? 580 : 310;
-  let bMinX = 999, bMinY = 999, bMaxX = -999, bMaxY = -999;
-  for (const im of firstPage.rawImages) {
-    if (im.x >= 45 && im.x + im.w <= maxAllowedX && im.y >= 32 && im.y + im.h <= 355 && im.w > 25 && im.h > 25 && im.w < 580) {
-      bMinX = Math.min(bMinX, im.x); bMinY = Math.min(bMinY, im.y);
-      bMaxX = Math.max(bMaxX, im.x + im.w); bMaxY = Math.max(bMaxY, im.y + im.h);
-    }
-  }
+  const { bMinX, bMinY, bMaxX, bMaxY } = extractBannerBounds(firstPage, lg.id);
   const bannerBox = { x1: bMinX - 4, y1: bMinY - 4, x2: bMaxX + 4, y2: bMaxY + 12 };
   const bannerFile = `${lg.id}.png`;
-  cropPagePng(lg.pages[0], { x1: bMinX, y1: bMinY, x2: bMaxX, y2: bMaxY }, firstPage.vp.height, path.join(OUT_ASSETS, 'locations', bannerFile));
+  cropPagePng(
+    lg.pages[0],
+    { x1: bMinX, y1: bMinY, x2: bMaxX, y2: bMaxY },
+    firstPage.vp.height,
+    path.join(OUT_ASSETS, 'locations', bannerFile)
+  );
 
   // Extract title text inside banner
   const titleItems = firstPage.textItems
-    .filter(it => insideBox(it.x, it.y, bannerBox, 5) && it.h >= 16 && it.str.trim() !== lg.id)
+    .filter((it) => {
+      if (!insideBox(it.x, it.y, bannerBox, 5) || it.h < 16 || it.str.trim() === lg.id) return false;
+      if (profile.titleFont && it.font !== profile.titleFont) return false;
+      if (!profile.wideBannerIds.has(lg.id) && it.x > 308) return false;
+      return true;
+    })
     .sort((a, b) => Math.round(a.y / 10) - Math.round(b.y / 10) || a.x - b.x);
-  const rawTitle = titleItems.map(t => t.str.trim()).join(' ').replace(/\s+/g, ' ').replace(/(^|\s)([A-ZÀ-Ü])\s+([A-ZÀ-Ü]{2,})/g, '$1$2$3');
-  // Title case nicely
-  const name = rawTitle.toLowerCase().replace(/(^|[\s’-])([a-zà-ü])/g, (m, p1, p2) => p1 + p2.toUpperCase()).replace(/\b(De|Du|Des|La|Le|Les|À|L’|D’|En|Sous)\b/g, (m, w, off) => off === 0 ? w : w.toLowerCase());
+  const rawTitle = titleItems
+    .map((t) => t.str.trim())
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .replace(/(^|\s)([A-ZÀ-Ü])\s+([A-ZÀ-Ü]{2,})/g, '$1$2$3');
+  const name = formatLocationName(rawTitle);
 
-  // Separate Special Boxes (RÊVE / CAUCHEMAR / MENHIR) vs normal content lines
   const specialBoxes = [];
   const mainLines = [];
 
   for (const p of lg.pages) {
     const pi = pageInfos.get(p);
-    // Find which mergedRects contain RÊVE/CAUCHEMAR/MENHIR headers
     const allLinesRaw = buildLines(pi, (tok) => {
-      if (p === lg.pages[0] && insideBox(tok.x, tok.y, bannerBox, 5) && (lg.id === '199' || tok.x <= 308)) return false;
-      if (pi.encounterBoxes.some(eb => insideBox(tok.x, tok.y, { ...eb, x1: 426 }, 2))) return false;
-      if (p === 144 && tok.y > 300) return false; // Page 144 Table 1 & Table 2 handled structurally
+      if (p === lg.pages[0] && insideBox(tok.x, tok.y, bannerBox, 5) && (profile.wideBannerIds.has(lg.id) || tok.x <= 308)) {
+        return false;
+      }
+      if (pi.encounterBoxes.some((eb) => insideBox(tok.x, tok.y, { ...eb, x1: 426 }, 2))) return false;
+      if (profile.id === 'avalon' && p === 144 && tok.y > 300) return false;
       return true;
     });
 
     const boxRectsForPage = [];
-    const specialHdrRe = /^(?:RÊVE\s+ET\s+CAUCHEMAR(?:\s+|$)|(?:RÊVE|CAUCHEMAR|MENHIR)$)/i;
+    const specialHdrRe = /^(?:RÊVE\s+(?:ET|&)\s+CAUCHEMAR(?:\s+|$)|(?:RÊVE|CAUCHEMAR|MENHIR)$)/i;
     const stripInlineCombinedHeader = (line) => {
-      let remaining = 'Rêve et Cauchemar';
+      const m = line.rawTextNoIcons.match(/^Rêve\s+(?:et|&)\s+Cauchemar\s*/i);
+      if (!m) return line;
+      let toEat = m[0].replace(/\s+/g, '');
       const newTokens = [];
-      let stripping = true;
       for (const tok of line.tokens) {
-        if (!stripping || tok.kind !== 'text') {
-          stripping = false;
+        if (!toEat || tok.kind !== 'text') {
           newTokens.push(tok);
           continue;
         }
-        const s = tok.str;
-        const m = s.match(/^\s*Rêve\s+et\s+Cauchemar\s*/i);
-        if (m && remaining) {
-          remaining = '';
-          const rest = s.slice(m[0].length);
-          if (rest) newTokens.push({ ...tok, str: rest });
-          stripping = false;
-        } else {
-          newTokens.push(tok);
-          stripping = false;
+        let rem = tok.str;
+        while (rem.length > 0 && toEat.length > 0) {
+          if (/^\s/.test(rem)) {
+            rem = rem.slice(1);
+          } else if (rem[0].toLowerCase() === toEat[0].toLowerCase()) {
+            rem = rem.slice(1);
+            toEat = toEat.slice(1);
+          } else {
+            break;
+          }
+        }
+        if (rem.trim()) {
+          newTokens.push({ ...tok, str: rem.replace(/^\s+/, '') });
         }
       }
-      const plainText = newTokens.map(t => t.kind === 'text' ? t.str : ` [[icon:${t.iconId}]] `).join('').replace(/\s+/g, ' ').trim();
-      const rawTextNoIcons = newTokens.filter(t => t.kind === 'text').map(t => t.str).join('').replace(/\s+/g, ' ').trim();
+      const plainText = newTokens
+        .map((t) => (t.kind === 'text' ? t.str : ` [[icon:${t.iconId}]] `))
+        .join('')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const rawTextNoIcons = newTokens
+        .filter((t) => t.kind === 'text')
+        .map((t) => t.str)
+        .join('')
+        .replace(/\s+/g, ' ')
+        .trim();
       return { ...line, tokens: newTokens, plainText, rawTextNoIcons };
     };
 
     for (const r of pi.mergedRects) {
-      const insideLines = allLinesRaw.filter(l => l.x >= r.x1 - 5 && l.x <= r.x2 + 5 && l.y >= r.y1 && l.y <= r.y2);
-      const hasSpecialHeader = insideLines.some(l => l.y <= r.y2 - 15 && specialHdrRe.test(l.rawTextNoIcons));
+      const insideLines = allLinesRaw.filter((l) => l.x >= r.x1 - 5 && l.x <= r.x2 + 5 && l.y >= r.y1 && l.y <= r.y2);
+      const hasSpecialHeader = insideLines.some((l) => l.y <= r.y2 - 15 && specialHdrRe.test(l.rawTextNoIcons));
       if (hasSpecialHeader) {
-        // Restrict box height to start at header line top (-18pt) so preceding unboxed content is never swallowed
-        const firstHdr = insideLines.find(l => l.y <= r.y2 - 15 && specialHdrRe.test(l.rawTextNoIcons));
+        const firstHdr = insideLines.find((l) => l.y <= r.y2 - 15 && specialHdrRe.test(l.rawTextNoIcons));
         const effectiveRect = { ...r, y1: Math.max(r.y1, firstHdr.y - 22) };
-        const boxLines = insideLines.filter(l => l.y >= effectiveRect.y1);
+        const boxLines = insideLines.filter((l) => l.y >= effectiveRect.y1);
         boxRectsForPage.push(effectiveRect);
-        // Split boxLines into RÊVE, CAUCHEMAR, RÊVE_ET_CAUCHEMAR, MENHIR sub-boxes
-        let curType = null, curBuf = [];
+        let curType = null,
+          curBuf = [];
         for (const il of boxLines) {
           il._page = p;
           il._allColLines = boxLines;
-          if (/^RÊVE\s+ET\s+CAUCHEMAR(?:\s+|$)/i.test(il.rawTextNoIcons)) {
+          if (/^RÊVE\s+(?:ET|&)\s+CAUCHEMAR(?:\s+|$)/i.test(il.rawTextNoIcons)) {
             if (curType && curBuf.length > 0) {
               specialBoxes.push({ type: curType, blocks: parseBlocksFromLines(curBuf, pageInfos) });
             }
@@ -842,19 +1200,28 @@ for (const lg of lieuxGroups) {
       }
     }
 
-    // Collect non-box lines: on first page of Lieu (except 199), col 1's intro before first section goes BEFORE col 0!
-    const col0Lines = allLinesRaw.filter(l => l.col === 0 && !boxRectsForPage.some(r => l.x >= r.x1 - 5 && l.x <= r.x2 + 5 && l.y >= r.y1 && l.y <= r.y2));
-    const col1Lines = allLinesRaw.filter(l => l.col === 1 && !boxRectsForPage.some(r => l.x >= r.x1 - 5 && l.x <= r.x2 + 5 && l.y >= r.y1 && l.y <= r.y2));
-    for (const cl of col0Lines) { cl._page = p; cl._allColLines = col0Lines; }
-    for (const cl of col1Lines) { cl._page = p; cl._allColLines = col1Lines; }
+    const col0Lines = allLinesRaw.filter(
+      (l) => l.col === 0 && !boxRectsForPage.some((r) => l.x >= r.x1 - 5 && l.x <= r.x2 + 5 && l.y >= r.y1 && l.y <= r.y2)
+    );
+    const col1Lines = allLinesRaw.filter(
+      (l) => l.col === 1 && !boxRectsForPage.some((r) => l.x >= r.x1 - 5 && l.x <= r.x2 + 5 && l.y >= r.y1 && l.y <= r.y2)
+    );
+    for (const cl of col0Lines) {
+      cl._page = p;
+      cl._allColLines = col0Lines;
+    }
+    for (const cl of col1Lines) {
+      cl._page = p;
+      cl._allColLines = col1Lines;
+    }
 
-    if (p === lg.pages[0] && lg.id !== '199') {
-      const firstSecInCol1Idx = col1Lines.findIndex(l => l.maxH >= 16 && /^\d{1,2}$/.test(l.rawTextNoIcons) && l.x > 310 && l.x < 335);
+    if (p === lg.pages[0] && !profile.wideBannerIds.has(lg.id)) {
+      const firstSecInCol1Idx = col1Lines.findIndex(
+        (l) => l.maxH >= 16 && /^\d{1,2}$/.test(l.rawTextNoIcons) && l.x > 310 && l.x < 335
+      );
       let introEndIdx = firstSecInCol1Idx === -1 ? col1Lines.length : firstSecInCol1Idx;
-      // Use the PDF intro background box (introBox.y2) when available so multi-paragraph intros stay intact
-      // and col 0 overflow lines below the intro box never leak into intro.
       if (firstPage.introBox && introEndIdx > 0) {
-        const outOfBoxIdx = col1Lines.findIndex(l => l.y > firstPage.introBox.y2 + 3);
+        const outOfBoxIdx = col1Lines.findIndex((l) => l.y > firstPage.introBox.y2 + 3);
         if (outOfBoxIdx !== -1 && outOfBoxIdx < introEndIdx) {
           introEndIdx = outOfBoxIdx;
         }
@@ -862,8 +1229,16 @@ for (const lg of lieuxGroups) {
         for (let k = 0; k < introEndIdx; k++) {
           const cur = col1Lines[k];
           const nxt = k + 1 < introEndIdx ? col1Lines[k + 1] : null;
-          const gap = nxt ? (nxt.y - cur.y) : 0;
-          if (cur.y >= bannerBox.y2 - 35 && /fin de l’exploration|à l’entrée \d+\.?|effectuez un autre choix|remplacez-la par le lieu/i.test(cur.rawTextNoIcons) && nxt && gap > 13.5 && !nxt.rawTextNoIcons.startsWith('o')) {
+          const gap = nxt ? nxt.y - cur.y : 0;
+          if (
+            cur.y >= bannerBox.y2 - 35 &&
+            /fin de l’exploration|à l’entrée \d+\.?|effectuez un autre choix|remplacez-la par le lieu/i.test(
+              cur.rawTextNoIcons
+            ) &&
+            nxt &&
+            gap > 13.5 &&
+            !nxt.rawTextNoIcons.startsWith('o')
+          ) {
             introEndIdx = k + 1;
             break;
           }
@@ -876,7 +1251,6 @@ for (const lg of lieuxGroups) {
       mainLines.push(...col0Lines, ...col1Lines);
     }
 
-    // Crop any encounter box on this page
     for (let ei = 0; ei < pi.encounterBoxes.length; ei++) {
       const eb = pi.encounterBoxes[ei];
       const fname = `enc_p${p}_${ei}.png`;
@@ -894,27 +1268,22 @@ for (const lg of lieuxGroups) {
   const sections = {};
   let currentSecId = null;
   let currentSecLines = [];
-  let currentSecPages = new Set();
 
   function flushSection() {
     if (!currentSecId) return;
     const blocks = parseBlocksFromLines(currentSecLines, pageInfos);
     sections[currentSecId] = { id: currentSecId, blocks, _lines: currentSecLines };
     currentSecLines = [];
-    currentSecPages = new Set();
   }
 
   for (const l of mainLines) {
-    // Detect section header: large bold number at column left margin (56, 65, 314, 323)
     const isColStart = l.x < 78 || (l.x > 305 && l.x < 335);
     const isSecNum = l.maxH >= 16 && /^\d{1,2}$/.test(l.rawTextNoIcons) && isColStart;
     if (isSecNum) {
       flushSection();
       currentSecId = l.rawTextNoIcons;
-      currentSecPages.add(l._page);
     } else if (currentSecId) {
       currentSecLines.push(l);
-      currentSecPages.add(l._page);
     } else {
       introLines.push(l);
     }
@@ -923,8 +1292,8 @@ for (const lg of lieuxGroups) {
 
   const introBlocks = parseBlocksFromLines(introLines, pageInfos);
 
-  // Special Page 144 (Lieu 199 TUATHAN) Tables!
-  if (lg.id === '199' && sections['1']) {
+  // Special Avalon Page 144 (Lieu 199 TUATHAN) Tables
+  if (profile.id === 'avalon' && lg.id === '199' && sections['1']) {
     sections['1'].blocks.push(
       {
         type: 'table',
@@ -938,8 +1307,8 @@ for (const lg of lieuxGroups) {
         ],
         footerRow: {
           label: '5–6',
-          text: 'Résolvez 1 rencontre violette, puis lancez de nouveau les dés. Si vous obtenez ce résultat la seconde fois, gagnez 1 pion Quête à la place.'
-        }
+          text: 'Résolvez 1 rencontre violette, puis lancez de nouveau les dés. Si vous obtenez ce résultat la seconde fois, gagnez 1 pion Quête à la place.',
+        },
       },
       {
         type: 'table',
@@ -953,8 +1322,8 @@ for (const lg of lieuxGroups) {
         ],
         footerRow: {
           label: '5–6',
-          text: 'Piochez 2 rencontres violettes et résolvez celle dotée de la valeur la plus élevée, puis lancez de nouveau les dés. Si vous obtenez ce résultat la seconde fois, gagnez 1 pion Quête à la place.'
-        }
+          text: 'Piochez 2 rencontres violettes et résolvez celle dotée de la valeur la plus élevée, puis lancez de nouveau les dés. Si vous obtenez ce résultat la seconde fois, gagnez 1 pion Quête à la place.',
+        },
       }
     );
   }
@@ -964,16 +1333,20 @@ for (const lg of lieuxGroups) {
     const pi = pageInfos.get(p);
     if (!pi._encFiles) continue;
     for (const ef of pi._encFiles) {
-      let bestSec = null, bestMaxY = -1;
+      let bestSec = null,
+        bestMaxY = -1;
       for (const sec of Object.values(sections)) {
-        const ys = sec._lines.filter(l => l._page === p && l.col === 1 && l.y < ef.y).map(l => l.y);
+        const ys = sec._lines.filter((l) => l._page === p && l.col === 1 && l.y < ef.y).map((l) => l.y);
         if (ys.length > 0) {
           const my = Math.max(...ys);
-          if (my > bestMaxY) { bestMaxY = my; bestSec = sec; }
+          if (my > bestMaxY) {
+            bestMaxY = my;
+            bestSec = sec;
+          }
         }
       }
       if (bestSec) {
-        bestSec.blocks.push({ type: 'encounter', src: `/journal-assets/encounters/${ef.fname}` });
+        bestSec.blocks.push({ type: 'encounter', src: `${ASSET_PREFIX}/encounters/${ef.fname}` });
         ef._attached = true;
       }
     }
@@ -985,24 +1358,26 @@ for (const lg of lieuxGroups) {
     name: name || `Lieu ${lg.id}`,
     pageStart: lg.pages[0],
     pageEnd: lg.pages[lg.pages.length - 1],
-    bannerSrc: `/journal-assets/locations/${bannerFile}`,
+    bannerSrc: `${ASSET_PREFIX}/locations/${bannerFile}`,
     intro: introBlocks,
     sections,
-    specialBoxes
+    specialBoxes,
   };
 }
 
-// 2. Parse Secrets (pages 155..195)
+// 2. Parse Secrets
 const secretLines = [];
-for (let p = 155; p <= 195; p++) {
-  if (p === 189) continue;
+for (let p = profile.secretsStartPage; p <= profile.secretsEndPage; p++) {
+  if (profile.skipPages.has(p)) continue;
   const pi = pageInfos.get(p);
   const allLinesRaw = buildLines(pi, (tok) => {
-    if (pi.encounterBoxes.some(eb => insideBox(tok.x, tok.y, { ...eb, x1: 426 }, 2))) return false;
+    if (pi.encounterBoxes.some((eb) => insideBox(tok.x, tok.y, { ...eb, x1: 426 }, 2))) return false;
+    if (profile.id === 'lk' && p === 179 && tok.y >= 320 && tok.y <= 505) return false;
     return true;
   });
-  for (const col of [0, 1]) {
-    const colLines = allLinesRaw.filter(l => l.col === col);
+  const colsToScan = profile.singleColPages.has(p) ? [0] : [0, 1];
+  for (const col of colsToScan) {
+    const colLines = allLinesRaw.filter((l) => l.col === col);
     for (const cl of colLines) {
       cl._page = p;
       cl._allColLines = colLines;
@@ -1033,7 +1408,10 @@ function flushSecret() {
 }
 
 for (const l of secretLines) {
-  const isColStart = l.x < 78 || (l.x > 305 && l.x < 335) || (l._page === 195 && l.rawTextNoIcons === '801');
+  const isColStart =
+    l.x < 78 ||
+    (l.x > 305 && l.x < 335) ||
+    (profile.singleColPages.has(l._page) && l.rawTextNoIcons === profile.finalEntryId);
   const isSecretNum = l.maxH >= 16 && /^\d{1,3}$/.test(l.rawTextNoIcons) && isColStart;
   if (isSecretNum) {
     flushSecret();
@@ -1044,29 +1422,95 @@ for (const l of secretLines) {
 }
 flushSecret();
 
-// Attach encounter cards in Secrets by closest col 1 secret directly above ef.y
-for (let p = 155; p <= 195; p++) {
-  if (p === 189) continue;
+// Special LK Page 179 (Secret 671) Table — placed before Secret 671's encounter card
+if (profile.id === 'lk' && secrets['671']) {
+  secrets['671'].blocks.push({
+    type: 'table',
+    title: 'Bonus de caractéristiques',
+    rowHeaderLabel: 'Niveau de Caractéristique',
+    interactive: false,
+    headers: ['Empathie', 'Prudence', 'Spiritualité'],
+    rows: [
+      {
+        label: '3',
+        cells: [
+          [
+            { t: 'icon', id: 'combat', label: 'Symbole Combat' },
+            { t: 'text', v: ' Annulez 1 ', bold: true },
+            { t: 'icon', id: 'degats', label: 'Dégât' },
+          ],
+          'Piochez 1 carte supplémentaire lors de la phase de Fin de Tour.',
+          'Au début de la rencontre, gagnez 8 Mag.',
+        ],
+      },
+      {
+        label: '4',
+        cells: [
+          [
+            { t: 'icon', id: 'combat', label: 'Symbole Combat' },
+            { t: 'text', v: ' Considérez les ', bold: true },
+            { t: 'icon', id: 'degats_rouge', label: 'Dégât rouge' },
+            { t: 'text', v: ' comme des ', bold: true },
+            { t: 'icon', id: 'degats', label: 'Dégât' },
+            { t: 'text', v: '.', bold: true },
+          ],
+          'Vous n’avez pas à défausser de cartes lors de la phase de Fin de Tour.',
+          [
+            { t: 'text', v: 'Quand vous jouez une carte, gagnez ', bold: true },
+            { t: 'icon', id: 'marqueur', label: 'Marqueur de combat' },
+          ],
+        ],
+      },
+      {
+        label: '5',
+        cells: [
+          'Jouer la première carte lors de l’activation de chaque personnage ne fait pas avancer le cadran de Quête.',
+          'Tous les membres du groupe ignorent les pions Quête sur la rencontre.',
+          'Tous les membres du groupe peuvent relier les clés magiques sans payer de Mag.',
+        ],
+      },
+    ],
+  });
+}
+
+// Attach encounter cards in Secrets by closest col 1 secret directly above ef.y (or fallback to any-col secret above ef.y)
+for (let p = profile.secretsStartPage; p <= profile.secretsEndPage; p++) {
+  if (profile.skipPages.has(p)) continue;
   const pi = pageInfos.get(p);
   if (!pi._encFiles) continue;
   for (const ef of pi._encFiles) {
-    let bestSec = null, bestMaxY = -1;
+    let bestSec = null,
+      bestMaxY = -1;
     for (const sec of Object.values(secrets)) {
-      const ys = sec._lines.filter(l => l._page === p && l.col === 1 && l.y < ef.y).map(l => l.y);
+      const ys = sec._lines.filter((l) => l._page === p && l.col === 1 && l.y < ef.y).map((l) => l.y);
       if (ys.length > 0) {
         const my = Math.max(...ys);
-        if (my > bestMaxY) { bestMaxY = my; bestSec = sec; }
+        if (my > bestMaxY) {
+          bestMaxY = my;
+          bestSec = sec;
+        }
+      }
+    }
+    if (!bestSec) {
+      for (const sec of Object.values(secrets)) {
+        const ys = sec._lines.filter((l) => l._page === p && l.y < ef.y).map((l) => l.y);
+        if (ys.length > 0) {
+          const my = Math.max(...ys);
+          if (my > bestMaxY) {
+            bestMaxY = my;
+            bestSec = sec;
+          }
+        }
       }
     }
     if (bestSec) {
-      bestSec.blocks.push({ type: 'encounter', src: `/journal-assets/encounters/${ef.fname}` });
+      bestSec.blocks.push({ type: 'encounter', src: `${ASSET_PREFIX}/encounters/${ef.fname}` });
       ef._attached = true;
     }
   }
 }
 for (const sec of Object.values(secrets)) delete sec._lines;
 
-// Attach any remaining unattached encounters (safety fallback)
 for (const [p, pi] of pageInfos.entries()) {
   if (pi._encFiles) {
     for (const ef of pi._encFiles) {
@@ -1107,9 +1551,16 @@ function recordStatus(rawName, partNum) {
 }
 function scanBlocksForStatuses(blocks) {
   for (const b of blocks) {
-    const runLists = b.runs ? [b.runs] : b.items ? b.items.flatMap(it => [it.runs, ...(it.subitems || []).map(s => s.runs)]) : [];
+    const runLists = b.runs
+      ? [b.runs]
+      : b.items
+        ? b.items.flatMap((it) => [it.runs, ...(it.subitems || []).map((s) => s.runs)])
+        : [];
     for (const runs of runLists) {
-      const txt = runs.filter(r => r.t === 'text').map(r => r.v).join('');
+      const txt = runs
+        .filter((r) => r.t === 'text')
+        .map((r) => r.v)
+        .join('');
       for (const m of txt.matchAll(/(?:(\d+)\s*(?:re|e)\s+partie\s+du\s+)?statut\s*«\s*([^»]+)\s*»/gi)) {
         recordStatus(m[2], m[1] ? Number(m[1]) : 1);
       }
@@ -1129,20 +1580,19 @@ for (const sec of Object.values(secrets)) {
   scanBlocksForStatuses(sec.blocks);
 }
 
-const statuses = [...statusMap.values()]
-  .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+const statuses = [...statusMap.values()].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 
 const outputObj = {
   icons: iconsRegistry,
   statuses,
   locations,
-  secrets
+  secrets,
 };
 
-const jsContent = `// Auto-generated from Tainted Grail FR Exploration Journal PDF by scripts/extract_journal.mjs\nexport const JOURNAL_DATA = ${JSON.stringify(outputObj, null, 2)};\n`;
+const jsContent = `// Auto-generated from Tainted Grail FR Exploration Journal PDF (${profile.label}) by scripts/extract_journal.mjs\nexport const ${profile.exportName} = ${JSON.stringify(outputObj, null, 2)};\n`;
 fs.writeFileSync(OUT_DATA, jsContent);
 
-console.log(`Done!`);
+console.log(`Done [${profile.id}]!`);
 console.log(`- Locations: ${Object.keys(locations).length}`);
 console.log(`- Secrets: ${Object.keys(secrets).length}`);
 console.log(`- Statuses: ${statuses.length}`);

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, Download, Upload, X } from 'lucide-react';
-import { JOURNAL_DATA } from './data/journalData.js';
+import { ArrowRight, Check, ChevronDown, Download, Upload, X } from 'lucide-react';
+import { CAMPAIGN_LIST } from './data/campaigns';
 import { AmbientAudioBar } from './components/AmbientAudioBar';
 import { ExplorationView } from './components/ExplorationView';
 import { IndexView } from './components/IndexView';
@@ -9,14 +9,18 @@ import { StatusTrackerView } from './components/StatusTrackerView';
 import { useAppRouter } from './hooks/useAppRouter';
 import { useCompanionState } from './hooks/useCompanionState';
 import { useUmamiSession } from './hooks/useUmamiSession';
-import type { NavTarget } from './types/journal';
+import type { CampaignId, CompanionSaveState, NavTarget } from './types/journal';
 import { trackEvent } from './utils/analytics';
 import { routeToTarget, targetToRoute } from './utils/router';
 import { normalizeLocationInitialTarget } from './utils/textParser';
 
 export default function App() {
   const {
+    campaign,
+    campaignId,
+    setCampaignId,
     state,
+    getSavedCurrent,
     navigateTo,
     finishExploration,
     syncCurrentFromRoute,
@@ -29,26 +33,50 @@ export default function App() {
     importSave,
   } = useCompanionState();
 
-  const { route, modal, navigateRoute, openModal, closeModal } = useAppRouter(state.current);
+  const { route, modal, navigateRoute, openModal, closeModal } = useAppRouter(getSavedCurrent);
   useUmamiSession(route, modal);
 
   const [jumpOpen, setJumpOpen] = useState(false);
   const [jumpType, setJumpType] = useState<'location' | 'secret'>('location');
   const [jumpCode, setJumpCode] = useState('');
   const [jumpError, setJumpError] = useState('');
+  const [campaignMenuOpen, setCampaignMenuOpen] = useState(false);
   const [footerNotice, setFooterNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const footerImportRef = useRef<HTMLInputElement>(null);
+  const campaignMenuRef = useRef<HTMLDivElement>(null);
 
   const tab = route.kind === 'index' ? 'index' : 'exploration';
   const statusesOpen = modal === 'statuses';
   const notesOpen = modal === 'notes';
   const musicOpen = modal === 'music';
 
-  // Keep persisted exploration state synchronized with URL route (deep links + Back/Forward)
+  // Keep active campaign and persisted exploration state synchronized with URL route
   useEffect(() => {
-    if (route.kind === 'index') return;
-    syncCurrentFromRoute(routeToTarget(route));
-  }, [route, syncCurrentFromRoute]);
+    if (route.campaignId !== campaignId) {
+      setCampaignId(route.campaignId);
+    }
+    if (route.kind !== 'index') {
+      syncCurrentFromRoute(routeToTarget(route), route.campaignId);
+    }
+  }, [route, campaignId, setCampaignId, syncCurrentFromRoute]);
+
+  useEffect(() => {
+    if (!campaignMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (campaignMenuRef.current && !campaignMenuRef.current.contains(e.target as Node)) {
+        setCampaignMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCampaignMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [campaignMenuOpen]);
 
   useEffect(() => {
     if (!statusesOpen && !notesOpen && !jumpOpen) return;
@@ -62,39 +90,45 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [statusesOpen, notesOpen, jumpOpen, closeModal]);
 
+  const handleSelectCampaign = useCallback(
+    (nextId: CampaignId) => {
+      setCampaignMenuOpen(false);
+      if (nextId === campaignId && route.campaignId === nextId) return;
+      setCampaignId(nextId);
+      setJumpError('');
+      setJumpCode('');
+      navigateRoute(targetToRoute(getSavedCurrent(nextId), nextId));
+    },
+    [campaignId, route.campaignId, setCampaignId, navigateRoute, getSavedCurrent]
+  );
+
   const handleNavigate = useCallback(
     (target: NavTarget) => {
       navigateTo(target);
-      navigateRoute(targetToRoute(target));
+      navigateRoute(targetToRoute(target, campaignId));
     },
-    [navigateTo, navigateRoute]
+    [navigateTo, navigateRoute, campaignId]
   );
 
   const handleFinishExploration = useCallback(() => {
     finishExploration();
-    navigateRoute({ kind: 'home' });
-  }, [finishExploration, navigateRoute]);
+    navigateRoute({ kind: 'home', campaignId });
+  }, [finishExploration, navigateRoute, campaignId]);
 
   const handleGoToExplorationTab = useCallback(() => {
-    navigateRoute(targetToRoute(state.current));
-  }, [navigateRoute, state.current]);
+    navigateRoute(targetToRoute(state.current, campaignId));
+  }, [navigateRoute, state.current, campaignId]);
 
   const handleImportWithRouting = useCallback(
     (rawJson: string): boolean => {
-      const ok = importSave(rawJson);
-      if (ok) {
-        try {
-          const parsed = JSON.parse(rawJson) as { current?: NavTarget | null };
-          if (parsed.current !== undefined) {
-            navigateRoute(targetToRoute(parsed.current));
-          }
-        } catch {
-          // Ignore secondary parse failures
-        }
+      const result = importSave(rawJson);
+      if (result.ok) {
+        const targetId = result.campaignId ?? campaignId;
+        navigateRoute(targetToRoute(result.current ?? null, targetId));
       }
-      return ok;
+      return result.ok;
     },
-    [importSave, navigateRoute]
+    [importSave, navigateRoute, campaignId]
   );
 
   const handleJumpSubmit = (e: React.FormEvent) => {
@@ -106,16 +140,16 @@ export default function App() {
     }
     let jumpTarget = cleaned;
     if (jumpType === 'location') {
-      if (!JOURNAL_DATA.locations[cleaned]) {
+      if (!campaign.data.locations[cleaned]) {
         setJumpError(`Le lieu ${cleaned} n’existe pas.`);
         return;
       }
-      handleNavigate(normalizeLocationInitialTarget(cleaned));
+      handleNavigate(normalizeLocationInitialTarget(cleaned, campaign.data));
     } else {
       const normalized = String(Number.parseInt(cleaned, 10));
-      const targetId = JOURNAL_DATA.secrets[normalized]
+      const targetId = campaign.data.secrets[normalized]
         ? normalized
-        : JOURNAL_DATA.secrets[cleaned]
+        : campaign.data.secrets[cleaned]
           ? cleaned
           : null;
       if (!targetId) {
@@ -126,6 +160,7 @@ export default function App() {
       handleNavigate({ kind: 'secret', secretId: targetId });
     }
     trackEvent('jump-submit', {
+      campaign: campaign.id,
       type: jumpType,
       target: jumpTarget,
     });
@@ -135,14 +170,15 @@ export default function App() {
   };
 
   const handleExportAll = () => {
-    trackEvent('save-export', { origin: 'footer' });
-    const blob = new Blob([JSON.stringify(state, null, 2)], {
+    trackEvent('save-export', { origin: 'footer', campaign: campaign.id });
+    const payload: CompanionSaveState = { ...state, campaignId: campaign.id };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `tainted-grail-avalon-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `${campaign.exportFilenamePrefix}-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -169,20 +205,80 @@ export default function App() {
     <div className="min-h-screen bg-[#111317] text-[#ede7dc] flex flex-col">
       {/* Top Bar: strict 3-zone contract */}
       <header className="border-b border-white/10 bg-[#14161b]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 sm:gap-8">
-          {/* Zone 1: Brand wordmark */}
-          <button
-            type="button"
-            onClick={handleGoToExplorationTab}
-            className="font-display text-sm sm:text-base font-bold tracking-wide text-[#f3ede2] hover:text-[#e2b874] transition-colors truncate min-w-0 cursor-pointer text-left"
-          >
-            Tainted Grail - Chute d'Avalon - Compagnon
-          </button>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2.5 sm:gap-6">
+          {/* Zone 1: Brand wordmark + discreet campaign selector */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onClick={handleGoToExplorationTab}
+              className="hidden md:inline font-display text-base font-bold tracking-wide text-[#f3ede2] hover:text-[#e2b874] transition-colors whitespace-nowrap cursor-pointer"
+            >
+              Tainted Grail
+            </button>
+
+            <span className="hidden md:inline text-white/20 select-none" aria-hidden="true">
+              /
+            </span>
+
+            <div className="relative min-w-0" ref={campaignMenuRef}>
+              <button
+                type="button"
+                aria-label={`Campagne active : ${campaign.name}`}
+                aria-haspopup="listbox"
+                aria-expanded={campaignMenuOpen}
+                onClick={() => setCampaignMenuOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-white/12 bg-[#181b21] hover:border-[#d4a359]/55 text-xs sm:text-sm font-medium text-[#e2b874] transition-colors max-w-full cursor-pointer"
+              >
+                <span className="truncate max-w-[120px] sm:max-w-none">{campaign.name}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 text-[#a8a095] transition-transform ${
+                    campaignMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {campaignMenuOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Choisir une campagne"
+                  className="absolute left-0 top-full mt-1.5 z-40 w-64 rounded-lg border border-white/15 bg-[#181b21] shadow-xl py-1"
+                >
+                  {CAMPAIGN_LIST.map((item) => {
+                    const selected = item.id === campaignId;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="option"
+                        aria-selected={selected}
+                        onClick={() => handleSelectCampaign(item.id)}
+                        className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                          selected
+                            ? 'bg-[#d4a359]/12 text-[#f3ede2]'
+                            : 'text-[#c9c1b4] hover:bg-white/5 hover:text-[#ede7dc]'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="font-display text-xs sm:text-sm font-semibold truncate">
+                            {item.name}
+                          </div>
+                          <div className="text-[11px] font-mono-num text-[#8d857b]">
+                            Lieux {item.locationRangeLabel} · Secrets {item.secretRangeLabel}
+                          </div>
+                        </div>
+                        {selected && <Check className="w-3.5 h-3.5 text-[#d4a359] shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
 
           {/* Zone 2: Concise single-line nav links */}
           <nav
             aria-label="Navigation principale"
-            className="flex items-center gap-4 sm:gap-6 overflow-x-auto"
+            className="flex items-center gap-3.5 sm:gap-6 shrink-0"
           >
             <button
               type="button"
@@ -197,7 +293,7 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => navigateRoute({ kind: 'index' })}
+              onClick={() => navigateRoute({ kind: 'index', campaignId })}
               className={`py-1 text-xs sm:text-sm font-medium transition-colors border-b-2 whitespace-nowrap shrink-0 cursor-pointer ${
                 tab === 'index'
                   ? 'text-[#e2b874] border-[#d4a359]'
@@ -213,11 +309,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                trackEvent('jump-open');
+                trackEvent('jump-open', { campaign: campaign.id });
                 setJumpError('');
                 setJumpOpen(true);
               }}
-              className="px-3.5 py-1.5 rounded-md bg-[#d4a359] text-[#14161a] text-xs font-semibold hover:bg-[#e2b874] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-3 sm:px-3.5 py-1.5 rounded-md bg-[#d4a359] text-[#14161a] text-xs font-semibold hover:bg-[#e2b874] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Aller à
             </button>
@@ -254,7 +350,9 @@ export default function App() {
       <footer className="border-t border-white/10 bg-[#14161b]/70">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="text-xs text-[#9c9489] flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span>Sauvegarde locale : exploration en cours, notes et statuts</span>
+            <span>
+              Sauvegarde locale ({campaign.name}) : exploration en cours, notes et statuts
+            </span>
             {footerNotice && (
               <span className={footerNotice.ok ? 'text-[#89c997]' : 'text-[#e5897d]'}>
                 {footerNotice.text}
@@ -342,7 +440,7 @@ export default function App() {
               onAddCustomStatus={addCustomStatus}
               onResetCampaign={() => {
                 resetCampaign();
-                navigateRoute({ kind: 'home' });
+                navigateRoute({ kind: 'home', campaignId });
               }}
               onClose={closeModal}
             />
@@ -364,9 +462,12 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4">
-              <h2 className="font-display text-lg font-semibold text-[#f3ede2]">
-                Accès direct
-              </h2>
+              <div>
+                <h2 className="font-display text-lg font-semibold text-[#f3ede2]">
+                  Accès direct
+                </h2>
+                <p className="text-xs text-[#9c9489]">{campaign.name}</p>
+              </div>
               <button
                 type="button"
                 onClick={() => setJumpOpen(false)}
@@ -390,7 +491,7 @@ export default function App() {
                     : 'text-[#b8b0a4] hover:text-[#ede7dc]'
                 }`}
               >
-                Lieu (101–199)
+                Lieu ({campaign.locationRangeLabel})
               </button>
               <button
                 type="button"
@@ -404,7 +505,7 @@ export default function App() {
                     : 'text-[#b8b0a4] hover:text-[#ede7dc]'
                 }`}
               >
-                Secret (1–801)
+                Secret ({campaign.secretRangeLabel})
               </button>
             </div>
 
@@ -419,7 +520,11 @@ export default function App() {
                     setJumpCode(e.target.value.replace(/\D/g, ''));
                     if (jumpError) setJumpError('');
                   }}
-                  placeholder={jumpType === 'location' ? 'Ex. 101, 153, 199' : 'Ex. 507, 696'}
+                  placeholder={
+                    jumpType === 'location'
+                      ? `Ex. ${campaign.locationPlaceholders}`
+                      : `Ex. ${campaign.secretPlaceholders}`
+                  }
                   className="flex-1 px-3 py-2 rounded-md bg-[#111317] border border-white/15 text-sm font-mono-num text-[#ede7dc] placeholder:text-[#6f685f] focus:border-[#d4a359] focus:outline-none"
                 />
                 <button

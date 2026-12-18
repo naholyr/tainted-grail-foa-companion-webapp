@@ -1,0 +1,23 @@
+Contexte :
+Le projet supporte déjà plusieurs campagnes (La Chute d'Avalon et Le Dernier Chevalier). Je veux maintenant intégrer la campagne « L'Âge des Légendes » à partir du PDF français :
+`exploration-journal/FR - TG_AoL_Journal_210x280mm_bleeds5mm [corrected_23_06_2025]_lowres.pdf`
+
+Commence par examiner l'architecture multi-campagnes en place :
+- `scripts/extract_journal.mjs` (système de profils par campagne)
+- `scripts/generate_narration.mjs`
+- Le registre de campagnes, le routeur, le parseur de texte/statuts et les types dans `src/`
+
+Tâches :
+1. **Inspecter le PDF de L'Âge des Légendes** :
+   - Repère la structure exacte : plage des Lieux, plage des Secrets, éventuelles pages ignorées, tableaux ou pages particulières.
+   - Vérifie l'encodage des caractères (`normalizeChars`), les polices gras/italique, les coordonnées (onglets, colonnes, bannières, cadrans, rencontres) et les éventuels nouveaux types d'encadrés ou icônes propres à cette campagne.
+2. **Ajouter le profil de campagne et extraire** :
+   - Ajoute la configuration `aol` dans `scripts/extract_journal.mjs` (et étends les types/composants UI uniquement si le journal contient de nouveaux types de blocs, encadrés ou icônes).
+   - Lance l'extraction vers le fichier de données et le dossier d'assets dédiés à L'Âge des Légendes.
+   - Contrôle la qualité de l'extraction : aucun lieu/secret manquant, pas de coupure de mot/césure cassée, statuts extraits proprement, cadrans et rencontres bien rattachés.
+3. **Intégrer dans l'app et la narration** :
+   - Enregistre L'Âge des Légendes dans le registre/sélecteur de campagnes et le routeur.
+   - Assure la compatibilité de `scripts/generate_narration.mjs --campaign=aol --dry-run`.
+
+Validation attendue :
+- `npm run lint`, `npm run build`, validation `--dry-run` de la narration, et vérification rapide de la navigation dans l'app sur les lieux, secrets et cadrans de L'Âge des Légendes.

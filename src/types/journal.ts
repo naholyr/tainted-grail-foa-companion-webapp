@@ -1,3 +1,5 @@
+export type CampaignId = 'avalon' | 'lk';
+
 export type IconDef =
   | {
       kind: 'img';
@@ -37,12 +39,14 @@ export interface EncounterBlock {
 
 export interface TableRow {
   label: string;
-  cells: string[];
+  cells: Array<string | TextRun[]>;
 }
 
 export interface TableBlock {
   type: 'table';
   title: string;
+  rowHeaderLabel?: string;
+  interactive?: boolean;
   headers: string[];
   rows: TableRow[];
   footerRow?: {
@@ -132,6 +136,7 @@ export interface PlayerNote {
 
 export interface CompanionSaveState {
   version?: number;
+  campaignId?: CampaignId;
   current: NavTarget | null;
   history: NavTarget[];
   checkedStatuses: Record<string, number[]>;

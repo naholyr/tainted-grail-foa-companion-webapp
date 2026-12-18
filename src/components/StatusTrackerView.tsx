@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Check, Plus, RotateCcw, Search, X } from 'lucide-react';
-import { JOURNAL_DATA } from '../data/journalData.js';
+import { useCompanionState } from '../hooks/useCompanionState';
 import type { StatusDefinition } from '../types/journal';
 
 interface StatusTrackerViewProps {
@@ -22,6 +22,7 @@ export function StatusTrackerView({
   onResetCampaign,
   onClose,
 }: StatusTrackerViewProps) {
+  const { campaign } = useCompanionState();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<StatusFilter>('all');
   const [newName, setNewName] = useState('');
@@ -29,9 +30,9 @@ export function StatusTrackerView({
   const [confirmReset, setConfirmReset] = useState(false);
 
   const allStatuses = useMemo(() => {
-    const merged = [...JOURNAL_DATA.statuses, ...customStatuses];
+    const merged = [...campaign.data.statuses, ...customStatuses];
     return merged.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-  }, [customStatuses]);
+  }, [campaign.data, customStatuses]);
 
   const activeCount = useMemo(
     () => allStatuses.filter((st) => (checkedStatuses[st.name] || []).length > 0).length,
@@ -67,7 +68,7 @@ export function StatusTrackerView({
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-white/10">
         <div className="space-y-1">
           <h2 className="font-display text-xl sm:text-2xl font-bold text-[#f3ede2]">
-            Statuts de campagne
+            Statuts de campagne · {campaign.name}
           </h2>
           <p className="text-sm text-[#a8a095]">
             <span className="font-mono-num text-[#d4a359]">{activeCount}</span> actifs ·{' '}
@@ -214,7 +215,7 @@ export function StatusTrackerView({
         </div>
       )}
 
-      {/* Add Custom Status (placed at bottom for exceptional cases) */}
+      {/* Add Custom Status */}
       <form
         onSubmit={handleAdd}
         className="pt-4 border-t border-white/10 flex flex-wrap items-end gap-3"

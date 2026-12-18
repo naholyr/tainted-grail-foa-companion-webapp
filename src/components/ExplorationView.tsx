@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, Eye, EyeOff, Plus } from 'lucide-react';
-import { JOURNAL_DATA } from '../data/journalData.js';
+import { useCompanionState } from '../hooks/useCompanionState';
 import type { NavTarget, PlayerNote, SpecialBox } from '../types/journal';
 import { trackEvent } from '../utils/analytics';
 import { assetUrl } from '../utils/assetUrl';
@@ -271,28 +271,32 @@ export function ExplorationView({
   checkedStatuses,
   notes,
   onNavigate,
-  onBack,
   onFinishExploration,
   onSetStatusParts,
   onUpsertNote,
   onOpenStatuses,
   onOpenNotes,
 }: ExplorationViewProps) {
+  const { campaign } = useCompanionState();
   const [bannerError, setBannerError] = useState(false);
   const [quickNoteTitle, setQuickNoteTitle] = useState('');
   const [quickNoteBody, setQuickNoteBody] = useState('');
   const [noteSavedNotice, setNoteSavedNotice] = useState(false);
   const [directLocCode, setDirectLocCode] = useState('');
   const [directLocError, setDirectLocError] = useState('');
-  const { getTrack } = useNarrationManifest();
+  const { getTrack } = useNarrationManifest(campaign.audioBasePath);
 
   const activeLocationId = current?.kind === 'location' ? current.locationId : null;
-  const loc = activeLocationId ? JOURNAL_DATA.locations[activeLocationId] : null;
-  const secret = current?.kind === 'secret' ? JOURNAL_DATA.secrets[current.secretId] : null;
+  const loc = activeLocationId ? campaign.data.locations[activeLocationId] : null;
+  const secret = current?.kind === 'secret' ? campaign.data.secrets[current.secretId] : null;
 
   useEffect(() => {
     setBannerError(false);
-  }, [activeLocationId]);
+  }, [campaign.id, activeLocationId]);
+
+  useEffect(() => {
+    setDirectLocError('');
+  }, [campaign.id]);
 
   const sortedSectionIds = loc
     ? Object.keys(loc.sections).sort((a, b) => Number(a) - Number(b))
@@ -322,7 +326,11 @@ export function ExplorationView({
     if (!quickNoteBody.trim() && !quickNoteTitle.trim()) return;
     const title =
       quickNoteTitle.trim() ||
-      (loc ? `Note — ${loc.id} ${loc.name}` : current?.kind === 'secret' ? `Note — Secret ${current.secretId}` : 'Note de campagne');
+      (loc
+        ? `Note — ${loc.id} ${loc.name}`
+        : current?.kind === 'secret'
+          ? `Note — Secret ${current.secretId}`
+          : 'Note de campagne');
     onUpsertNote({
       id: `note_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       title,
@@ -330,6 +338,7 @@ export function ExplorationView({
       locationId: activeNoteTargetId,
     });
     trackEvent('note-quick-add', {
+      campaign: campaign.id,
       hasLocation: Boolean(activeNoteTargetId),
       locationId: activeNoteTargetId || 'none',
     });
@@ -355,17 +364,19 @@ export function ExplorationView({
     e.preventDefault();
     const cleaned = directLocCode.replace(/\D/g, '');
     if (!cleaned) {
-      setDirectLocError('Indiquez un numéro de lieu (ex. 101, 153, 199).');
+      setDirectLocError(`Indiquez un numéro de lieu (ex. ${campaign.locationPlaceholders}).`);
       return;
     }
-    if (!JOURNAL_DATA.locations[cleaned]) {
+    if (!campaign.data.locations[cleaned]) {
       setDirectLocError(`Le lieu ${cleaned} n’existe pas dans le journal.`);
       return;
     }
     setDirectLocCode('');
     setDirectLocError('');
-    onNavigate(normalizeLocationInitialTarget(cleaned));
+    onNavigate(normalizeLocationInitialTarget(cleaned, campaign.data));
   };
+
+  const isWideBanner = Boolean(loc && campaign.wideBannerLocationIds.includes(loc.id));
 
   return (
     <div className="space-y-6">
@@ -376,6 +387,9 @@ export function ExplorationView({
           {current === null ? (
             <div className="rounded-lg border border-white/10 bg-[#181b21] p-6 sm:p-8 space-y-5">
               <div className="space-y-2">
+                <p className="text-xs font-medium tracking-wider uppercase text-[#d4a359]">
+                  {campaign.name}
+                </p>
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#f3ede2] tracking-wide">
                   Aucune exploration en cours
                 </h1>
@@ -395,7 +409,7 @@ export function ExplorationView({
                       setDirectLocCode(e.target.value.replace(/\D/g, ''));
                       if (directLocError) setDirectLocError('');
                     }}
-                    placeholder="Lieu (ex. 101, 153, 199)"
+                    placeholder={`Lieu (ex. ${campaign.locationPlaceholders})`}
                     className="flex-1 px-3.5 py-2.5 rounded-md bg-[#111317] border border-white/15 text-sm font-mono-num text-[#ede7dc] placeholder:text-[#6f685f] focus:border-[#d4a359] focus:outline-none"
                   />
                   <button
@@ -415,7 +429,11 @@ export function ExplorationView({
             <>
               {/* Location Header */}
               <div className="rounded-lg border border-white/10 bg-[#181b21] p-5 flex flex-col sm:flex-row gap-5 items-start">
-                <div className={`shrink-0 overflow-hidden rounded-md border border-white/12 bg-[#121418] ${loc.id === '199' ? 'w-full sm:w-64' : 'w-44 sm:w-48'}`}>
+                <div
+                  className={`shrink-0 overflow-hidden rounded-md border border-white/12 bg-[#121418] ${
+                    isWideBanner ? 'w-full sm:w-64' : 'w-44 sm:w-48'
+                  }`}
+                >
                   {!bannerError ? (
                     <img
                       src={assetUrl(loc.bannerSrc)}
@@ -542,7 +560,9 @@ export function ExplorationView({
                     </p>
                     <button
                       type="button"
-                      onClick={() => onNavigate(normalizeLocationInitialTarget(loc.id))}
+                      onClick={() =>
+                        onNavigate(normalizeLocationInitialTarget(loc.id, campaign.data))
+                      }
                       className="px-4 py-2 rounded-md bg-[#d4a359] text-[#14161a] text-xs font-semibold cursor-pointer"
                     >
                       Revenir au début du lieu
@@ -570,7 +590,7 @@ export function ExplorationView({
                     <div className="space-y-2.5">
                       {(dreamBox || nightmareBox || combinedBox) && (
                         <TwilightDrawer
-                          key={`${loc.id}-twilight`}
+                          key={`${campaign.id}-${loc.id}-twilight`}
                           dreamBox={dreamBox}
                           nightmareBox={nightmareBox}
                           combinedBox={combinedBox}
@@ -584,7 +604,7 @@ export function ExplorationView({
                       )}
                       {menhirBoxes.map((box, bi) => (
                         <MenhirDrawer
-                          key={`${loc.id}-menhir-${bi}`}
+                          key={`${campaign.id}-${loc.id}-menhir-${bi}`}
                           box={box}
                           menhirIndex={bi}
                           context={{ kind: 'location', locationId: loc.id }}
@@ -704,9 +724,7 @@ export function ExplorationView({
                 value={quickNoteTitle}
                 onChange={(e) => setQuickNoteTitle(e.target.value)}
                 onKeyDown={handleQuickNoteKeyDown}
-                placeholder={
-                  loc ? `Titre (ex. Indice ${loc.name})` : 'Titre de la note'
-                }
+                placeholder={loc ? `Titre (ex. Indice ${loc.name})` : 'Titre de la note'}
                 className="w-full px-3 py-1.5 rounded-md bg-[#111317] border border-white/12 text-xs text-[#ede7dc] placeholder:text-[#6f685f] focus:border-[#d4a359] focus:outline-none"
               />
               <textarea

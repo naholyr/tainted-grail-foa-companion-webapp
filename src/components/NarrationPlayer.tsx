@@ -30,6 +30,8 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
   const playAttemptRef = useRef(0);
 
   const {
+    campaignId,
+    campaign,
     state: { narrationAutoPlay: autoPlay, narrationSpeed: speed },
     setNarrationAutoPlay: setAutoPlay,
     setNarrationSpeed: setSpeed,
@@ -39,7 +41,7 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(track?.duration ?? 0);
-  const [errorTrackId, setErrorTrackId] = useState<string | null>(null);
+  const [errorKey, setErrorKey] = useState<string | null>(null);
   const [waitingForGesture, setWaitingForGesture] = useState(false);
 
   const speedRef = useRef(speed);
@@ -47,8 +49,10 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
   const autoPlayRef = useRef(autoPlay);
   autoPlayRef.current = autoPlay;
 
-  const loadError = errorTrackId === trackId;
-  const audioSrc = track ? assetUrl(`journal-assets/audio/${track.file}`) : undefined;
+  const trackErrorKey = `${campaignId}:${trackId}`;
+  const loadError = errorKey === trackErrorKey;
+  const audioBase = campaign.audioBasePath.replace(/^\/+|\/+$/g, '');
+  const audioSrc = track ? assetUrl(`${audioBase}/${track.file}`) : undefined;
 
   const handleCycleSpeed = useCallback(() => {
     const speedIdx = SPEED_STEPS.findIndex((step) => speed <= step);
@@ -85,7 +89,11 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
             if (!audio.paused) audio.pause();
             return;
           }
-          trackEvent('narration-play', { trackId, ...(auto ? { auto: true } : {}) });
+          trackEvent('narration-play', {
+            campaign: campaignId,
+            trackId,
+            ...(auto ? { auto: true } : {}),
+          });
         })
         .catch((err) => {
           if (playAttemptRef.current !== attemptId) return;
@@ -95,11 +103,11 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
           if (err?.name === 'NotAllowedError') {
             setWaitingForGesture(true);
           } else {
-            setErrorTrackId(trackId);
+            setErrorKey(trackErrorKey);
           }
         });
     },
-    [instanceId, trackId, claimNarration, releaseNarration]
+    [instanceId, campaignId, trackId, trackErrorKey, claimNarration, releaseNarration]
   );
 
   const handlePlayPause = useCallback(() => {
@@ -121,7 +129,7 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
     }
   }, [autoPlay, setAutoPlay, isPlaying, startPlayback]);
 
-  // Reset and optionally auto-play when track changes or unmounts
+  // Reset and optionally auto-play when track or campaign audio source changes
   useEffect(() => {
     const audio = audioRef.current;
     setIsPlaying(false);
@@ -149,7 +157,7 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
       }
       releaseNarration(instanceId);
     };
-  }, [trackId, track?.file, loadError, instanceId, startPlayback, releaseNarration]);
+  }, [trackId, track?.file, audioSrc, loadError, instanceId, startPlayback, releaseNarration]);
 
   // Pause this player if another NarrationPlayer claims active playback
   useEffect(() => {
@@ -206,7 +214,7 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
   return (
     <div className="rounded-md border border-white/12 bg-[#14161b] px-3 py-2 flex items-center gap-3">
       <audio
-        key={trackId}
+        key={trackErrorKey}
         ref={audioRef}
         src={audioSrc}
         preload="metadata"
@@ -235,7 +243,7 @@ export function NarrationPlayer({ trackId, track, label = 'Narration' }: Narrati
           setIsPlaying(false);
           setWaitingForGesture(false);
           releaseNarration(instanceId);
-          setErrorTrackId(trackId);
+          setErrorKey(trackErrorKey);
         }}
       />
 

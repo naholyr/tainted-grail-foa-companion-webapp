@@ -1,5 +1,5 @@
 import { JOURNAL_DATA } from '../data/journalData.js';
-import type { NavTarget, StatusDefinition, TextRun } from '../types/journal';
+import type { JournalData, NavTarget, StatusDefinition, TextRun } from '../types/journal';
 
 export interface ParsedSegment {
   kind: 'runs' | 'link' | 'end';
@@ -26,29 +26,39 @@ export function normalizeStatusKey(name: string): string {
     .toLowerCase();
 }
 
-const KNOWN_STATUS_MAP = new Map<string, StatusDefinition>();
-for (const st of JOURNAL_DATA.statuses) {
-  KNOWN_STATUS_MAP.set(normalizeStatusKey(st.name), st);
+const KNOWN_STATUS_MAP_CACHE = new WeakMap<JournalData, Map<string, StatusDefinition>>();
+
+function getKnownStatusMap(journalData: JournalData): Map<string, StatusDefinition> {
+  let map = KNOWN_STATUS_MAP_CACHE.get(journalData);
+  if (!map) {
+    map = new Map<string, StatusDefinition>();
+    for (const st of journalData.statuses) {
+      map.set(normalizeStatusKey(st.name), st);
+    }
+    KNOWN_STATUS_MAP_CACHE.set(journalData, map);
+  }
+  return map;
 }
 
 export function resolveEntryTarget(
   entryId: string,
   context: { kind: 'location'; locationId: string } | { kind: 'secret'; secretId: string },
-  explicitBook?: 'secret' | string
+  explicitBook?: 'secret' | string,
+  journalData: JournalData = JOURNAL_DATA
 ): NavTarget {
   if (explicitBook === 'secret') {
     return { kind: 'secret', secretId: entryId };
   }
-  if (explicitBook && JOURNAL_DATA.locations[explicitBook]) {
+  if (explicitBook && journalData.locations[explicitBook]) {
     return { kind: 'location', locationId: explicitBook, sectionId: entryId };
   }
   if (context.kind === 'location') {
-    const loc = JOURNAL_DATA.locations[context.locationId];
+    const loc = journalData.locations[context.locationId];
     if (loc && loc.sections[entryId]) {
       return { kind: 'location', locationId: context.locationId, sectionId: entryId };
     }
   }
-  if (JOURNAL_DATA.secrets[entryId]) {
+  if (journalData.secrets[entryId]) {
     return { kind: 'secret', secretId: entryId };
   }
   if (context.kind === 'location') {
@@ -57,8 +67,11 @@ export function resolveEntryTarget(
   return { kind: 'secret', secretId: entryId };
 }
 
-export function normalizeLocationInitialTarget(locationId: string): NavTarget {
-  const loc = JOURNAL_DATA.locations[locationId];
+export function normalizeLocationInitialTarget(
+  locationId: string,
+  journalData: JournalData = JOURNAL_DATA
+): NavTarget {
+  const loc = journalData.locations[locationId];
   if (loc && loc.intro.length === 0 && loc.sections['1']) {
     return { kind: 'location', locationId, sectionId: '1' };
   }
@@ -75,7 +88,8 @@ interface RawMatch {
 
 export function parseRunsWithLinks(
   runs: TextRun[],
-  context: { kind: 'location'; locationId: string } | { kind: 'secret'; secretId: string }
+  context: { kind: 'location'; locationId: string } | { kind: 'secret'; secretId: string },
+  journalData: JournalData = JOURNAL_DATA
 ): { segments: ParsedSegment[]; primaryTarget: NavTarget | null; isEndOfExploration: boolean } {
   let fullText = '';
   const runSpans: Array<{ run: TextRun; start: number; end: number }> = [];
@@ -91,16 +105,23 @@ export function parseRunsWithLinks(
   const occupy = (start: number, end: number) =>
     matches.some((m) => !(end <= m.start || start >= m.end));
 
-  // 1. Cross-location "entrée X du lieu Y" or "entrée X de Nom (Y)"
+  // 1. Cross-location "entrée X du lieu Y", "entrée X du journal d'exploration du lieu Y",
+  //    or "entrée X du Journal du Nom (Y)" / "entrée X de Nom (Y)"
   const crossLocRe =
-    /l[’']entrée\s+(\d+)\s+(?:du\s+lieu\s+(\d{3})|de\s+[^()]{2,45}\((\d{3})\))/gi;
+    /l[’']entrée\s+(\d+)\s+(?:du\s+(?:journal(?:\s+d[’']exploration)?\s+du\s+)?lieu\s+(\d{3})|(?:du\s+journal(?:\s+d[’']exploration)?\s+(?:du|de|de\s+la|des|de\s+l[’'])\s+|de\s+)[^().\n]{2,55}\((\d{3})\))/gi;
   for (const m of fullText.matchAll(crossLocRe)) {
     const start = m.index ?? 0;
     const end = start + m[0].length;
     const entryId = m[1];
     const locId = m[2] || m[3];
-    if (locId && JOURNAL_DATA.locations[locId] && !occupy(start, end)) {
-      matches.push({ start, end, kind: 'link', target: { kind: 'location', locationId: locId, sectionId: entryId }, isEntryAction: true });
+    if (locId && journalData.locations[locId] && !occupy(start, end)) {
+      matches.push({
+        start,
+        end,
+        kind: 'link',
+        target: { kind: 'location', locationId: locId, sectionId: entryId },
+        isEntryAction: true,
+      });
     }
   }
 
@@ -110,7 +131,13 @@ export function parseRunsWithLinks(
     const start = m.index ?? 0;
     const end = start + m[0].length;
     if (!occupy(start, end)) {
-      matches.push({ start, end, kind: 'link', target: { kind: 'secret', secretId: m[1] }, isEntryAction: true });
+      matches.push({
+        start,
+        end,
+        kind: 'link',
+        target: { kind: 'secret', secretId: m[1] },
+        isEntryAction: true,
+      });
     }
   }
 
@@ -120,18 +147,29 @@ export function parseRunsWithLinks(
     const start = m.index ?? 0;
     const end = start + m[0].length;
     if (!occupy(start, end)) {
-      matches.push({ start, end, kind: 'link', target: resolveEntryTarget(m[1], context), isEntryAction: true });
+      matches.push({
+        start,
+        end,
+        kind: 'link',
+        target: resolveEntryTarget(m[1], context, undefined, journalData),
+        isEntryAction: true,
+      });
     }
   }
 
-  // 4. Location references: "lieu 121", "Lieu 109"
+  // 4. Location references: "lieu 121", "Lieu 209"
   const lieuRe = /\blieu\s+(\d{3})\b/gi;
   for (const m of fullText.matchAll(lieuRe)) {
     const start = m.index ?? 0;
     const end = start + m[0].length;
     const locId = m[1];
-    if (JOURNAL_DATA.locations[locId] && !occupy(start, end)) {
-      matches.push({ start, end, kind: 'link', target: normalizeLocationInitialTarget(locId) });
+    if (journalData.locations[locId] && !occupy(start, end)) {
+      matches.push({
+        start,
+        end,
+        kind: 'link',
+        target: normalizeLocationInitialTarget(locId, journalData),
+      });
     }
   }
 
@@ -183,8 +221,11 @@ export function parseRunsWithLinks(
     if (tail.length > 0) segments.push({ kind: 'runs', runs: tail });
   }
 
-  const isEndOfExploration = matches.some((m) => m.kind === 'end') || /fin\s+de\s+l[’']exploration/i.test(fullText);
-  const linkMatches = matches.filter((m): m is RawMatch & { target: NavTarget } => m.kind === 'link' && Boolean(m.target));
+  const isEndOfExploration =
+    matches.some((m) => m.kind === 'end') || /fin\s+de\s+l[’']exploration/i.test(fullText);
+  const linkMatches = matches.filter(
+    (m): m is RawMatch & { target: NavTarget } => m.kind === 'link' && Boolean(m.target)
+  );
   const entryActionMatches = linkMatches.filter((m) => m.isEntryAction);
   const candidateMatches = entryActionMatches.length > 0 ? entryActionMatches : linkMatches;
   const targetKey = (t: NavTarget) =>
@@ -212,11 +253,13 @@ const FORBID_RE =
 
 export function extractStatusMentions(
   runs: TextRun[],
-  checkedStatuses: Record<string, number[]>
+  checkedStatuses: Record<string, number[]>,
+  journalData: JournalData = JOURNAL_DATA
 ): StatusMention[] {
   const fullText = runs.map((r) => (r.t === 'icon' ? ' ' : r.v)).join('');
   if (!/statut/i.test(fullText)) return [];
 
+  const knownStatusMap = getKnownStatusMap(journalData);
   const mentions: StatusMention[] = [];
   const seen = new Set<string>();
   const statusRe = /([^.;:!?\n]{0,110})statuts?\s*«\s*([^»]+?)\s*»/gi;
@@ -264,7 +307,7 @@ export function extractStatusMentions(
     if (/pour\s+chaque\s+partie\s+du\s*$/i.test(prefix)) continue;
 
     const rawName = m[2].replace(/\s+/g, ' ').trim();
-    const def = KNOWN_STATUS_MAP.get(normalizeStatusKey(rawName));
+    const def = knownStatusMap.get(normalizeStatusKey(rawName));
     const canonicalName = def ? def.name : rawName;
     const checked = checkedStatuses[canonicalName] || [];
 
@@ -318,11 +361,14 @@ export function extractStatusMentions(
   return mentions;
 }
 
-export function formatTargetLabel(target: NavTarget): string {
+export function formatTargetLabel(
+  target: NavTarget,
+  journalData: JournalData = JOURNAL_DATA
+): string {
   if (target.kind === 'secret') {
     return `Secret ${target.secretId}`;
   }
-  const loc = JOURNAL_DATA.locations[target.locationId];
+  const loc = journalData.locations[target.locationId];
   const locLabel = loc ? `${target.locationId} ${loc.name}` : `Lieu ${target.locationId}`;
   return target.sectionId ? `${locLabel} · Entrée ${target.sectionId}` : locLabel;
 }

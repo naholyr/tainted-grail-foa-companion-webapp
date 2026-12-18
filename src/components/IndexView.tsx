@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { JOURNAL_DATA } from '../data/journalData.js';
+import { useCompanionState } from '../hooks/useCompanionState';
 import type { NavTarget } from '../types/journal';
 import { assetUrl } from '../utils/assetUrl';
 import { normalizeLocationInitialTarget } from '../utils/textParser';
@@ -10,12 +10,14 @@ interface IndexViewProps {
 }
 
 export function IndexView({ discoveredLocations, onNavigate }: IndexViewProps) {
+  const { campaign } = useCompanionState();
+
   const locationsList = useMemo(
     () =>
-      Object.values(JOURNAL_DATA.locations).sort(
+      Object.values(campaign.data.locations).sort(
         (a, b) => Number(a.id) - Number(b.id)
       ),
-    []
+    [campaign.data]
   );
 
   return (
@@ -34,7 +36,7 @@ export function IndexView({ discoveredLocations, onNavigate }: IndexViewProps) {
               <button
                 key={loc.id}
                 type="button"
-                onClick={() => onNavigate(normalizeLocationInitialTarget(loc.id))}
+                onClick={() => onNavigate(normalizeLocationInitialTarget(loc.id, campaign.data))}
                 className="group text-left rounded-lg border border-white/10 bg-[#181b21] hover:border-[#d4a359]/55 transition-colors duration-150 overflow-hidden flex items-stretch cursor-pointer"
               >
                 <div className="w-24 shrink-0 bg-[#121418] border-r border-white/10 overflow-hidden">

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Check, Dices, Maximize2, RotateCcw, X } from 'lucide-react';
-import { JOURNAL_DATA } from '../data/journalData.js';
+import { useCompanionState } from '../hooks/useCompanionState';
 import type {
   ChoiceItem,
   ChoiceSubitem,
@@ -29,6 +29,7 @@ function DialWidget({
   block: DialBlock;
   onNavigate: (target: NavTarget) => void;
 }) {
+  const { campaign } = useCompanionState();
   const [code, setCode] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -40,12 +41,12 @@ function DialWidget({
       return;
     }
     const normalized = String(Number.parseInt(cleaned, 10));
-    if (!JOURNAL_DATA.secrets[normalized] && !JOURNAL_DATA.secrets[cleaned]) {
+    if (!campaign.data.secrets[normalized] && !campaign.data.secrets[cleaned]) {
       setErrorMsg(`Le secret ${cleaned} n’existe pas dans le journal d’exploration.`);
       return;
     }
     setErrorMsg('');
-    const targetId = JOURNAL_DATA.secrets[normalized] ? normalized : cleaned;
+    const targetId = campaign.data.secrets[normalized] ? normalized : cleaned;
     onNavigate({ kind: 'secret', secretId: targetId });
   };
 
@@ -153,16 +154,18 @@ function EncounterCard({ src }: { src: string }) {
   );
 }
 
-function TuathanTable({
+function JournalTable({
   table,
-  locationId,
+  context,
   onNavigate,
 }: {
   table: TableBlock;
-  locationId: string;
+  context: { kind: 'location'; locationId: string } | { kind: 'secret'; secretId: string };
   onNavigate: (target: NavTarget) => void;
 }) {
   const [roll, setRoll] = useState<{ row: number; col: number } | null>(null);
+  const isInteractive = table.interactive !== false;
+  const locationId = context.kind === 'location' ? context.locationId : '';
 
   const rollTwoDice = () => {
     const r = Math.floor(Math.random() * 6) + 1;
@@ -175,34 +178,46 @@ function TuathanTable({
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
         <div>
           <h4 className="font-display text-base font-semibold text-[#ede7dc]">{table.title}</h4>
-          {roll && (
+          {isInteractive && roll && (
             <p className="text-xs text-[#d4a359] mt-0.5 font-mono-num">
               Tirage : ligne {roll.row} · colonne {roll.col}
               {roll.row >= 5 ? ' — Résultat 5–6' : ''}
             </p>
           )}
         </div>
-        <button
-          type="button"
-          onClick={rollTwoDice}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-white/15 bg-[#1f2229] text-xs font-medium text-[#ede7dc] hover:border-[#d4a359]/60 hover:text-[#e2b874] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          <Dices className="w-3.5 h-3.5" />
-          <span>Lancer 2 dés</span>
-        </button>
+        {isInteractive && (
+          <button
+            type="button"
+            onClick={rollTwoDice}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-white/15 bg-[#1f2229] text-xs font-medium text-[#ede7dc] hover:border-[#d4a359]/60 hover:text-[#e2b874] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Dices className="w-3.5 h-3.5" />
+            <span>Lancer 2 dés</span>
+          </button>
+        )}
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-white/10 bg-[#121418]">
-              <th className="py-2.5 px-3 text-left text-xs font-medium text-[#8d857b] w-14">Dé</th>
+              <th
+                className={`py-2.5 px-3 text-left text-xs font-medium text-[#8d857b] ${
+                  isInteractive ? 'w-14' : 'whitespace-nowrap'
+                }`}
+              >
+                {table.rowHeaderLabel ?? (isInteractive ? 'Dé' : '')}
+              </th>
               {table.headers.map((h) => (
                 <th
                   key={h}
-                  className={`py-2.5 px-2 text-center font-mono-num text-xs font-semibold ${
-                    roll && String(roll.col) === h ? 'text-[#d4a359]' : 'text-[#c9c1b4]'
-                  }`}
+                  className={
+                    isInteractive
+                      ? `py-2.5 px-2 text-center font-mono-num text-xs font-semibold ${
+                          roll && String(roll.col) === h ? 'text-[#d4a359]' : 'text-[#c9c1b4]'
+                        }`
+                      : 'py-2.5 px-3 text-left text-xs font-semibold text-[#e2b874]'
+                  }
                 >
                   {h}
                 </th>
@@ -213,34 +228,70 @@ function TuathanTable({
             {table.rows.map((row) => {
               const rowNum = Number.parseInt(row.label, 10);
               return (
-                <tr key={row.label} className="border-b border-white/8">
+                <tr key={row.label} className="border-b border-white/8 last:border-b-0">
                   <td
                     className={`py-2.5 px-3 font-mono-num text-xs font-semibold ${
-                      roll && roll.row === rowNum ? 'text-[#d4a359]' : 'text-[#a8a095]'
+                      isInteractive
+                        ? roll && roll.row === rowNum
+                          ? 'text-[#d4a359]'
+                          : 'text-[#a8a095]'
+                        : 'text-[#d4a359] align-top'
                     }`}
                   >
                     {row.label}
                   </td>
                   {row.cells.map((cell, ci) => {
-                    const match = cell.match(/(\d+)/);
+                    if (!isInteractive) {
+                      return (
+                        <td
+                          key={ci}
+                          className="py-2.5 px-3 text-xs leading-relaxed text-[#dfd8cc] align-top"
+                        >
+                          {Array.isArray(cell) ? (
+                            <RichRunText
+                              runs={cell}
+                              context={context}
+                              onNavigate={onNavigate}
+                              disableLinks
+                            />
+                          ) : (
+                            cell
+                          )}
+                        </td>
+                      );
+                    }
+
+                    const textCell = typeof cell === 'string' ? cell : '';
+                    const match = textCell.match(/(\d+)/);
                     const secId = match ? match[1] : null;
                     const isHit = roll !== null && roll.row === rowNum && roll.col === ci + 1;
                     return (
                       <td key={ci} className="p-1 text-center">
-                        {secId ? (
+                        {secId && locationId ? (
                           <button
                             type="button"
-                            onClick={() => onNavigate({ kind: 'location', locationId, sectionId: secId })}
+                            onClick={() =>
+                              onNavigate({ kind: 'location', locationId, sectionId: secId })
+                            }
                             className={`w-full py-2 px-2 rounded text-xs font-mono-num transition-colors cursor-pointer whitespace-nowrap ${
                               isHit
                                 ? 'bg-[#d4a359] text-[#14161a] font-semibold'
                                 : 'text-[#e2b874] hover:bg-white/8 hover:text-[#f6d9a3]'
                             }`}
                           >
-                            {cell}
+                            {textCell}
                           </button>
+                        ) : Array.isArray(cell) ? (
+                          <span className="text-xs text-[#a8a095]">
+                            <RichRunText
+                              runs={cell}
+                              context={context}
+                              onNavigate={onNavigate}
+                              disableLinks
+                            />
+                          </span>
                         ) : (
-                          <span className="text-xs text-[#a8a095]">{cell}</span>
+                          <span className="text-xs text-[#a8a095]">{textCell}</span>
                         )}
                       </td>
                     );
@@ -253,7 +304,10 @@ function TuathanTable({
                 <td className="py-3 px-3 font-mono-num text-xs font-semibold text-[#d4a359] align-top whitespace-nowrap">
                   {table.footerRow.label}
                 </td>
-                <td colSpan={table.headers.length} className="py-3 px-3 text-xs leading-relaxed text-[#d7d0c4]">
+                <td
+                  colSpan={table.headers.length}
+                  className="py-3 px-3 text-xs leading-relaxed text-[#d7d0c4]"
+                >
                   {table.footerRow.text}
                 </td>
               </tr>
@@ -344,8 +398,13 @@ function SubChoiceRow({
   onFinishExploration: () => void;
   onSetStatusParts: (name: string, parts: number[], add: boolean) => void;
 }) {
-  const { primaryTarget, isEndOfExploration } = parseRunsWithLinks(sub.runs, context);
-  const mentions = extractStatusMentions(sub.runs, checkedStatuses);
+  const { campaign } = useCompanionState();
+  const { primaryTarget, isEndOfExploration } = parseRunsWithLinks(
+    sub.runs,
+    context,
+    campaign.data
+  );
+  const mentions = extractStatusMentions(sub.runs, checkedStatuses, campaign.data);
   const hasFailedCondition = mentions.some((m) => m.satisfied === false);
   const clickable = Boolean(primaryTarget || isEndOfExploration);
 
@@ -435,13 +494,18 @@ function ChoiceRow({
   onFinishExploration: () => void;
   onSetStatusParts: (name: string, parts: number[], add: boolean) => void;
 }) {
-  const { primaryTarget, isEndOfExploration } = parseRunsWithLinks(item.runs, context);
-  const mentions = extractStatusMentions(item.runs, checkedStatuses);
+  const { campaign } = useCompanionState();
+  const { primaryTarget, isEndOfExploration } = parseRunsWithLinks(
+    item.runs,
+    context,
+    campaign.data
+  );
+  const mentions = extractStatusMentions(item.runs, checkedStatuses, campaign.data);
   const hasFailedCondition = mentions.some((m) => m.satisfied === false);
 
   const hasActionableSubitems = Boolean(
     item.subitems?.some((sub) => {
-      const parsed = parseRunsWithLinks(sub.runs, context);
+      const parsed = parseRunsWithLinks(sub.runs, context, campaign.data);
       return Boolean(parsed.primaryTarget || parsed.isEndOfExploration || sub.dial);
     })
   );
@@ -541,7 +605,7 @@ export function BlockRenderer({
   onFinishExploration,
   onSetStatusParts,
 }: BlockRendererProps) {
-  const locationId = context.kind === 'location' ? context.locationId : '199';
+  const { campaign } = useCompanionState();
 
   return (
     <div className="space-y-4">
@@ -559,7 +623,7 @@ export function BlockRenderer({
 
         if (block.type === 'paragraph') {
           const allItalic = block.runs.every((r) => r.t === 'icon' || r.italic);
-          const mentions = extractStatusMentions(block.runs, checkedStatuses);
+          const mentions = extractStatusMentions(block.runs, checkedStatuses, campaign.data);
           return (
             <div key={idx}>
               <p
@@ -607,10 +671,10 @@ export function BlockRenderer({
 
         if (block.type === 'table') {
           return (
-            <TuathanTable
+            <JournalTable
               key={idx}
               table={block}
-              locationId={locationId}
+              context={context}
               onNavigate={onNavigate}
             />
           );

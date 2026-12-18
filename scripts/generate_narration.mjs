@@ -4,13 +4,27 @@ import { execFileSync, spawnSync } from 'child_process';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
 import { JOURNAL_DATA } from '../src/data/journalData.js';
+import { JOURNAL_DATA_LK } from '../src/data/journalDataLk.js';
 
 // Load local secrets without ever committing them (.env* is gitignored)
 dotenv.config({ path: '.env.local', quiet: true });
 dotenv.config({ path: '.env', quiet: true });
 
-const OUT_DIR = path.resolve('public/journal-assets/audio');
-const MANIFEST_PATH = path.join(OUT_DIR, 'manifest.json');
+const CAMPAIGN_PROFILES = {
+  avalon: {
+    id: 'avalon',
+    label: 'La Chute d’Avalon',
+    data: JOURNAL_DATA,
+    outDir: path.resolve('public/journal-assets/audio'),
+  },
+  lk: {
+    id: 'lk',
+    label: 'Le Dernier Chevalier',
+    data: JOURNAL_DATA_LK,
+    outDir: path.resolve('public/journal-assets/lk/audio'),
+  },
+};
+
 const TMP_DIR = path.resolve('.tmp/narration');
 const EDGE_TTS_CMD = './venv/bin/edge-tts';
 
@@ -214,10 +228,15 @@ function extractChirp3LanguageCode(voiceName) {
 
 function printHelp() {
   console.log(`
-Générateur local par batch — Narration Dark Fantasy (Chroniques d'Avalon)
+Générateur local par batch — Narration Dark Fantasy (Tainted Grail)
 
 Usage:
-  node scripts/generate_narration.mjs [options]
+  node scripts/generate_narration.mjs [--campaign=avalon|lk] [options]
+
+Options de campagne:
+  --campaign=avalon|lk       Campagne cible (défaut: avalon)
+                             - avalon : La Chute d'Avalon -> public/journal-assets/audio/
+                             - lk     : Le Dernier Chevalier -> public/journal-assets/lk/audio/
 
 Options moteur & voix:
   --engine=gemini|chirp3|gpt4|edge
@@ -281,6 +300,7 @@ const VALID_TONES = new Set(['default', 'reve', 'cauchemar', 'reve_et_cauchemar'
 
 function parseArgs(argv) {
   const opts = {
+    campaign: 'avalon',
     engine: 'gemini',
     engineExplicit: false,
     model: '',
@@ -326,7 +346,16 @@ function parseArgs(argv) {
     else if (arg === '--no-master') opts.master = false;
     else if (arg === '--breath') opts.breath = true;
     else if (arg === '--no-breath') opts.breath = false;
-    else if (arg.startsWith('--engine=')) {
+    else if (arg.startsWith('--campaign=')) {
+      const val = arg.slice('--campaign='.length).trim().toLowerCase();
+      if (!(val in CAMPAIGN_PROFILES)) {
+        console.error(
+          `Campagne inconnue : "${val}" (valeurs supportées : ${Object.keys(CAMPAIGN_PROFILES).join(', ')})`
+        );
+        process.exit(1);
+      }
+      opts.campaign = val;
+    } else if (arg.startsWith('--engine=')) {
       opts.engine = arg.split('=')[1];
       opts.engineExplicit = true;
     } else if (arg.startsWith('--model=')) {
@@ -670,12 +699,12 @@ function boxTypeToSlug(type) {
   return 'menhir';
 }
 
-function collectUnits(mode) {
+function collectUnits(journalData, mode) {
   const units = [];
 
-  const locIds = Object.keys(JOURNAL_DATA.locations).sort((a, b) => Number(a) - Number(b));
+  const locIds = Object.keys(journalData.locations).sort((a, b) => Number(a) - Number(b));
   for (const locId of locIds) {
-    const loc = JOURNAL_DATA.locations[locId];
+    const loc = journalData.locations[locId];
 
     if (loc.intro?.length) {
       const paragraphs = extractParagraphs(loc.intro, mode);
@@ -727,9 +756,9 @@ function collectUnits(mode) {
     }
   }
 
-  const secretIds = Object.keys(JOURNAL_DATA.secrets).sort((a, b) => Number(a) - Number(b));
+  const secretIds = Object.keys(journalData.secrets).sort((a, b) => Number(a) - Number(b));
   for (const secretId of secretIds) {
-    const secret = JOURNAL_DATA.secrets[secretId];
+    const secret = journalData.secrets[secretId];
     const paragraphs = extractParagraphs(secret.blocks, mode);
     if (paragraphs.length > 0) {
       units.push({
@@ -1351,40 +1380,45 @@ function transcodeWithFfmpeg(inputPath, outPath, format, master) {
   execFileSync('ffmpeg', args, { stdio: 'ignore' });
 }
 
-function loadManifest() {
-  if (!fs.existsSync(MANIFEST_PATH)) {
+function getManifestPath(outDir) {
+  return path.join(outDir, 'manifest.json');
+}
+
+function loadManifest(outDir) {
+  const manifestPath = getManifestPath(outDir);
+  if (!fs.existsSync(manifestPath)) {
     return { version: 1, tracks: {} };
   }
   try {
-    const parsed = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+    const parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     return { version: 1, tracks: parsed.tracks && typeof parsed.tracks === 'object' ? parsed.tracks : {} };
   } catch {
     return { version: 1, tracks: {} };
   }
 }
 
-function saveManifest(manifest) {
-  fs.mkdirSync(OUT_DIR, { recursive: true });
+function saveManifest(outDir, manifest) {
+  fs.mkdirSync(outDir, { recursive: true });
   const sortedTracks = {};
   for (const key of Object.keys(manifest.tracks).sort()) {
     sortedTracks[key] = manifest.tracks[key];
   }
   fs.writeFileSync(
-    MANIFEST_PATH,
+    getManifestPath(outDir),
     JSON.stringify({ version: 1, tracks: sortedTracks }, null, 2) + '\n',
     'utf8'
   );
 }
 
-function syncManifestFromDisk(hasFfprobe) {
-  const existing = loadManifest();
+function syncManifestFromDisk(outDir, hasFfprobe) {
+  const existing = loadManifest(outDir);
   const nextTracks = {};
-  if (fs.existsSync(OUT_DIR)) {
-    const files = fs.readdirSync(OUT_DIR).filter((f) => /\.(opus|mp3|wav)$/i.test(f));
+  if (fs.existsSync(outDir)) {
+    const files = fs.readdirSync(outDir).filter((f) => /\.(opus|mp3|wav)$/i.test(f));
     for (const file of files) {
       const id = file.replace(/\.(opus|mp3|wav)$/i, '');
       const prev = existing.tracks[id] || {};
-      const fullPath = path.join(OUT_DIR, file);
+      const fullPath = path.join(outDir, file);
       nextTracks[id] = {
         file,
         duration: prev.duration ?? probeDurationSeconds(fullPath, hasFfprobe),
@@ -1394,8 +1428,10 @@ function syncManifestFromDisk(hasFfprobe) {
     }
   }
   const manifest = { version: 1, tracks: nextTracks };
-  saveManifest(manifest);
-  console.log(`Manifest synchronisé : ${Object.keys(nextTracks).length} piste(s) indexée(s) dans ${path.relative(process.cwd(), MANIFEST_PATH)}`);
+  saveManifest(outDir, manifest);
+  console.log(
+    `Manifest synchronisé : ${Object.keys(nextTracks).length} piste(s) indexée(s) dans ${path.relative(process.cwd(), getManifestPath(outDir))}`
+  );
 }
 
 async function printAvailableVoices(opts) {
@@ -1657,22 +1693,29 @@ async function main() {
     return;
   }
 
+  const campaignCfg = CAMPAIGN_PROFILES[opts.campaign];
+  const outDir = campaignCfg.outDir;
+
   if (opts.syncManifest) {
-    syncManifestFromDisk(hasFfprobe);
+    syncManifestFromDisk(outDir, hasFfprobe);
     return;
   }
 
-  const allUnits = collectUnits(opts.mode);
+  console.log(
+    `Campagne : ${campaignCfg.label} (${campaignCfg.id}) -> ${path.relative(process.cwd(), outDir)}/`
+  );
+
+  const allUnits = collectUnits(campaignCfg.data, opts.mode);
   const filteredUnits = allUnits.filter((u) => matchesOnlyFilter(u, opts.only));
-  const manifest = loadManifest();
+  const manifest = loadManifest(outDir);
 
   const pendingUnits = filteredUnits.filter((u) => {
     if (opts.force) return true;
     const existing = manifest.tracks[u.id];
-    if (existing?.file && fs.existsSync(path.join(OUT_DIR, existing.file))) {
+    if (existing?.file && fs.existsSync(path.join(outDir, existing.file))) {
       return false;
     }
-    return !fs.existsSync(path.join(OUT_DIR, `${u.id}.${format}`));
+    return !fs.existsSync(path.join(outDir, `${u.id}.${format}`));
   });
 
   const toProcess = pendingUnits.slice(0, opts.limit);
@@ -1805,7 +1848,7 @@ async function main() {
     process.exit(1);
   }
 
-  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.mkdirSync(outDir, { recursive: true });
   fs.mkdirSync(TMP_DIR, { recursive: true });
 
   let generatedCount = 0;
@@ -1814,8 +1857,8 @@ async function main() {
     const trackVoice = resolveVoiceForTone(unit.tone, opts);
     const trackOpts = { ...opts, voice: trackVoice };
     const outFile = `${unit.id}.${format}`;
-    const outPath = path.join(OUT_DIR, outFile);
-    const tmpRawPath = path.join(TMP_DIR, `${unit.id}.raw.${opts.engine === 'edge' ? 'mp3' : 'wav'}`);
+    const outPath = path.join(outDir, outFile);
+    const tmpRawPath = path.join(TMP_DIR, `${campaignCfg.id}-${unit.id}.raw.${opts.engine === 'edge' ? 'mp3' : 'wav'}`);
 
     console.log(`[${i + 1}/${toProcess.length}] ${unit.id} — ${unit.label} [${trackVoice}]`);
 
@@ -1839,7 +1882,7 @@ async function main() {
         }
       } else {
         const plainText = unit.paragraphs.map((p) => p.raw).join('\n\n');
-        const txtPath = path.join(TMP_DIR, `${unit.id}.txt`);
+        const txtPath = path.join(TMP_DIR, `${campaignCfg.id}-${unit.id}.txt`);
         const baseProsody = EDGE_PROSODY_BY_TONE[unit.tone] || EDGE_PROSODY_BY_TONE.default;
         const edgeRate = toEdgeRateString(opts.rate, unit.tone);
         const edgePitch = opts.pitch || baseProsody.pitch;
@@ -1876,7 +1919,7 @@ async function main() {
         engine: opts.engine,
         voice: trackVoice,
       };
-      saveManifest(manifest);
+      saveManifest(outDir, manifest);
       generatedCount++;
 
       if (i + 1 < toProcess.length && opts.delay > 0) {
@@ -1892,7 +1935,7 @@ async function main() {
     }
   }
 
-  console.log(`\nTerminé : ${generatedCount}/${toProcess.length} fichier(s) généré(s) dans ${path.relative(process.cwd(), OUT_DIR)}`);
+  console.log(`\nTerminé : ${generatedCount}/${toProcess.length} fichier(s) généré(s) dans ${path.relative(process.cwd(), outDir)}`);
 }
 
 main().catch((err) => {

@@ -14,45 +14,60 @@ interface NarrationManifest {
   tracks: Record<string, NarrationTrackEntry>;
 }
 
-let cachedManifest: NarrationManifest | null = null;
-let manifestPromise: Promise<NarrationManifest> | null = null;
+const manifestCache = new Map<string, NarrationManifest>();
+const manifestPromises = new Map<string, Promise<NarrationManifest>>();
 
-function fetchManifest(): Promise<NarrationManifest> {
-  if (cachedManifest) return Promise.resolve(cachedManifest);
-  if (manifestPromise) return manifestPromise;
+function normalizeBasePath(audioBasePath: string): string {
+  return audioBasePath.replace(/^\/+|\/+$/g, '') || 'journal-assets/audio';
+}
 
-  manifestPromise = fetch(assetUrl('journal-assets/audio/manifest.json'))
+function fetchManifest(audioBasePath: string): Promise<NarrationManifest> {
+  const base = normalizeBasePath(audioBasePath);
+  const cached = manifestCache.get(base);
+  if (cached) return Promise.resolve(cached);
+
+  const pending = manifestPromises.get(base);
+  if (pending) return pending;
+
+  const promise = fetch(assetUrl(`${base}/manifest.json`))
     .then((res) => {
       if (!res.ok) throw new Error('Manifest audio indisponible');
       return res.json() as Promise<NarrationManifest>;
     })
     .then((data) => {
-      cachedManifest = {
+      const resolved: NarrationManifest = {
         version: data?.version ?? 1,
         tracks: data?.tracks && typeof data.tracks === 'object' ? data.tracks : {},
       };
-      return cachedManifest;
+      manifestCache.set(base, resolved);
+      return resolved;
     })
     .catch(() => {
-      cachedManifest = { version: 1, tracks: {} };
-      return cachedManifest;
+      const empty: NarrationManifest = { version: 1, tracks: {} };
+      manifestCache.set(base, empty);
+      return empty;
     });
 
-  return manifestPromise;
+  manifestPromises.set(base, promise);
+  return promise;
 }
 
-export function useNarrationManifest() {
-  const [manifest, setManifest] = useState<NarrationManifest | null>(cachedManifest);
+export function useNarrationManifest(audioBasePath = 'journal-assets/audio') {
+  const normalizedBase = normalizeBasePath(audioBasePath);
+  const [manifest, setManifest] = useState<NarrationManifest | null>(
+    () => manifestCache.get(normalizedBase) ?? null
+  );
 
   useEffect(() => {
     let mounted = true;
-    fetchManifest().then((m) => {
+    setManifest(manifestCache.get(normalizedBase) ?? null);
+    fetchManifest(normalizedBase).then((m) => {
       if (mounted) setManifest(m);
     });
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [normalizedBase]);
 
   const getTrack = (trackId: string | null): NarrationTrackEntry | null => {
     if (!trackId || !manifest) return null;

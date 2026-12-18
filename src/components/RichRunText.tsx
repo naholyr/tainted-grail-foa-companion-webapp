@@ -1,11 +1,12 @@
 import React from 'react';
-import { JOURNAL_DATA } from '../data/journalData.js';
+import { useCompanionState } from '../hooks/useCompanionState';
 import type { NavTarget, TextRun } from '../types/journal';
 import { assetUrl } from '../utils/assetUrl';
 import { parseRunsWithLinks } from '../utils/textParser';
 
 export function InlineIcon({ id, label }: { id: string; label?: string }) {
-  const def = JOURNAL_DATA.icons[id];
+  const { campaign } = useCompanionState();
+  const def = campaign.data.icons[id];
   if (!def) {
     return <span className="font-mono-num text-xs text-[#d4a359]">[{label || id}]</span>;
   }
@@ -67,12 +68,20 @@ interface RichRunTextProps {
   disableLinks?: boolean;
 }
 
-export function RichRunText({ runs, context, onNavigate, onFinishExploration, disableLinks }: RichRunTextProps) {
+export function RichRunText({
+  runs,
+  context,
+  onNavigate,
+  onFinishExploration,
+  disableLinks,
+}: RichRunTextProps) {
+  const { campaign } = useCompanionState();
+
   if (disableLinks) {
     return <>{runs.map((r, i) => renderRunChunk(r, i))}</>;
   }
 
-  const { segments } = parseRunsWithLinks(runs, context);
+  const { segments } = parseRunsWithLinks(runs, context, campaign.data);
 
   return (
     <>

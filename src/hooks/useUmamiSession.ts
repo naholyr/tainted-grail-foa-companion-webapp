@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
+import type { CampaignId } from '../types/journal';
 import { trackEvent } from '../utils/analytics';
 import { type AppRoute, type ModalHash, routeToPath } from '../utils/router';
 
 export function useUmamiSession(route: AppRoute, modal: ModalHash | null) {
   const initialRouteRef = useRef(true);
+  const prevCampaignRef = useRef<CampaignId>(route.campaignId);
   const prevPathRef = useRef<string>(routeToPath(route));
   const prevTabRef = useRef<'exploration' | 'index'>(
     route.kind === 'index' ? 'index' : 'exploration'
@@ -19,15 +21,23 @@ export function useUmamiSession(route: AppRoute, modal: ModalHash | null) {
 
     if (initialRouteRef.current) {
       initialRouteRef.current = false;
+      prevCampaignRef.current = route.campaignId;
       prevPathRef.current = nextPath;
       prevTabRef.current = nextTab;
       prevLocationIdRef.current = route.kind === 'location' ? route.locationId : null;
       return;
     }
 
+    const campaignChanged = prevCampaignRef.current !== route.campaignId;
+    if (campaignChanged) {
+      prevCampaignRef.current = route.campaignId;
+      prevLocationIdRef.current = null;
+      trackEvent('campaign-change', { campaign: route.campaignId });
+    }
+
     if (nextTab !== prevTabRef.current) {
       prevTabRef.current = nextTab;
-      trackEvent('tab-change', { tab: nextTab });
+      trackEvent('tab-change', { tab: nextTab, campaign: route.campaignId });
     }
 
     if (nextPath === prevPathRef.current) return;
@@ -39,28 +49,32 @@ export function useUmamiSession(route: AppRoute, modal: ModalHash | null) {
 
     if (route.kind === 'home') {
       prevLocationIdRef.current = null;
-      trackEvent('exploration-finish');
+      if (!campaignChanged) {
+        trackEvent('exploration-finish', { campaign: route.campaignId });
+      }
       return;
     }
 
     if (route.kind === 'secret') {
       prevLocationIdRef.current = null;
-      trackEvent('enter-secret', { secretId: route.secretId });
+      trackEvent('enter-secret', { campaign: route.campaignId, secretId: route.secretId });
       return;
     }
 
     const enteringNewLocation = prevLocationIdRef.current !== route.locationId;
     prevLocationIdRef.current = route.locationId;
     if (enteringNewLocation) {
-      trackEvent('enter-location', { locationId: route.locationId });
+      trackEvent('enter-location', { campaign: route.campaignId, locationId: route.locationId });
     }
     if (route.sectionId !== null) {
       trackEvent('enter-location-section', {
+        campaign: route.campaignId,
         locationId: route.locationId,
         sectionId: route.sectionId,
       });
     } else if (!enteringNewLocation) {
       trackEvent('enter-location-section', {
+        campaign: route.campaignId,
         locationId: route.locationId,
         sectionId: 'intro',
       });

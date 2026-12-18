@@ -1,14 +1,14 @@
-import { JOURNAL_DATA } from '../data/journalData.js';
-import type { NavTarget } from '../types/journal';
+import { CAMPAIGNS } from '../data/campaigns';
+import type { CampaignId, NavTarget } from '../types/journal';
 import { APP_BASE } from './basePath';
 
 export type ModalHash = 'statuses' | 'notes' | 'music';
 
 export type AppRoute =
-  | { kind: 'home' }
-  | { kind: 'index' }
-  | { kind: 'location'; locationId: string; sectionId: string | null }
-  | { kind: 'secret'; secretId: string };
+  | { kind: 'home'; campaignId: CampaignId }
+  | { kind: 'index'; campaignId: CampaignId }
+  | { kind: 'location'; campaignId: CampaignId; locationId: string; sectionId: string | null }
+  | { kind: 'secret'; campaignId: CampaignId; secretId: string };
 
 export function parseModalHash(hash: string): ModalHash | null {
   const clean = hash.replace(/^#/, '').trim().toLowerCase();
@@ -18,13 +18,31 @@ export function parseModalHash(hash: string): ModalHash | null {
   return null;
 }
 
-export function targetToRoute(target: NavTarget | null): AppRoute {
-  if (!target) return { kind: 'home' };
+export function parseCampaignFromAppPath(rawAppPath: string): {
+  campaignId: CampaignId;
+  subPath: string;
+} {
+  const clean = rawAppPath.replace(/\/+/g, '/').replace(/\/$/, '') || '/';
+  if (clean === '/lk') {
+    return { campaignId: 'lk', subPath: '/' };
+  }
+  if (clean.startsWith('/lk/')) {
+    return { campaignId: 'lk', subPath: clean.slice(3) || '/' };
+  }
+  return { campaignId: 'avalon', subPath: clean };
+}
+
+export function targetToRoute(
+  target: NavTarget | null,
+  campaignId: CampaignId = 'avalon'
+): AppRoute {
+  if (!target) return { kind: 'home', campaignId };
   if (target.kind === 'secret') {
-    return { kind: 'secret', secretId: target.secretId };
+    return { kind: 'secret', campaignId, secretId: target.secretId };
   }
   return {
     kind: 'location',
+    campaignId,
     locationId: target.locationId,
     sectionId: target.sectionId,
   };
@@ -45,17 +63,18 @@ export function routeToTarget(route: AppRoute): NavTarget | null {
 }
 
 export function routeToPath(route: AppRoute): string {
+  const prefix = CAMPAIGNS[route.campaignId].urlPrefix;
   switch (route.kind) {
     case 'home':
-      return '/';
+      return prefix || '/';
     case 'index':
-      return '/locations';
+      return `${prefix}/locations`;
     case 'secret':
-      return `/secret/${encodeURIComponent(route.secretId)}`;
+      return `${prefix}/secret/${encodeURIComponent(route.secretId)}`;
     case 'location':
       return route.sectionId !== null
-        ? `/location/${encodeURIComponent(route.locationId)}/${encodeURIComponent(route.sectionId)}`
-        : `/location/${encodeURIComponent(route.locationId)}`;
+        ? `${prefix}/location/${encodeURIComponent(route.locationId)}/${encodeURIComponent(route.sectionId)}`
+        : `${prefix}/location/${encodeURIComponent(route.locationId)}`;
   }
 }
 
@@ -79,18 +98,23 @@ export function stripBasePath(pathname: string): string {
   return norm;
 }
 
-function validateTarget(target: NavTarget): { route: AppRoute; adjusted: boolean } {
+function validateTarget(
+  target: NavTarget,
+  campaignId: CampaignId
+): { route: AppRoute; adjusted: boolean } {
+  const data = CAMPAIGNS[campaignId].data;
+
   if (target.kind === 'location') {
-    const loc = JOURNAL_DATA.locations[target.locationId];
-    if (!loc) return { route: { kind: 'home' }, adjusted: true };
+    const loc = data.locations[target.locationId];
+    if (!loc) return { route: { kind: 'home', campaignId }, adjusted: true };
     if (target.sectionId !== null && !loc.sections[target.sectionId]) {
       return {
-        route: { kind: 'location', locationId: loc.id, sectionId: null },
+        route: { kind: 'location', campaignId, locationId: loc.id, sectionId: null },
         adjusted: true,
       };
     }
     return {
-      route: { kind: 'location', locationId: loc.id, sectionId: target.sectionId },
+      route: { kind: 'location', campaignId, locationId: loc.id, sectionId: target.sectionId },
       adjusted: false,
     };
   }
@@ -98,39 +122,44 @@ function validateTarget(target: NavTarget): { route: AppRoute; adjusted: boolean
   const normalized = /^\d+$/.test(target.secretId)
     ? String(Number.parseInt(target.secretId, 10))
     : target.secretId;
-  const resolvedId = JOURNAL_DATA.secrets[normalized]
+  const resolvedId = data.secrets[normalized]
     ? normalized
-    : JOURNAL_DATA.secrets[target.secretId]
+    : data.secrets[target.secretId]
       ? target.secretId
       : null;
-  if (!resolvedId) return { route: { kind: 'home' }, adjusted: true };
+  if (!resolvedId) return { route: { kind: 'home', campaignId }, adjusted: true };
   return {
-    route: { kind: 'secret', secretId: resolvedId },
+    route: { kind: 'secret', campaignId, secretId: resolvedId },
     adjusted: resolvedId !== target.secretId,
   };
 }
 
 export function resolveAppPath(
   rawAppPath: string,
-  options: { isInitialLoad: boolean; savedCurrent: NavTarget | null }
+  options: {
+    isInitialLoad: boolean;
+    getSavedCurrent: (id: CampaignId) => NavTarget | null;
+  }
 ): { route: AppRoute; redirected: boolean } {
-  const clean = rawAppPath.replace(/\/+/g, '/').replace(/\/$/, '') || '/';
+  const { campaignId, subPath } = parseCampaignFromAppPath(rawAppPath);
+  const data = CAMPAIGNS[campaignId].data;
 
-  if (clean === '/') {
-    if (options.isInitialLoad && options.savedCurrent) {
-      const validated = validateTarget(options.savedCurrent);
+  if (subPath === '/') {
+    const savedCurrent = options.isInitialLoad ? options.getSavedCurrent(campaignId) : null;
+    if (savedCurrent) {
+      const validated = validateTarget(savedCurrent, campaignId);
       if (validated.route.kind !== 'home') {
         return { route: validated.route, redirected: true };
       }
     }
-    return { route: { kind: 'home' }, redirected: false };
+    return { route: { kind: 'home', campaignId }, redirected: false };
   }
 
-  if (clean === '/locations') {
-    return { route: { kind: 'index' }, redirected: false };
+  if (subPath === '/locations') {
+    return { route: { kind: 'index', campaignId }, redirected: false };
   }
 
-  const segs = clean
+  const segs = subPath
     .slice(1)
     .split('/')
     .map((s) => {
@@ -143,62 +172,63 @@ export function resolveAppPath(
 
   if (segs[0] === 'location') {
     if (segs.length === 2) {
-      const loc = JOURNAL_DATA.locations[segs[1]];
-      if (!loc) return { route: { kind: 'home' }, redirected: true };
+      const loc = data.locations[segs[1]];
+      if (!loc) return { route: { kind: 'home', campaignId }, redirected: true };
       return {
-        route: { kind: 'location', locationId: loc.id, sectionId: null },
+        route: { kind: 'location', campaignId, locationId: loc.id, sectionId: null },
         redirected: false,
       };
     }
     if (segs.length === 3) {
-      const loc = JOURNAL_DATA.locations[segs[1]];
-      if (!loc) return { route: { kind: 'home' }, redirected: true };
+      const loc = data.locations[segs[1]];
+      if (!loc) return { route: { kind: 'home', campaignId }, redirected: true };
       if (!loc.sections[segs[2]]) {
         return {
-          route: { kind: 'location', locationId: loc.id, sectionId: null },
+          route: { kind: 'location', campaignId, locationId: loc.id, sectionId: null },
           redirected: true,
         };
       }
       return {
-        route: { kind: 'location', locationId: loc.id, sectionId: segs[2] },
+        route: { kind: 'location', campaignId, locationId: loc.id, sectionId: segs[2] },
         redirected: false,
       };
     }
-    return { route: { kind: 'home' }, redirected: true };
+    return { route: { kind: 'home', campaignId }, redirected: true };
   }
 
   if (segs[0] === 'secret' && segs.length === 2) {
     const rawId = segs[1];
     const normalized = /^\d+$/.test(rawId) ? String(Number.parseInt(rawId, 10)) : rawId;
-    const resolvedId = JOURNAL_DATA.secrets[normalized]
+    const resolvedId = data.secrets[normalized]
       ? normalized
-      : JOURNAL_DATA.secrets[rawId]
+      : data.secrets[rawId]
         ? rawId
         : null;
-    if (!resolvedId) return { route: { kind: 'home' }, redirected: true };
+    if (!resolvedId) return { route: { kind: 'home', campaignId }, redirected: true };
     return {
-      route: { kind: 'secret', secretId: resolvedId },
+      route: { kind: 'secret', campaignId, secretId: resolvedId },
       redirected: resolvedId !== rawId,
     };
   }
 
-  return { route: { kind: 'home' }, redirected: true };
+  return { route: { kind: 'home', campaignId }, redirected: true };
 }
 
 export function getRouteTitle(route: AppRoute): string {
+  const campaign = CAMPAIGNS[route.campaignId];
   switch (route.kind) {
     case 'home':
-      return "Tainted Grail - Chute d'Avalon - Compagnon";
+      return campaign.headerTitle;
     case 'index':
-      return "Index des lieux — Tainted Grail - Chute d'Avalon";
+      return `Index des lieux — ${campaign.pageTitleShort}`;
     case 'secret':
-      return `Secret ${route.secretId} — Tainted Grail - Chute d'Avalon`;
+      return `Secret ${route.secretId} — ${campaign.pageTitleShort}`;
     case 'location': {
-      const loc = JOURNAL_DATA.locations[route.locationId];
-      if (!loc) return "Tainted Grail - Chute d'Avalon - Compagnon";
+      const loc = campaign.data.locations[route.locationId];
+      if (!loc) return campaign.headerTitle;
       return route.sectionId !== null
-        ? `${loc.id} ${loc.name} (Entrée ${route.sectionId}) — Tainted Grail`
-        : `${loc.id} ${loc.name} — Tainted Grail`;
+        ? `${loc.id} ${loc.name} (Entrée ${route.sectionId}) — ${campaign.pageTitleShort}`
+        : `${loc.id} ${loc.name} — ${campaign.pageTitleShort}`;
     }
   }
 }

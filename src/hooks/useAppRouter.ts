@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { NavTarget } from '../types/journal';
+import type { CampaignId, NavTarget } from '../types/journal';
 import {
   type AppRoute,
   type ModalHash,
@@ -17,15 +17,17 @@ interface InitialRouterState {
   redirected: boolean;
 }
 
-function computeInitialRouterState(savedCurrent: NavTarget | null): InitialRouterState {
+function computeInitialRouterState(
+  getSavedCurrent: (id: CampaignId) => NavTarget | null
+): InitialRouterState {
   if (typeof window === 'undefined') {
-    return { route: { kind: 'home' }, modal: null, redirected: false };
+    return { route: { kind: 'home', campaignId: 'avalon' }, modal: null, redirected: false };
   }
   const appPath = stripBasePath(window.location.pathname);
   const modal = parseModalHash(window.location.hash);
   const resolved = resolveAppPath(appPath, {
     isInitialLoad: true,
-    savedCurrent,
+    getSavedCurrent,
   });
   return {
     route: resolved.route,
@@ -34,10 +36,10 @@ function computeInitialRouterState(savedCurrent: NavTarget | null): InitialRoute
   };
 }
 
-export function useAppRouter(initialSavedCurrent: NavTarget | null) {
+export function useAppRouter(getSavedCurrent: (id: CampaignId) => NavTarget | null) {
   const initialRef = useRef<InitialRouterState | null>(null);
   if (!initialRef.current) {
-    initialRef.current = computeInitialRouterState(initialSavedCurrent);
+    initialRef.current = computeInitialRouterState(getSavedCurrent);
     if (typeof window !== 'undefined') {
       document.title = getRouteTitle(initialRef.current.route);
       if (initialRef.current.redirected) {
@@ -68,7 +70,7 @@ export function useAppRouter(initialSavedCurrent: NavTarget | null) {
       const nextModal = parseModalHash(window.location.hash);
       const resolved = resolveAppPath(appPath, {
         isInitialLoad: false,
-        savedCurrent: null,
+        getSavedCurrent: () => null,
       });
 
       if (resolved.redirected) {
@@ -96,7 +98,7 @@ export function useAppRouter(initialSavedCurrent: NavTarget | null) {
     (nextRoute: AppRoute, options?: { replace?: boolean; preserveModal?: boolean }) => {
       const resolved = resolveAppPath(routeToPath(nextRoute), {
         isInitialLoad: false,
-        savedCurrent: null,
+        getSavedCurrent: () => null,
       });
       const nextModal = options?.preserveModal ? modalRef.current : null;
       const targetUrl = toBrowserUrl(routeToPath(resolved.route), nextModal);
@@ -126,7 +128,10 @@ export function useAppRouter(initialSavedCurrent: NavTarget | null) {
   const closeModal = useCallback(() => {
     const active = modalRef.current;
     if (!active) return;
-    if (window.history.state && (window.history.state as { modalHash?: string }).modalHash === active) {
+    if (
+      window.history.state &&
+      (window.history.state as { modalHash?: string }).modalHash === active
+    ) {
       window.history.back();
       return;
     }
