@@ -1,4 +1,4 @@
-export type CampaignId = 'avalon' | 'lk';
+export type CampaignId = 'avalon' | 'lk' | 'aol';
 
 export type IconDef =
   | {

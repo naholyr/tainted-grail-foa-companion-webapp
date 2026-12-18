@@ -88,13 +88,55 @@ const CAMPAIGN_PROFILES = {
     vectorMinPathLen: 200,
     skipEncounterVectors: true,
   },
+  aol: {
+    id: 'aol',
+    label: 'L’Âge des Légendes',
+    pdfPaths: [
+      'exploration-journal/FR - TG_AoL_Journal_210x280mm_bleeds5mm [corrected_23_06_2025]_lowres.pdf',
+      '.tmp/aol_journal.pdf',
+    ],
+    renderDir: '.tmp/render_aol_150',
+    outAssetsDir: 'public/journal-assets/aol',
+    assetWebPrefix: '/journal-assets/aol',
+    outDataFile: 'src/data/journalDataAol.js',
+    exportName: 'JOURNAL_DATA_AOL',
+    preloadPages: 11,
+    lieuxStartPage: 12,
+    lieuxEndPage: 147,
+    secretsStartPage: 149,
+    secretsEndPage: 199,
+    skipPages: new Set([148]),
+    singleColPages: new Set([199]),
+    finalEntryId: '901',
+    wideBannerIds: new Set(),
+    legacyNormalize: false,
+    boldFonts: new Set(['g_d0_f6']),
+    italicFonts: new Set(['g_d0_f4', 'g_d0_f27']),
+    titleFont: null,
+    titleFonts: new Set(['g_d0_f2', 'g_d0_f15', 'g_d0_f16']),
+    bannerMode: 'lk',
+    rectMinW: 225,
+    rectMaxW: 275,
+    rectMinH: 25,
+    rectMaxH: 720,
+    dialMinW: 50,
+    dialMaxW: 300,
+    dialMinH: 50,
+    dialMaxH: 146,
+    rasterMinW: 7.0,
+    rasterMaxW: 18,
+    rasterMinH: 8.5,
+    rasterMaxH: 18,
+    vectorMinPathLen: 200,
+    skipEncounterVectors: true,
+  },
 };
 
 function parseCliArgs(argv) {
   let campaign = 'avalon';
   for (const arg of argv) {
     if (arg === '--help' || arg === '-h') {
-      console.log(`Usage: node scripts/extract_journal.mjs [--campaign=avalon|lk]`);
+      console.log(`Usage: node scripts/extract_journal.mjs [--campaign=avalon|lk|aol]`);
       process.exit(0);
     }
     if (arg.startsWith('--campaign=')) {
@@ -146,7 +188,22 @@ function mulMat(m1, m2) {
   ];
 }
 
-function normalizeChars(s) {
+const AOL_F13_FIXES = new Map([
+  ['àݑl’\x7Frdre ݑ ܴ', 'à l’Ordre « '],
+  ['ŉasse', 'Chasse'],
+  ['ݑ܋ݑܵݑau renŉir', 'au Menhir » :'],
+  ['àݑl’\x7Frdre ܴ', 'à l’Ordre «'],
+  ['܋ݑܵݑeconơuĮte¦ݑ', 'Reconquête » :'],
+  ['܋ݑܵݑl’Nommeݑà', 'à l’Homme » :'],
+]);
+
+function normalizeChars(s, fontName = '') {
+  if (profile.id === 'aol') {
+    if (fontName === 'g_d0_f13' && AOL_F13_FIXES.has(s)) {
+      return AOL_F13_FIXES.get(s);
+    }
+    return s.replace(/®/g, 'ch').replace(/\u00a0/g, ' ');
+  }
   if (!profile.legacyNormalize) {
     return s.replace(/\u00a0/g, ' ');
   }
@@ -213,6 +270,9 @@ function shouldJoinHyphen(prevWord, nextWord) {
     return false;
   }
   const barePrev = lowPrev.replace(/^[ldnsjcmtqu]’/, '');
+  if (barePrev === 'ci-') {
+    return !/^(après|contre|dessous|dessus|devant|gît|inclus|joint)\b/i.test(lowNext);
+  }
   if (HYPHEN_PREFIXES.has(barePrev) && !/^(?:au-|par-|mi-|est-|mor-|loin-|va-|bon-|ex-|de-|en-|re-|mal-|bien-)$/.test(barePrev)) {
     return false;
   }
@@ -330,8 +390,50 @@ function classifyRasterIconLk(obj) {
   return null;
 }
 
+function classifyRasterIconAol(obj) {
+  const s = getRgbSig(obj);
+  if (!s) return null;
+  if (s.r > 220 && s.g > 220 && s.b > 220) return null;
+  if (s.r < 35 && s.g < 35 && s.b < 35) return null;
+
+  const step = obj.kind === 2 ? 3 : 4;
+  const cx = Math.floor(obj.width / 2), cy = Math.floor(obj.height / 2);
+  const idx = (cy * obj.width + cx) * step;
+  const cr = obj.data[idx], cg = obj.data[idx + 1], cb = obj.data[idx + 2];
+
+  // Exclude blank grey filler rectangles
+  if (Math.abs(s.r - cr) < 15 && Math.abs(s.g - cg) < 15 && Math.abs(s.b - cb) < 15 && s.r > 170) {
+    return null;
+  }
+
+  // Symbole Éclair (narrow grey bolt ~9x16 px)
+  if (s.w < 12 && Math.abs(s.r - s.g) < 10 && Math.abs(s.r - s.b) < 10 && s.r >= 130 && s.r < 170 && cr < 70) {
+    return 'eclair';
+  }
+  // Flèche vers le haut (affinité / bonus)
+  if (s.r >= 165 && s.r < 195 && Math.abs(s.r - s.g) < 10 && Math.abs(s.r - s.b) < 10 && cr < 80) {
+    return 'fleche_haut';
+  }
+  // Santé (cœur rouge) vs Marqueur de combat (cube rouge vif)
+  if (s.r > s.g + 35 && s.r > s.b + 35) {
+    if (cr > 140 && cg < 85 && cb < 85) return 'marqueur';
+    return 'sante';
+  }
+  // Énergie (coureur vert)
+  if (s.g > s.r + 10 && s.g > s.b + 8) {
+    return 'energie';
+  }
+  // Terreur (silhouette violette)
+  if (s.b >= s.g + 5 && s.r >= s.g + 5 && s.b > 60 && s.r < 170) {
+    return 'terreur';
+  }
+  return null;
+}
+
 function classifyRasterIcon(obj) {
-  return profile.id === 'lk' ? classifyRasterIconLk(obj) : classifyRasterIconAvalon(obj);
+  if (profile.id === 'lk') return classifyRasterIconLk(obj);
+  if (profile.id === 'aol') return classifyRasterIconAol(obj);
+  return classifyRasterIconAvalon(obj);
 }
 
 function saveObjAsPng(obj, outPath) {
@@ -394,6 +496,9 @@ if (profile.id === 'lk') {
   iconsRegistry.degats = { kind: 'img', src: `${ASSET_PREFIX}/icons/degats.png`, label: 'Dégât' };
   iconsRegistry.degats_rouge = { kind: 'img', src: `${ASSET_PREFIX}/icons/degats_rouge.png`, label: 'Dégât rouge' };
   iconsRegistry.fleche_haut = { kind: 'img', src: `${ASSET_PREFIX}/icons/fleche_haut.png`, label: 'Bonus d’attaque' };
+} else if (profile.id === 'aol') {
+  iconsRegistry.eclair = { kind: 'img', src: `${ASSET_PREFIX}/icons/eclair.png`, label: 'Symbole Éclair' };
+  iconsRegistry.fleche_haut = { kind: 'img', src: `${ASSET_PREFIX}/icons/fleche_haut.png`, label: 'Bonus d’affinité' };
 }
 
 const savedRasterSizes = new Map();
@@ -409,6 +514,14 @@ function classifyVectorSignature(paths, w, h) {
     if (w >= 14.0 && w <= 15.3 && maxLen >= 8450 && maxLen <= 9800) return { id: 'spiritualite', label: 'Spiritualité' };
     if (w < 11 && maxLen >= 12000 && maxLen <= 14500) return { id: 'prudence', label: 'Prudence' };
     if (w >= 12.5 && w <= 14.3 && maxLen >= 4200 && maxLen <= 5500) return { id: 'combat', label: 'Symbole Combat' };
+  } else if (profile.id === 'aol') {
+    if (w >= 15.5 && maxLen >= 500 && maxLen <= 1200) return { id: 'puissance_militaire', label: 'Puissance Militaire' };
+    if (w >= 15.5 && maxLen >= 3000 && maxLen <= 4500) return { id: 'pratique', label: 'Pratique' };
+    if (w >= 15.5 && maxLen >= 6000 && maxLen <= 7400) return { id: 'agression', label: 'Agression' };
+    if (w < 14.2 && h < 12.5 && maxLen >= 7000 && maxLen <= 8200) return { id: 'courage', label: 'Courage' };
+    if (w >= 14.5 && w <= 15.6 && maxLen >= 7400 && maxLen <= 8450) return { id: 'empathie', label: 'Empathie' };
+    if (w >= 14.0 && w <= 15.3 && maxLen >= 8500 && maxLen <= 9800) return { id: 'spiritualite', label: 'Spiritualité' };
+    if (w < 11 && maxLen >= 12000 && maxLen <= 14500) return { id: 'prudence', label: 'Prudence' };
   } else {
     if (maxLen > 7500 && maxLen < 8600) return { id: 'empathie', label: 'Empathie / Charisme' };
     if (maxLen > 8700 && maxLen < 9600) return { id: 'prudence', label: 'Prudence' };
@@ -447,16 +560,20 @@ async function analyzePage(p) {
   const content = await page.getTextContent();
   const ops = await page.getOperatorList();
 
-  // 1. Find Location Tab ID (x < 42 or x > 582)
-  let tabId = null;
+  // 1. Find Location Tab IDs (x < 42 or x > 582) sorted top-to-bottom
+  const tabEntries = [];
   for (const it of content.items) {
     const x = Math.round(it.transform[4]);
     const y = Math.round(vp.height - it.transform[5]);
     const h = Math.round(it.height);
-    if ((x < 42 || x > 582) && y > 35 && y < 130 && h >= 15 && /^\d{3}$/.test(it.str.trim())) {
-      tabId = it.str.trim();
+    if ((x < 42 || x > 582) && y > 35 && y < 760 && h >= 15 && /^\d{3}$/.test(it.str.trim())) {
+      if (!tabEntries.some((t) => t.id === it.str.trim() && Math.abs(t.y - y) < 20)) {
+        tabEntries.push({ id: it.str.trim(), y });
+      }
     }
   }
+  tabEntries.sort((a, b) => a.y - b.y);
+  const tabId = tabEntries[0]?.id || null;
 
   // 2. Collect operators: encounter cards, rounded boxes (for RÊVE/CAUCHEMAR/MENHIR), raster images, vector paths
   let ctm = [1, 0, 0, 1, 0, 0];
@@ -468,19 +585,33 @@ async function analyzePage(p) {
   const rawImages = [];
   const vectorIcons = [];
   let introBox = null;
+  const introBoxes = [];
 
   // Precollect text baselines to validate inline icons & deduplicate overprinted text items
   const seenText = new Set();
+  const seenTextByXY = new Map();
   const textItems = [];
   for (const it of content.items) {
     if (!it.str || it.str.length === 0) continue;
     const x = it.transform[4];
     const y = vp.height - it.transform[5];
     if (x < 42 || x > 582) continue;
-    const str = normalizeChars(it.str);
+    const str = normalizeChars(it.str, it.fontName);
     const dedupKey = `${Math.round(x)}_${Math.round(y)}_${str}`;
     if (seenText.has(dedupKey)) continue;
     seenText.add(dedupKey);
+    const xyKey = `${Math.round(x)}_${Math.round(y)}`;
+    const prevIdx = seenTextByXY.get(xyKey);
+    if (profile.id === 'aol' && prevIdx !== undefined && str.trim()) {
+      const prevItem = textItems[prevIdx];
+      if (prevItem.str.startsWith(str)) continue;
+      if (str.startsWith(prevItem.str)) {
+        textItems[prevIdx] = { x, y, w: it.width, h: it.height, font: it.fontName, str };
+        continue;
+      }
+    }
+    const itemIdx = textItems.length;
+    if (str.trim() && prevIdx === undefined) seenTextByXY.set(xyKey, itemIdx);
     textItems.push({ x, y, w: it.width, h: it.height, font: it.fontName, str });
   }
 
@@ -507,7 +638,8 @@ async function analyzePage(p) {
       const w = Math.max(...xs) - x;
       const h = Math.max(...ys) - y;
       if (w > 580 && h > 780) continue; // full page bg
-      if (x >= 578 && x <= 590 && w >= 16 && w <= 26 && h >= 240 && h <= 260) {
+      const encMaxX = profile.id === 'aol' ? 594 : 590;
+      if (x >= 578 && x <= encMaxX && w >= 16 && w <= 26 && h >= 240 && h <= 260) {
         encounterBoxes.push({ x1: 418, y1: Math.max(20, y - 12), x2: 608, y2: Math.min(805, y + 265), p });
       }
       let obj = null;
@@ -527,9 +659,12 @@ async function analyzePage(p) {
       const bMaxX = Math.max(bx1, bx2);
       const bMinY = Math.min(by1, by2);
       const bMaxY = Math.max(by1, by2);
-      if (bMinY >= 30 && bMinY <= 60 && pw >= 480 && ph >= 50 && ph <= 600) {
-        if (!introBox || bMaxX - bMinX > introBox.x2 - introBox.x1) {
-          introBox = { x1: bMinX, y1: bMinY, x2: bMaxX, y2: bMaxY };
+      if (pw >= 480 && ph >= 50 && ph <= 600) {
+        introBoxes.push({ x1: bMinX, y1: bMinY, x2: bMaxX, y2: bMaxY });
+        if (bMinY >= 30 && bMinY <= 60) {
+          if (!introBox || bMaxX - bMinX > introBox.x2 - introBox.x1) {
+            introBox = { x1: bMinX, y1: bMinY, x2: bMaxX, y2: bMaxY };
+          }
         }
       }
       if (
@@ -648,10 +783,12 @@ async function analyzePage(p) {
     pageNum: p,
     vp,
     tabId,
+    tabEntries,
     textItems,
     encounterBoxes,
     mergedRects,
     introBox,
+    introBoxes,
     rawImages,
     inlineIcons: [...rasterIcons, ...vectorIcons],
   };
@@ -661,10 +798,11 @@ async function analyzePage(p) {
 function buildLines(pageInfo, filterFn = () => true) {
   const lines = [];
   const isSingleCol = profile.singleColPages.has(pageInfo.pageNum);
+  const colSplitX = profile.id === 'aol' ? (pageInfo.pageNum % 2 === 0 ? 304 : 320) : 310;
   const textTokens = pageInfo.textItems.filter(filterFn).map((t) => ({ ...t, kind: 'text' }));
   for (const tok of textTokens) {
     if (!tok.str) continue;
-    const col = isSingleCol ? 0 : tok.x > 310 ? 1 : 0;
+    const col = isSingleCol ? 0 : tok.x > colSplitX ? 1 : 0;
     let line = lines.find((l) => l.col === col && Math.abs(l.y - tok.y) < 3.5);
     if (!line) {
       line = { col, y: tok.y, tokens: [] };
@@ -674,7 +812,7 @@ function buildLines(pageInfo, filterFn = () => true) {
   }
   const iconTokens = pageInfo.inlineIcons.filter(filterFn).map((ic) => ({ ...ic, kind: 'icon', str: '', h: 9 }));
   for (const ic of iconTokens) {
-    const col = isSingleCol ? 0 : ic.x > 310 ? 1 : 0;
+    const col = isSingleCol ? 0 : ic.x > colSplitX ? 1 : 0;
     let bestLine = null,
       bestDy = 8;
     for (const l of lines) {
@@ -813,8 +951,8 @@ function parseBlocksFromLines(lines, pageInfoMap) {
     const sameColLines = l._allColLines;
     const myIdx = sameColLines.indexOf(l);
     const nextLine = myIdx >= 0 ? sameColLines.slice(myIdx + 1).find((x) => x.rawTextNoIcons.length > 0) : null;
-    const yStart = l.y + 3;
-    const yEnd = nextLine ? nextLine.y - 3 : 805;
+    const yStart = Math.max(l.y + 3, l._yMin ?? 0);
+    const yEnd = Math.min(nextLine ? nextLine.y - 3 : 805, l._yMax ?? 999);
 
     function findDialBand(targetPi, targetCol, bandYMin, bandYMax) {
       if (!targetPi || bandYMax - bandYMin < 35) return null;
@@ -856,7 +994,7 @@ function parseBlocksFromLines(lines, pageInfoMap) {
     }
 
     let band = findDialBand(pi, col, yStart, yEnd);
-    if (!band && yEnd - yStart < 95) {
+    if (!band && yEnd - yStart < 95 && (l._yMax === undefined || l._yMax > 800)) {
       if (col === 0) {
         band = findDialBand(pi, 1, 25, 165);
       } else {
@@ -878,7 +1016,23 @@ function parseBlocksFromLines(lines, pageInfoMap) {
     const l = lines[i];
 
     if (l.maxH >= 15 && l.rawTextNoIcons.length > 2) {
-      blocks.push({ type: 'subheading', text: l.rawTextNoIcons });
+      if (profile.id === 'aol' && l.maxH >= 20) {
+        const subLines = [l.rawTextNoIcons];
+        while (
+          i + 1 < lines.length &&
+          lines[i + 1]._page === l._page &&
+          lines[i + 1].col === l.col &&
+          lines[i + 1].maxH >= 20 &&
+          lines[i + 1].rawTextNoIcons.length > 0 &&
+          lines[i + 1].y - lines[i].y <= 30
+        ) {
+          i++;
+          subLines.push(lines[i].rawTextNoIcons);
+        }
+        blocks.push({ type: 'subheading', text: subLines.join(' ').replace(/\s+/g, ' ').trim() });
+      } else {
+        blocks.push({ type: 'subheading', text: l.rawTextNoIcons });
+      }
       i++;
       continue;
     }
@@ -946,6 +1100,13 @@ function parseBlocksFromLines(lines, pageInfoMap) {
       const prev = paraLines[paraLines.length - 1];
       const sameCol = nl._page === prev._page && nl.col === prev.col;
       if (sameCol && nl.y - prev.y > 14.2) break;
+      if (
+        profile.id === 'aol' &&
+        /^–\s/.test(nl.rawTextNoIcons) &&
+        /[.!?:»)]$/.test(prev.rawTextNoIcons)
+      ) {
+        break;
+      }
       const prevAllItalic = prev.tokens
         .filter((t) => t.kind === 'text')
         .every((t) => profile.italicFonts.has(t.font));
@@ -977,19 +1138,33 @@ function formatLocationName(rawTitle) {
     );
 }
 
-function extractBannerBounds(firstPage, locId) {
+function extractBannerBounds(firstPage, locId, yMin = 0, yMax = 999) {
   if (profile.bannerMode === 'lk') {
+    const isTitleFont = (it) =>
+      profile.titleFonts ? profile.titleFonts.has(it.font) : !profile.titleFont || it.font === profile.titleFont;
+
     const titleMaxY = firstPage.textItems
-      .filter((it) => it.font === profile.titleFont && it.h >= 16 && it.x <= 308 && it.y <= 340 && it.str.trim() !== locId)
+      .filter(
+        (it) =>
+          isTitleFont(it) &&
+          it.h >= 16 &&
+          it.x <= 308 &&
+          it.y >= yMin &&
+          it.y <= Math.min(yMax, yMin + 340) &&
+          it.str.trim() !== locId
+      )
       .reduce((mx, it) => Math.max(mx, it.y), 0);
 
+    const artYLo = yMin > 0 ? yMin : 38;
+    const artYHi = yMin > 0 ? yMin + 30 : 55;
     const artwork = firstPage.rawImages
       .filter(
         (im) =>
           im.x >= 50 &&
           im.x + im.w <= 322 &&
-          im.y >= 38 &&
-          im.y <= 55 &&
+          im.y >= artYLo &&
+          im.y <= artYHi &&
+          im.y + im.h <= yMax + 2 &&
           im.w >= 230 &&
           im.w <= 260 &&
           im.h >= 100 &&
@@ -1019,8 +1194,8 @@ function extractBannerBounds(firstPage, locId) {
         !isParchmentTile &&
         im.x >= 45 &&
         im.x + im.w <= 322 &&
-        im.y >= 32 &&
-        im.y + im.h <= 355 &&
+        im.y >= Math.max(32, yMin) &&
+        im.y + im.h <= Math.min(yMax, yMin + 355) &&
         im.w > 25 &&
         im.h > 25 &&
         im.w < 320
@@ -1060,18 +1235,55 @@ for (let p = profile.lieuxStartPage; p <= profile.secretsEndPage; p++) {
   pageInfos.set(p, await analyzePage(p));
 }
 
-// 1. Group Lieux
+// 1. Group Lieux (supports multiple locations stacked vertically on a single page)
 const lieuxGroups = [];
 let currentLieu = null;
 for (let p = profile.lieuxStartPage; p <= profile.lieuxEndPage; p++) {
   if (profile.skipPages.has(p)) continue;
   const pi = pageInfos.get(p);
-  const tid = pi.tabId;
-  if (tid && (!currentLieu || currentLieu.id !== tid)) {
-    currentLieu = { id: tid, pages: [p] };
-    lieuxGroups.push(currentLieu);
-  } else if (currentLieu) {
-    currentLieu.pages.push(p);
+  const tabs = pi.tabEntries;
+  if (tabs.length <= 1) {
+    const tid = tabs[0]?.id || null;
+    if (tid && (!currentLieu || currentLieu.id !== tid)) {
+      currentLieu = { id: tid, pages: [p], slices: [{ page: p, yMin: 0, yMax: 999 }] };
+      lieuxGroups.push(currentLieu);
+    } else if (currentLieu) {
+      currentLieu.pages.push(p);
+      currentLieu.slices.push({ page: p, yMin: 0, yMax: 999 });
+    }
+  } else {
+    let prevYMin = 0;
+    for (let ti = 0; ti < tabs.length; ti++) {
+      const t = tabs[ti];
+      let sliceYMax = 999;
+      if (ti + 1 < tabs.length) {
+        const nextT = tabs[ti + 1];
+        const nextBanner = pi.rawImages
+          .filter(
+            (im) =>
+              im.x >= 45 &&
+              im.x + im.w <= 322 &&
+              im.w >= 200 &&
+              im.h >= 90 &&
+              im.y >= t.y &&
+              im.y <= nextT.y
+          )
+          .sort((a, b) => a.y - b.y)[0];
+        sliceYMax = nextBanner ? nextBanner.y - 6 : nextT.y - 55;
+      }
+      if (!currentLieu || currentLieu.id !== t.id) {
+        currentLieu = {
+          id: t.id,
+          pages: [p],
+          slices: [{ page: p, yMin: prevYMin, yMax: sliceYMax }],
+        };
+        lieuxGroups.push(currentLieu);
+      } else {
+        currentLieu.pages.push(p);
+        currentLieu.slices.push({ page: p, yMin: prevYMin, yMax: sliceYMax });
+      }
+      prevYMin = sliceYMax;
+    }
   }
 }
 
@@ -1081,12 +1293,23 @@ const locations = {};
 const encountersSaved = new Set();
 
 for (const lg of lieuxGroups) {
-  const firstPage = pageInfos.get(lg.pages[0]);
-  const { bMinX, bMinY, bMaxX, bMaxY } = extractBannerBounds(firstPage, lg.id);
-  const bannerBox = { x1: bMinX - 4, y1: bMinY - 4, x2: bMaxX + 4, y2: bMaxY + 12 };
+  const firstSlice = lg.slices[0];
+  const firstPage = pageInfos.get(firstSlice.page);
+  const { bMinX, bMinY, bMaxX, bMaxY } = extractBannerBounds(
+    firstPage,
+    lg.id,
+    firstSlice.yMin,
+    firstSlice.yMax
+  );
+  const bannerBox = {
+    x1: bMinX - 4,
+    y1: bMinY - 4,
+    x2: bMaxX + 4,
+    y2: bMaxY + (profile.id === 'aol' ? 4 : 12),
+  };
   const bannerFile = `${lg.id}.png`;
   cropPagePng(
-    lg.pages[0],
+    firstSlice.page,
     { x1: bMinX, y1: bMinY, x2: bMaxX, y2: bMaxY },
     firstPage.vp.height,
     path.join(OUT_ASSETS, 'locations', bannerFile)
@@ -1096,7 +1319,11 @@ for (const lg of lieuxGroups) {
   const titleItems = firstPage.textItems
     .filter((it) => {
       if (!insideBox(it.x, it.y, bannerBox, 5) || it.h < 16 || it.str.trim() === lg.id) return false;
-      if (profile.titleFont && it.font !== profile.titleFont) return false;
+      if (profile.titleFonts) {
+        if (!profile.titleFonts.has(it.font)) return false;
+      } else if (profile.titleFont && it.font !== profile.titleFont) {
+        return false;
+      }
       if (!profile.wideBannerIds.has(lg.id) && it.x > 308) return false;
       return true;
     })
@@ -1105,25 +1332,35 @@ for (const lg of lieuxGroups) {
     .map((t) => t.str.trim())
     .join(' ')
     .replace(/\s+/g, ' ')
-    .replace(/(^|\s)([A-ZÀ-Ü])\s+([A-ZÀ-Ü]{2,})/g, '$1$2$3');
+    .replace(/(^|\s)(?!À\s)([A-ZÀ-Ü])\s+([A-ZÀ-Ü]{2,})/g, '$1$2$3');
   const name = formatLocationName(rawTitle);
+
+  const sliceIntroBox =
+    firstPage.introBoxes
+      .filter((b) => b.y1 >= firstSlice.yMin && b.y2 <= firstSlice.yMax)
+      .sort((a, b) => b.x2 - b.x1 - (a.x2 - a.x1))[0] || firstPage.introBox;
 
   const specialBoxes = [];
   const mainLines = [];
 
-  for (const p of lg.pages) {
+  for (let si = 0; si < lg.slices.length; si++) {
+    const slice = lg.slices[si];
+    const p = slice.page;
     const pi = pageInfos.get(p);
     const allLinesRaw = buildLines(pi, (tok) => {
-      if (p === lg.pages[0] && insideBox(tok.x, tok.y, bannerBox, 5) && (profile.wideBannerIds.has(lg.id) || tok.x <= 308)) {
+      if (tok.y < slice.yMin || tok.y > slice.yMax) return false;
+      if (si === 0 && insideBox(tok.x, tok.y, bannerBox, 5) && (profile.wideBannerIds.has(lg.id) || tok.x <= 308)) {
         return false;
       }
       if (pi.encounterBoxes.some((eb) => insideBox(tok.x, tok.y, { ...eb, x1: 426 }, 2))) return false;
       if (profile.id === 'avalon' && p === 144 && tok.y > 300) return false;
+      if (profile.id === 'aol' && p === 143 && tok.y >= 240 && tok.y <= 425) return false;
       return true;
     });
 
     const boxRectsForPage = [];
-    const specialHdrRe = /^(?:RÊVE\s+(?:ET|&)\s+CAUCHEMAR(?:\s+|$)|(?:RÊVE|CAUCHEMAR|MENHIR)$)/i;
+    const specialHdrRe =
+      /^(?:RÊVE\s+(?:ET|&)\s+CAUCHEMAR(?:\s+|$)|(?:RÊVE|CAUCHEMAR|ACTIVER\s+UN\s+MENHIR|MENHIR)$)/i;
     const stripInlineCombinedHeader = (line) => {
       const m = line.rawTextNoIcons.match(/^Rêve\s+(?:et|&)\s+Cauchemar\s*/i);
       if (!m) return line;
@@ -1164,6 +1401,7 @@ for (const lg of lieuxGroups) {
     };
 
     for (const r of pi.mergedRects) {
+      if (r.y2 < slice.yMin || r.y1 > slice.yMax) continue;
       const insideLines = allLinesRaw.filter((l) => l.x >= r.x1 - 5 && l.x <= r.x2 + 5 && l.y >= r.y1 && l.y <= r.y2);
       const hasSpecialHeader = insideLines.some((l) => l.y <= r.y2 - 15 && specialHdrRe.test(l.rawTextNoIcons));
       if (hasSpecialHeader) {
@@ -1175,6 +1413,8 @@ for (const lg of lieuxGroups) {
           curBuf = [];
         for (const il of boxLines) {
           il._page = p;
+          il._yMin = slice.yMin;
+          il._yMax = slice.yMax;
           il._allColLines = boxLines;
           if (/^RÊVE\s+(?:ET|&)\s+CAUCHEMAR(?:\s+|$)/i.test(il.rawTextNoIcons)) {
             if (curType && curBuf.length > 0) {
@@ -1184,11 +1424,13 @@ for (const lg of lieuxGroups) {
             curBuf = [];
             const stripped = stripInlineCombinedHeader(il);
             if (stripped.rawTextNoIcons.length > 0) curBuf.push(stripped);
-          } else if (/^(RÊVE|CAUCHEMAR|MENHIR)$/i.test(il.rawTextNoIcons)) {
+          } else if (/^(?:RÊVE|CAUCHEMAR|ACTIVER\s+UN\s+MENHIR|MENHIR)$/i.test(il.rawTextNoIcons)) {
             if (curType && curBuf.length > 0) {
               specialBoxes.push({ type: curType, blocks: parseBlocksFromLines(curBuf, pageInfos) });
             }
-            curType = il.rawTextNoIcons.toUpperCase();
+            curType = /^ACTIVER\s+UN\s+MENHIR$/i.test(il.rawTextNoIcons)
+              ? 'MENHIR'
+              : il.rawTextNoIcons.toUpperCase();
             curBuf = [];
           } else if (curType) {
             curBuf.push(il);
@@ -1208,20 +1450,24 @@ for (const lg of lieuxGroups) {
     );
     for (const cl of col0Lines) {
       cl._page = p;
+      cl._yMin = slice.yMin;
+      cl._yMax = slice.yMax;
       cl._allColLines = col0Lines;
     }
     for (const cl of col1Lines) {
       cl._page = p;
+      cl._yMin = slice.yMin;
+      cl._yMax = slice.yMax;
       cl._allColLines = col1Lines;
     }
 
-    if (p === lg.pages[0] && !profile.wideBannerIds.has(lg.id)) {
+    if (si === 0 && !profile.wideBannerIds.has(lg.id)) {
       const firstSecInCol1Idx = col1Lines.findIndex(
         (l) => l.maxH >= 16 && /^\d{1,2}$/.test(l.rawTextNoIcons) && l.x > 310 && l.x < 335
       );
       let introEndIdx = firstSecInCol1Idx === -1 ? col1Lines.length : firstSecInCol1Idx;
-      if (firstPage.introBox && introEndIdx > 0) {
-        const outOfBoxIdx = col1Lines.findIndex((l) => l.y > firstPage.introBox.y2 + 3);
+      if (sliceIntroBox && introEndIdx > 0) {
+        const outOfBoxIdx = col1Lines.findIndex((l) => l.y > sliceIntroBox.y2 + 3);
         if (outOfBoxIdx !== -1 && outOfBoxIdx < introEndIdx) {
           introEndIdx = outOfBoxIdx;
         }
@@ -1253,6 +1499,7 @@ for (const lg of lieuxGroups) {
 
     for (let ei = 0; ei < pi.encounterBoxes.length; ei++) {
       const eb = pi.encounterBoxes[ei];
+      if (eb.y2 < slice.yMin || eb.y1 > slice.yMax) continue;
       const fname = `enc_p${p}_${ei}.png`;
       if (!encountersSaved.has(fname)) {
         cropPagePng(p, eb, pi.vp.height, path.join(OUT_ASSETS, 'encounters', fname));
@@ -1326,6 +1573,22 @@ for (const lg of lieuxGroups) {
         },
       }
     );
+  }
+
+  // Special AoL Page 143 (Lieu 398 TUATHAN RESPLENDISSANTE) Interactive Table
+  if (profile.id === 'aol' && lg.id === '398' && sections['1']) {
+    sections['1'].blocks.push({
+      type: 'table',
+      title: 'Table d’exploration',
+      headers: ['1-2', '3', '4', '5-6'],
+      rows: [
+        { label: '1', cells: ['Entrée 31', 'Entrée 4', 'Entrée 26', 'Entrée 40'] },
+        { label: '2', cells: ['Entrée 6', 'Entrée 8', 'Entrée 27', 'Entrée 4'] },
+        { label: '3', cells: ['Entrée 2', 'Entrée 15', 'Entrée 28', 'Entrée 15'] },
+        { label: '4', cells: ['Entrée 20', 'Entrée 22', 'Entrée 2', 'Entrée 41'] },
+        { label: '5-6', cells: ['Entrée 37', 'Entrée 26', 'Entrée 14', 'Entrée 33'] },
+      ],
+    });
   }
 
   // Attach encounters in Lieu by closest col 1 section above ef.y
@@ -1403,7 +1666,14 @@ let curSecLines = [];
 function flushSecret() {
   if (!curSec) return;
   const blocks = parseBlocksFromLines(curSecLines, pageInfos);
-  secrets[curSec.id] = { id: curSec.id, page: curSec.page, blocks, _lines: curSecLines };
+  secrets[curSec.id] = {
+    id: curSec.id,
+    page: curSec.page,
+    col: curSec.col,
+    y: curSec.y,
+    blocks,
+    _lines: curSecLines,
+  };
   curSecLines = [];
 }
 
@@ -1415,7 +1685,7 @@ for (const l of secretLines) {
   const isSecretNum = l.maxH >= 16 && /^\d{1,3}$/.test(l.rawTextNoIcons) && isColStart;
   if (isSecretNum) {
     flushSecret();
-    curSec = { id: l.rawTextNoIcons, page: l._page };
+    curSec = { id: l.rawTextNoIcons, page: l._page, col: l.col, y: l.y };
   } else if (curSec) {
     curSecLines.push(l);
   }
@@ -1483,6 +1753,7 @@ for (let p = profile.secretsStartPage; p <= profile.secretsEndPage; p++) {
       bestMaxY = -1;
     for (const sec of Object.values(secrets)) {
       const ys = sec._lines.filter((l) => l._page === p && l.col === 1 && l.y < ef.y).map((l) => l.y);
+      if (sec.page === p && sec.col === 1 && sec.y < ef.y) ys.push(sec.y);
       if (ys.length > 0) {
         const my = Math.max(...ys);
         if (my > bestMaxY) {
@@ -1494,6 +1765,7 @@ for (let p = profile.secretsStartPage; p <= profile.secretsEndPage; p++) {
     if (!bestSec) {
       for (const sec of Object.values(secrets)) {
         const ys = sec._lines.filter((l) => l._page === p && l.y < ef.y).map((l) => l.y);
+        if (sec.page === p && sec.y < ef.y) ys.push(sec.y);
         if (ys.length > 0) {
           const my = Math.max(...ys);
           if (my > bestMaxY) {
@@ -1509,7 +1781,11 @@ for (let p = profile.secretsStartPage; p <= profile.secretsEndPage; p++) {
     }
   }
 }
-for (const sec of Object.values(secrets)) delete sec._lines;
+for (const sec of Object.values(secrets)) {
+  delete sec._lines;
+  delete sec.col;
+  delete sec.y;
+}
 
 for (const [p, pi] of pageInfos.entries()) {
   if (pi._encFiles) {

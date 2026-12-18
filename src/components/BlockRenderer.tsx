@@ -154,6 +154,18 @@ function EncounterCard({ src }: { src: string }) {
   );
 }
 
+function isRollInRangeLabel(rollNum: number, label: string): boolean {
+  const clean = label.trim().replace(/[–—]/g, '-');
+  const rangeMatch = clean.match(/^(\d+)\s*-\s*(\d+)$/);
+  if (rangeMatch) {
+    const lo = Number.parseInt(rangeMatch[1], 10);
+    const hi = Number.parseInt(rangeMatch[2], 10);
+    return rollNum >= lo && rollNum <= hi;
+  }
+  const single = Number.parseInt(clean, 10);
+  return !Number.isNaN(single) && rollNum === single;
+}
+
 function JournalTable({
   table,
   context,
@@ -181,7 +193,7 @@ function JournalTable({
           {isInteractive && roll && (
             <p className="text-xs text-[#d4a359] mt-0.5 font-mono-num">
               Tirage : ligne {roll.row} · colonne {roll.col}
-              {roll.row >= 5 ? ' — Résultat 5–6' : ''}
+              {roll.row >= 5 && table.footerRow ? ' — Résultat 5–6' : ''}
             </p>
           )}
         </div>
@@ -214,7 +226,9 @@ function JournalTable({
                   className={
                     isInteractive
                       ? `py-2.5 px-2 text-center font-mono-num text-xs font-semibold ${
-                          roll && String(roll.col) === h ? 'text-[#d4a359]' : 'text-[#c9c1b4]'
+                          roll && isRollInRangeLabel(roll.col, h)
+                            ? 'text-[#d4a359]'
+                            : 'text-[#c9c1b4]'
                         }`
                       : 'py-2.5 px-3 text-left text-xs font-semibold text-[#e2b874]'
                   }
@@ -226,13 +240,13 @@ function JournalTable({
           </thead>
           <tbody>
             {table.rows.map((row) => {
-              const rowNum = Number.parseInt(row.label, 10);
+              const rowHit = roll !== null && isRollInRangeLabel(roll.row, row.label);
               return (
                 <tr key={row.label} className="border-b border-white/8 last:border-b-0">
                   <td
                     className={`py-2.5 px-3 font-mono-num text-xs font-semibold ${
                       isInteractive
-                        ? roll && roll.row === rowNum
+                        ? rowHit
                           ? 'text-[#d4a359]'
                           : 'text-[#a8a095]'
                         : 'text-[#d4a359] align-top'
@@ -264,7 +278,9 @@ function JournalTable({
                     const textCell = typeof cell === 'string' ? cell : '';
                     const match = textCell.match(/(\d+)/);
                     const secId = match ? match[1] : null;
-                    const isHit = roll !== null && roll.row === rowNum && roll.col === ci + 1;
+                    const colHeader = table.headers[ci] ?? '';
+                    const isHit =
+                      roll !== null && rowHit && isRollInRangeLabel(roll.col, colHeader);
                     return (
                       <td key={ci} className="p-1 text-center">
                         {secId && locationId ? (

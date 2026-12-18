@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
 import { JOURNAL_DATA } from '../src/data/journalData.js';
 import { JOURNAL_DATA_LK } from '../src/data/journalDataLk.js';
+import { JOURNAL_DATA_AOL } from '../src/data/journalDataAol.js';
 
 // Load local secrets without ever committing them (.env* is gitignored)
 dotenv.config({ path: '.env.local', quiet: true });
@@ -22,6 +23,12 @@ const CAMPAIGN_PROFILES = {
     label: 'Le Dernier Chevalier',
     data: JOURNAL_DATA_LK,
     outDir: path.resolve('public/journal-assets/lk/audio'),
+  },
+  aol: {
+    id: 'aol',
+    label: 'L’Âge des Légendes',
+    data: JOURNAL_DATA_AOL,
+    outDir: path.resolve('public/journal-assets/aol/audio'),
   },
 };
 
@@ -231,12 +238,13 @@ function printHelp() {
 Générateur local par batch — Narration Dark Fantasy (Tainted Grail)
 
 Usage:
-  node scripts/generate_narration.mjs [--campaign=avalon|lk] [options]
+  node scripts/generate_narration.mjs [--campaign=avalon|lk|aol] [options]
 
 Options de campagne:
-  --campaign=avalon|lk       Campagne cible (défaut: avalon)
+  --campaign=avalon|lk|aol   Campagne cible (défaut: avalon)
                              - avalon : La Chute d'Avalon -> public/journal-assets/audio/
                              - lk     : Le Dernier Chevalier -> public/journal-assets/lk/audio/
+                             - aol    : L'Âge des Légendes -> public/journal-assets/aol/audio/
 
 Options moteur & voix:
   --engine=gemini|chirp3|gpt4|edge

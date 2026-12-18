@@ -1,5 +1,6 @@
 import { JOURNAL_DATA } from './journalData.js';
 import { JOURNAL_DATA_LK } from './journalDataLk.js';
+import { JOURNAL_DATA_AOL } from './journalDataAol.js';
 import type { CampaignId, JournalData } from '../types/journal';
 
 export interface CampaignConfig {
@@ -55,12 +56,29 @@ export const CAMPAIGNS: Record<CampaignId, CampaignConfig> = {
     wideBannerLocationIds: [],
     data: JOURNAL_DATA_LK,
   },
+  aol: {
+    id: 'aol',
+    name: 'L’Âge des Légendes',
+    shortName: 'Âge des Légendes',
+    headerTitle: 'Tainted Grail - L’Âge des Légendes - Compagnon',
+    pageTitleShort: 'Tainted Grail - L’Âge des Légendes',
+    urlPrefix: '/aol',
+    storageKey: 'tainted-grail-companion-aol-v1',
+    exportFilenamePrefix: 'tainted-grail-age-des-legendes-sauvegarde',
+    audioBasePath: 'journal-assets/aol/audio',
+    locationRangeLabel: '301–398',
+    secretRangeLabel: '1–901',
+    locationPlaceholders: '301, 354, 398',
+    secretPlaceholders: '10, 625',
+    wideBannerLocationIds: [],
+    data: JOURNAL_DATA_AOL,
+  },
 };
 
-export const CAMPAIGN_LIST: CampaignConfig[] = [CAMPAIGNS.avalon, CAMPAIGNS.lk];
+export const CAMPAIGN_LIST: CampaignConfig[] = [CAMPAIGNS.avalon, CAMPAIGNS.lk, CAMPAIGNS.aol];
 
 export function isValidCampaignId(value: unknown): value is CampaignId {
-  return value === 'avalon' || value === 'lk';
+  return value === 'avalon' || value === 'lk' || value === 'aol';
 }
 
 export function getCampaignConfig(id: CampaignId): CampaignConfig {

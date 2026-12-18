@@ -106,9 +106,9 @@ export function parseRunsWithLinks(
     matches.some((m) => !(end <= m.start || start >= m.end));
 
   // 1. Cross-location "entrée X du lieu Y", "entrée X du journal d'exploration du lieu Y",
-  //    or "entrée X du Journal du Nom (Y)" / "entrée X de Nom (Y)"
+  //    "entrée X de « Nom » dans le journal d'exploration (lieu Y)", or "entrée X du Journal du Nom (Y)"
   const crossLocRe =
-    /l[’']entrée\s+(\d+)\s+(?:du\s+(?:journal(?:\s+d[’']exploration)?\s+du\s+)?lieu\s+(\d{3})|(?:du\s+journal(?:\s+d[’']exploration)?\s+(?:du|de|de\s+la|des|de\s+l[’'])\s+|de\s+)[^().\n]{2,55}\((\d{3})\))/gi;
+    /l[’']entrée\s+(\d+)\s+(?:du\s+(?:journal(?:\s+d[’']exploration)?\s+du\s+)?lieu\s+(\d{3})|(?:du\s+journal(?:\s+d[’']exploration)?\s+(?:du|de|de\s+la|des|de\s+l[’'])\s+|de\s+)[^().\n]{2,65}\((?:lieu\s+)?(\d{3})\))/gi;
   for (const m of fullText.matchAll(crossLocRe)) {
     const start = m.index ?? 0;
     const end = start + m[0].length;
@@ -136,6 +136,23 @@ export function parseRunsWithLinks(
         end,
         kind: 'link',
         target: { kind: 'secret', secretId: m[1] },
+        isEntryAction: true,
+      });
+    }
+  }
+
+  // 2b. Self-journal location entry reference: "l'entrée 390 de ce journal d'exploration"
+  const journalLocEntryRe = /l[’']entrée\s+(\d{3})\s+de\s+ce\s+journal\s+d[’']exploration/gi;
+  for (const m of fullText.matchAll(journalLocEntryRe)) {
+    const start = m.index ?? 0;
+    const end = start + m[0].length;
+    const locId = m[1];
+    if (journalData.locations[locId] && !occupy(start, end)) {
+      matches.push({
+        start,
+        end,
+        kind: 'link',
+        target: normalizeLocationInitialTarget(locId, journalData),
         isEntryAction: true,
       });
     }

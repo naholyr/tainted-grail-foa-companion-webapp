@@ -29,6 +29,12 @@ export function parseCampaignFromAppPath(rawAppPath: string): {
   if (clean.startsWith('/lk/')) {
     return { campaignId: 'lk', subPath: clean.slice(3) || '/' };
   }
+  if (clean === '/aol') {
+    return { campaignId: 'aol', subPath: '/' };
+  }
+  if (clean.startsWith('/aol/')) {
+    return { campaignId: 'aol', subPath: clean.slice(4) || '/' };
+  }
   return { campaignId: 'avalon', subPath: clean };
 }
 
