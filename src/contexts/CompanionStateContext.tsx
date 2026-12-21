@@ -128,6 +128,7 @@ function loadInitialAllStates(): Record<CampaignId, CompanionSaveState> {
     avalon: loadInitialCampaignState('avalon'),
     lk: loadInitialCampaignState('lk'),
     aol: loadInitialCampaignState('aol'),
+    rd: loadInitialCampaignState('rd'),
   };
 }
 
@@ -205,6 +206,17 @@ export function CompanionStateProvider({ children }: { children: ReactNode }) {
       // Ignore storage quota issues silently
     }
   }, [statesByCampaign.aol]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        CAMPAIGNS.rd.storageKey,
+        JSON.stringify(statesByCampaign.rd)
+      );
+    } catch {
+      // Ignore storage quota issues silently
+    }
+  }, [statesByCampaign.rd]);
 
   const campaign = CAMPAIGNS[campaignId];
   const state = statesByCampaign[campaignId];
@@ -438,6 +450,8 @@ export function CompanionStateProvider({ children }: { children: ReactNode }) {
           targetCampaignId = 'lk';
         } else if (CAMPAIGNS.aol.data.locations[parsed.current.locationId]) {
           targetCampaignId = 'aol';
+        } else if (CAMPAIGNS.rd.data.locations[parsed.current.locationId]) {
+          targetCampaignId = 'rd';
         }
       }
 

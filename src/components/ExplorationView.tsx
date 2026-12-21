@@ -265,6 +265,85 @@ function MenhirDrawer({
   );
 }
 
+function DanseMacabreDrawer({
+  box,
+  index,
+  context,
+  checkedStatuses,
+  onNavigate,
+  onFinishExploration,
+  onSetStatusParts,
+  getTrack,
+}: {
+  box: SpecialBox;
+  index: number;
+  context: { kind: 'location'; locationId: string };
+  checkedStatuses: Record<string, number[]>;
+  onNavigate: (target: NavTarget) => void;
+  onFinishExploration: () => void;
+  onSetStatusParts: (name: string, parts: number[], add: boolean) => void;
+  getTrack: (trackId: string | null) => NarrationTrackEntry | null;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="rounded-lg border border-[#a94442]/35 bg-[#1b1517] hover:border-[#d46a68]/55 transition-colors duration-150 overflow-hidden">
+      <div
+        onClick={() => setOpen((v) => !v)}
+        className="px-4 py-3.5 flex items-center justify-between gap-4 cursor-pointer group"
+      >
+        <div className="min-w-0">
+          <h4 className="font-display text-sm font-semibold text-[#f1d8d7] tracking-wide">
+            Danse Macabre
+          </h4>
+          <p className="text-xs text-[#b59797] mt-0.5">
+            À lire uniquement lorsque vous contrôlez la Danse Macabre.
+          </p>
+        </div>
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen((v) => !v);
+          }}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#a94442]/45 bg-[#261a1c] text-xs font-medium text-[#e99a98] group-hover:border-[#d46a68] group-hover:bg-[#a94442] group-hover:text-[#f8eeee] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          {open ? (
+            <>
+              <EyeOff className="w-3.5 h-3.5" />
+              <span>Masquer</span>
+            </>
+          ) : (
+            <>
+              <Eye className="w-3.5 h-3.5" />
+              <span>Consulter</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      {open && (
+        <div className="px-4 pb-4 pt-3 border-t border-[#a94442]/25 bg-[#161214] space-y-3">
+          <NarrationPlayer
+            trackId={boxTrackId(context.locationId, 'DANSE_MACABRE', index)}
+            track={getTrack(boxTrackId(context.locationId, 'DANSE_MACABRE', index))}
+            label="Narration · Danse Macabre"
+          />
+          <BlockRenderer
+            blocks={box.blocks}
+            context={context}
+            checkedStatuses={checkedStatuses}
+            onNavigate={onNavigate}
+            onFinishExploration={onFinishExploration}
+            onSetStatusParts={onSetStatusParts}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ExplorationView({
   current,
   history,
@@ -577,6 +656,7 @@ export function ExplorationView({
                 const nightmareBox = loc.specialBoxes.find((b) => b.type === 'CAUCHEMAR');
                 const combinedBox = loc.specialBoxes.find((b) => b.type === 'RÊVE_ET_CAUCHEMAR');
                 const menhirBoxes = loc.specialBoxes.filter((b) => b.type === 'MENHIR');
+                const danseMacabreBoxes = loc.specialBoxes.filter((b) => b.type === 'DANSE_MACABRE');
                 return (
                   <div className="pt-8 mt-8 border-t border-white/10 space-y-3">
                     <div className="space-y-1">
@@ -607,6 +687,19 @@ export function ExplorationView({
                           key={`${campaign.id}-${loc.id}-menhir-${bi}`}
                           box={box}
                           menhirIndex={bi}
+                          context={{ kind: 'location', locationId: loc.id }}
+                          checkedStatuses={checkedStatuses}
+                          onNavigate={onNavigate}
+                          onFinishExploration={onFinishExploration}
+                          onSetStatusParts={onSetStatusParts}
+                          getTrack={getTrack}
+                        />
+                      ))}
+                      {danseMacabreBoxes.map((box, di) => (
+                        <DanseMacabreDrawer
+                          key={`${campaign.id}-${loc.id}-dm-${di}`}
+                          box={box}
+                          index={di}
                           context={{ kind: 'location', locationId: loc.id }}
                           checkedStatuses={checkedStatuses}
                           onNavigate={onNavigate}

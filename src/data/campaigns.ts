@@ -1,6 +1,7 @@
 import { JOURNAL_DATA } from './journalData.js';
 import { JOURNAL_DATA_LK } from './journalDataLk.js';
 import { JOURNAL_DATA_AOL } from './journalDataAol.js';
+import { JOURNAL_DATA_RD } from './journalDataRd.js';
 import type { CampaignId, JournalData } from '../types/journal';
 
 export interface CampaignConfig {
@@ -73,12 +74,34 @@ export const CAMPAIGNS: Record<CampaignId, CampaignConfig> = {
     wideBannerLocationIds: [],
     data: JOURNAL_DATA_AOL,
   },
+  rd: {
+    id: 'rd',
+    name: 'La Mort Rouge',
+    shortName: 'Mort Rouge',
+    headerTitle: 'Tainted Grail - La Mort Rouge - Compagnon',
+    pageTitleShort: 'Tainted Grail - La Mort Rouge',
+    urlPrefix: '/rd',
+    storageKey: 'tainted-grail-companion-rd-v1',
+    exportFilenamePrefix: 'tainted-grail-mort-rouge-sauvegarde',
+    audioBasePath: 'journal-assets/rd/audio',
+    locationRangeLabel: '401–495',
+    secretRangeLabel: '4–901',
+    locationPlaceholders: '401, 434, 490',
+    secretPlaceholders: '117, 513',
+    wideBannerLocationIds: [],
+    data: JOURNAL_DATA_RD,
+  },
 };
 
-export const CAMPAIGN_LIST: CampaignConfig[] = [CAMPAIGNS.avalon, CAMPAIGNS.lk, CAMPAIGNS.aol];
+export const CAMPAIGN_LIST: CampaignConfig[] = [
+  CAMPAIGNS.avalon,
+  CAMPAIGNS.lk,
+  CAMPAIGNS.aol,
+  CAMPAIGNS.rd,
+];
 
 export function isValidCampaignId(value: unknown): value is CampaignId {
-  return value === 'avalon' || value === 'lk' || value === 'aol';
+  return value === 'avalon' || value === 'lk' || value === 'aol' || value === 'rd';
 }
 
 export function getCampaignConfig(id: CampaignId): CampaignConfig {

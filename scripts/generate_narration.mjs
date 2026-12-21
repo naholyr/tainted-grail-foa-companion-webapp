@@ -6,6 +6,7 @@ import { GoogleGenAI } from '@google/genai';
 import { JOURNAL_DATA } from '../src/data/journalData.js';
 import { JOURNAL_DATA_LK } from '../src/data/journalDataLk.js';
 import { JOURNAL_DATA_AOL } from '../src/data/journalDataAol.js';
+import { JOURNAL_DATA_RD } from '../src/data/journalDataRd.js';
 
 // Load local secrets without ever committing them (.env* is gitignored)
 dotenv.config({ path: '.env.local', quiet: true });
@@ -29,6 +30,12 @@ const CAMPAIGN_PROFILES = {
     label: 'L’Âge des Légendes',
     data: JOURNAL_DATA_AOL,
     outDir: path.resolve('public/journal-assets/aol/audio'),
+  },
+  rd: {
+    id: 'rd',
+    label: 'La Mort Rouge',
+    data: JOURNAL_DATA_RD,
+    outDir: path.resolve('public/journal-assets/rd/audio'),
   },
 };
 
@@ -142,6 +149,8 @@ const STYLE_BY_TONE = {
     'Narratrice de livre audio dark fantasy en français. Voix féminine troublée, éthérée et inquiétante, oscillant entre douceur onirique et tension sourde, articulation très nette. Rythme fluide et naturel sans emphase excessive.',
   menhir:
     'Narratrice de livre audio dark fantasy en français. Voix féminine mûre, posée, sobre et recueillie, teintée de mystère ancien, articulation très nette. Rythme fluide et naturel sans lenteur excessive, intonation retenue et non théâtrale.',
+  danse_macabre:
+    'Narratrice de livre audio dark fantasy en français. Voix féminine sombre, obsédante et inquiétante mais contenue, cadence rythmée évoquant une procession macabre, articulation très nette. Intonation retenue et non théâtrale.',
 };
 
 const CHIRP3_RATE_BY_TONE = {
@@ -150,6 +159,7 @@ const CHIRP3_RATE_BY_TONE = {
   cauchemar: 0.93,
   reve_et_cauchemar: 0.91,
   menhir: 0.90,
+  danse_macabre: 0.92,
 };
 
 const EDGE_PROSODY_BY_TONE = {
@@ -158,6 +168,7 @@ const EDGE_PROSODY_BY_TONE = {
   cauchemar: { rate: '-10%', pitch: '-7Hz' },
   reve_et_cauchemar: { rate: '-11%', pitch: '-5Hz' },
   menhir: { rate: '-12%', pitch: '-6Hz' },
+  danse_macabre: { rate: '-10%', pitch: '-6Hz' },
 };
 
 function parseRateMultiplier(raw, fallback = 1.0) {
@@ -238,13 +249,14 @@ function printHelp() {
 Générateur local par batch — Narration Dark Fantasy (Tainted Grail)
 
 Usage:
-  node scripts/generate_narration.mjs [--campaign=avalon|lk|aol] [options]
+  node scripts/generate_narration.mjs [--campaign=avalon|lk|aol|rd] [options]
 
 Options de campagne:
-  --campaign=avalon|lk|aol   Campagne cible (défaut: avalon)
-                             - avalon : La Chute d'Avalon -> public/journal-assets/audio/
-                             - lk     : Le Dernier Chevalier -> public/journal-assets/lk/audio/
-                             - aol    : L'Âge des Légendes -> public/journal-assets/aol/audio/
+  --campaign=avalon|lk|aol|rd Campagne cible (défaut: avalon)
+                              - avalon : La Chute d'Avalon -> public/journal-assets/audio/
+                              - lk     : Le Dernier Chevalier -> public/journal-assets/lk/audio/
+                              - aol    : L'Âge des Légendes -> public/journal-assets/aol/audio/
+                              - rd     : La Mort Rouge -> public/journal-assets/rd/audio/
 
 Options moteur & voix:
   --engine=gemini|chirp3|gpt4|edge
@@ -262,7 +274,7 @@ Options moteur & voix:
   --menhir-voice=<nom|same>  Voix dédiée aux encadrés Menhir (défaut gemini: Gacrux ;
                              "same" = identique à --voice)
   --tone-voice=<ton>:<nom>   Surcharge fine par ton (répétable). Tons: default, reve, cauchemar,
-                             reve_et_cauchemar, menhir
+                             reve_et_cauchemar, menhir, danse_macabre
   --list-voices              Affiche les voix disponibles puis quitte
   --sample-voices            Génère de courts extraits comparatifs dans .tmp/voice-samples/
   --voices=<v1,v2|all>       Liste de voix pour --sample-voices (défaut: sélection dark fantasy)
@@ -304,7 +316,7 @@ Variables d'environnement (via .env.local ou shell, jamais commitées):
 `);
 }
 
-const VALID_TONES = new Set(['default', 'reve', 'cauchemar', 'reve_et_cauchemar', 'menhir']);
+const VALID_TONES = new Set(['default', 'reve', 'cauchemar', 'reve_et_cauchemar', 'menhir', 'danse_macabre']);
 
 function parseArgs(argv) {
   const opts = {
@@ -578,7 +590,7 @@ function extractNarrativeRuns(block) {
       .replace(/\s+/g, ' ')
       .trim();
     if (!txt || txt.length < 25) continue;
-    if (/^(?:Le Dernier Chevalier|L’Âge des Légendes|La Chute d’Avalon)\b/i.test(txt) && txt.length < 60) {
+    if (/^(?:Le Dernier Chevalier|L’Âge des Légendes|La Chute d’Avalon|La Mort Rouge)\b/i.test(txt) && txt.length < 60) {
       continue;
     }
     if (kept.length > 0) kept.push({ t: 'text', v: ' ' });
@@ -704,6 +716,7 @@ function boxTypeToSlug(type) {
   if (type === 'RÊVE') return 'reve';
   if (type === 'CAUCHEMAR') return 'cauchemar';
   if (type === 'RÊVE_ET_CAUCHEMAR') return 'reve_et_cauchemar';
+  if (type === 'DANSE_MACABRE') return 'danse_macabre';
   return 'menhir';
 }
 

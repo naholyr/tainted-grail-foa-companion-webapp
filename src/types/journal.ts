@@ -1,4 +1,4 @@
-export type CampaignId = 'avalon' | 'lk' | 'aol';
+export type CampaignId = 'avalon' | 'lk' | 'aol' | 'rd';
 
 export type IconDef =
   | {
@@ -89,7 +89,7 @@ export interface LocationSection {
 }
 
 export interface SpecialBox {
-  type: 'RÊVE' | 'CAUCHEMAR' | 'RÊVE_ET_CAUCHEMAR' | 'MENHIR';
+  type: 'RÊVE' | 'CAUCHEMAR' | 'RÊVE_ET_CAUCHEMAR' | 'MENHIR' | 'DANSE_MACABRE';
   blocks: JournalBlock[];
 }
 

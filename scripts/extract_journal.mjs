@@ -130,13 +130,55 @@ const CAMPAIGN_PROFILES = {
     vectorMinPathLen: 200,
     skipEncounterVectors: true,
   },
+  rd: {
+    id: 'rd',
+    label: 'La Mort Rouge',
+    pdfPaths: [
+      'exploration-journal/FR_TG_ADD_RD_Journal_210x280mm_bleeds5mm [120 pages]_lowres.pdf',
+      '.tmp/rd_journal.pdf',
+    ],
+    renderDir: '.tmp/render_rd_150',
+    outAssetsDir: 'public/journal-assets/rd',
+    assetWebPrefix: '/journal-assets/rd',
+    outDataFile: 'src/data/journalDataRd.js',
+    exportName: 'JOURNAL_DATA_RD',
+    preloadPages: 7,
+    lieuxStartPage: 8,
+    lieuxEndPage: 85,
+    secretsStartPage: 87,
+    secretsEndPage: 119,
+    skipPages: new Set([86]),
+    singleColPages: new Set([119]),
+    finalEntryId: '901',
+    wideBannerIds: new Set(),
+    legacyNormalize: false,
+    boldFonts: new Set(['g_d0_f6']),
+    italicFonts: new Set(['g_d0_f8']),
+    titleFont: null,
+    titleFonts: new Set(['g_d0_f2']),
+    bannerMode: 'rd',
+    rectMinW: 225,
+    rectMaxW: 275,
+    rectMinH: 25,
+    rectMaxH: 720,
+    dialMinW: 50,
+    dialMaxW: 110,
+    dialMinH: 48,
+    dialMaxH: 100,
+    rasterMinW: 7.0,
+    rasterMaxW: 18,
+    rasterMinH: 8.5,
+    rasterMaxH: 18,
+    vectorMinPathLen: 200,
+    skipEncounterVectors: true,
+  },
 };
 
 function parseCliArgs(argv) {
   let campaign = 'avalon';
   for (const arg of argv) {
     if (arg === '--help' || arg === '-h') {
-      console.log(`Usage: node scripts/extract_journal.mjs [--campaign=avalon|lk|aol]`);
+      console.log(`Usage: node scripts/extract_journal.mjs [--campaign=avalon|lk|aol|rd]`);
       process.exit(0);
     }
     if (arg.startsWith('--campaign=')) {
@@ -432,7 +474,7 @@ function classifyRasterIconAol(obj) {
 
 function classifyRasterIcon(obj) {
   if (profile.id === 'lk') return classifyRasterIconLk(obj);
-  if (profile.id === 'aol') return classifyRasterIconAol(obj);
+  if (profile.id === 'aol' || profile.id === 'rd') return classifyRasterIconAol(obj);
   return classifyRasterIconAvalon(obj);
 }
 
@@ -463,7 +505,7 @@ function getPagePng(p) {
   return pagePngCache.get(p);
 }
 
-function cropPagePng(p, pdfBox, vpHeight, outPath) {
+function cropPagePng(p, pdfBox, vpHeight, outPath, rotate180 = false) {
   const src = getPagePng(p);
   const x1 = Math.max(0, Math.floor(pdfBox.x1 * SCALE));
   const y1 = Math.max(0, Math.floor(pdfBox.y1 * SCALE));
@@ -475,7 +517,9 @@ function cropPagePng(p, pdfBox, vpHeight, outPath) {
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const si = ((y1 + y) * src.width + (x1 + x)) * 4;
-      const di = (y * w + x) * 4;
+      const dx = rotate180 ? w - 1 - x : x;
+      const dy = rotate180 ? h - 1 - y : y;
+      const di = (dy * w + dx) * 4;
       out.data[di] = src.data[si];
       out.data[di + 1] = src.data[si + 1];
       out.data[di + 2] = src.data[si + 2];
@@ -499,6 +543,9 @@ if (profile.id === 'lk') {
 } else if (profile.id === 'aol') {
   iconsRegistry.eclair = { kind: 'img', src: `${ASSET_PREFIX}/icons/eclair.png`, label: 'Symbole Éclair' };
   iconsRegistry.fleche_haut = { kind: 'img', src: `${ASSET_PREFIX}/icons/fleche_haut.png`, label: 'Bonus d’affinité' };
+} else if (profile.id === 'rd') {
+  delete iconsRegistry.marqueur;
+  iconsRegistry.eclair = { kind: 'img', src: `${ASSET_PREFIX}/icons/eclair.png`, label: 'Symbole Éclair' };
 }
 
 const savedRasterSizes = new Map();
@@ -514,7 +561,7 @@ function classifyVectorSignature(paths, w, h) {
     if (w >= 14.0 && w <= 15.3 && maxLen >= 8450 && maxLen <= 9800) return { id: 'spiritualite', label: 'Spiritualité' };
     if (w < 11 && maxLen >= 12000 && maxLen <= 14500) return { id: 'prudence', label: 'Prudence' };
     if (w >= 12.5 && w <= 14.3 && maxLen >= 4200 && maxLen <= 5500) return { id: 'combat', label: 'Symbole Combat' };
-  } else if (profile.id === 'aol') {
+  } else if (profile.id === 'aol' || profile.id === 'rd') {
     if (w >= 15.5 && maxLen >= 500 && maxLen <= 1200) return { id: 'puissance_militaire', label: 'Puissance Militaire' };
     if (w >= 15.5 && maxLen >= 3000 && maxLen <= 4500) return { id: 'pratique', label: 'Pratique' };
     if (w >= 15.5 && maxLen >= 6000 && maxLen <= 7400) return { id: 'agression', label: 'Agression' };
@@ -597,22 +644,23 @@ async function analyzePage(p) {
     const y = vp.height - it.transform[5];
     if (x < 42 || x > 582) continue;
     const str = normalizeChars(it.str, it.fontName);
-    const dedupKey = `${Math.round(x)}_${Math.round(y)}_${str}`;
+    const neg = it.transform[0] < 0;
+    const dedupKey = `${Math.round(x)}_${Math.round(y)}_${neg ? 'n' : 'p'}_${str}`;
     if (seenText.has(dedupKey)) continue;
     seenText.add(dedupKey);
-    const xyKey = `${Math.round(x)}_${Math.round(y)}`;
+    const xyKey = `${Math.round(x)}_${Math.round(y)}_${neg ? 'n' : 'p'}`;
     const prevIdx = seenTextByXY.get(xyKey);
     if (profile.id === 'aol' && prevIdx !== undefined && str.trim()) {
       const prevItem = textItems[prevIdx];
       if (prevItem.str.startsWith(str)) continue;
       if (str.startsWith(prevItem.str)) {
-        textItems[prevIdx] = { x, y, w: it.width, h: it.height, font: it.fontName, str };
+        textItems[prevIdx] = { x, y, w: it.width, h: it.height, font: it.fontName, str, neg };
         continue;
       }
     }
     const itemIdx = textItems.length;
     if (str.trim() && prevIdx === undefined) seenTextByXY.set(xyKey, itemIdx);
-    textItems.push({ x, y, w: it.width, h: it.height, font: it.fontName, str });
+    textItems.push({ x, y, w: it.width, h: it.height, font: it.fontName, str, neg });
   }
 
   for (let i = 0; i < ops.fnArray.length; i++) {
@@ -638,7 +686,7 @@ async function analyzePage(p) {
       const w = Math.max(...xs) - x;
       const h = Math.max(...ys) - y;
       if (w > 580 && h > 780) continue; // full page bg
-      const encMaxX = profile.id === 'aol' ? 594 : 590;
+      const encMaxX = profile.id === 'aol' || profile.id === 'rd' ? 594 : 590;
       if (x >= 578 && x <= encMaxX && w >= 16 && w <= 26 && h >= 240 && h <= 260) {
         encounterBoxes.push({ x1: 418, y1: Math.max(20, y - 12), x2: 608, y2: Math.min(805, y + 265), p });
       }
@@ -948,16 +996,21 @@ function parseBlocksFromLines(lines, pageInfoMap) {
     const pi = pageInfoMap.get(l._page);
     if (!pi) return null;
     const col = l.col;
+    const isRot180 = Boolean(l._rotateDials);
     const sameColLines = l._allColLines;
     const myIdx = sameColLines.indexOf(l);
     const nextLine = myIdx >= 0 ? sameColLines.slice(myIdx + 1).find((x) => x.rawTextNoIcons.length > 0) : null;
-    const yStart = Math.max(l.y + 3, l._yMin ?? 0);
-    const yEnd = Math.min(nextLine ? nextLine.y - 3 : 805, l._yMax ?? 999);
+    const yStart = isRot180
+      ? Math.max(l._boxRect ? l._boxRect.y1 : 0, nextLine ? nextLine._dmY + 3 : (l._boxRect?.y1 ?? 0))
+      : Math.max(l.y + 3, l._yMin ?? 0);
+    const yEnd = isRot180
+      ? l._dmY - 3
+      : Math.min(nextLine ? nextLine.y - 3 : 805, l._yMax ?? 999);
 
     function findDialBand(targetPi, targetCol, bandYMin, bandYMax) {
       if (!targetPi || bandYMax - bandYMin < 35) return null;
-      const xMin = targetCol === 0 ? 35 : 285;
-      const xMax = targetCol === 0 ? 360 : 595;
+      const xMin = isRot180 && l._boxRect ? l._boxRect.x1 - 4 : targetCol === 0 ? 35 : 285;
+      const xMax = isRot180 && l._boxRect ? l._boxRect.x2 + 4 : targetCol === 0 ? 360 : 595;
       const candidates = targetPi.rawImages.filter(
         (im) =>
           im.h >= profile.dialMinH &&
@@ -966,11 +1019,11 @@ function parseBlocksFromLines(lines, pageInfoMap) {
           im.w <= profile.dialMaxW &&
           im.x >= xMin &&
           im.x + im.w <= xMax &&
-          im.y >= bandYMin &&
-          im.y + im.h <= bandYMax
+          im.y >= bandYMin - 4 &&
+          im.y + im.h <= bandYMax + 4
       );
       if (candidates.length === 0) return null;
-      candidates.sort((a, b) => a.y - b.y || a.x - b.x);
+      candidates.sort((a, b) => (isRot180 ? b.y - a.y : a.y - b.y) || a.x - b.x);
       const anchorY = candidates[0].y;
       const row = candidates.filter((im) => Math.abs(im.y - anchorY) <= 15);
       let minX = 999,
@@ -983,6 +1036,15 @@ function parseBlocksFromLines(lines, pageInfoMap) {
         maxX = Math.max(maxX, im.x + im.w);
         maxY = Math.max(maxY, im.y + im.h);
       }
+      // Some RD dials are split into a body image (~50-76pt) and an arrow strip so pad toward the arrow side
+      if (profile.id === 'rd' && maxY - minY < 80) {
+        const padNeed = 88 - (maxY - minY);
+        if (isRot180) {
+          minY = Math.max(bandYMin, minY - padNeed);
+        } else {
+          maxY = Math.min(bandYMax, maxY + padNeed);
+        }
+      }
       return {
         pageNum: targetPi.pageNum,
         vpHeight: targetPi.vp.height,
@@ -994,7 +1056,7 @@ function parseBlocksFromLines(lines, pageInfoMap) {
     }
 
     let band = findDialBand(pi, col, yStart, yEnd);
-    if (!band && yEnd - yStart < 95 && (l._yMax === undefined || l._yMax > 800)) {
+    if (!band && !isRot180 && yEnd - yStart < 95 && (l._yMax === undefined || l._yMax > 800)) {
       if (col === 0) {
         band = findDialBand(pi, 1, 25, 165);
       } else {
@@ -1002,12 +1064,13 @@ function parseBlocksFromLines(lines, pageInfoMap) {
       }
     }
     if (!band || band.maxY - band.minY < 32 || band.maxX - band.minX < 50) return null;
-    const fname = `dial_p${pi.pageNum}_c${col}_${Math.round(l.y)}.png`;
+    const fname = `dial_p${pi.pageNum}_c${col}_${Math.round(isRot180 ? l._dmY : l.y)}${isRot180 ? '_dm' : ''}.png`;
     cropPagePng(
       band.pageNum,
       { x1: band.minX, y1: band.minY, x2: band.maxX, y2: band.maxY },
       band.vpHeight,
-      path.join(OUT_ASSETS, 'dials', fname)
+      path.join(OUT_ASSETS, 'dials', fname),
+      isRot180
     );
     return { type: 'dial', src: `${ASSET_PREFIX}/dials/${fname}`, alt: 'Combinaison de cadrans à déchiffrer' };
   }
@@ -1049,7 +1112,8 @@ function parseBlocksFromLines(lines, pageInfoMap) {
         while (i < lines.length) {
           const nl = lines[i];
           if (nl.maxH >= 15) break;
-          const relX = (ln) => ln.x - (ln.col === 1 ? 314 : 56) - (ln._page % 2 === 1 ? 9 : 0);
+          const relX = (ln) =>
+            ln._isDanseMacabre ? ln.x : ln.x - (ln.col === 1 ? 314 : 56) - (ln._page % 2 === 1 ? 9 : 0);
           if (isBulletLine(nl)) {
             if (nl._page === bulletLine._page && nl.col === bulletLine.col && nl.x > bulletX + 8) {
               const subLines = [stripBulletToken(nl)];
@@ -1101,7 +1165,7 @@ function parseBlocksFromLines(lines, pageInfoMap) {
       const sameCol = nl._page === prev._page && nl.col === prev.col;
       if (sameCol && nl.y - prev.y > 14.2) break;
       if (
-        profile.id === 'aol' &&
+        (profile.id === 'aol' || profile.id === 'rd') &&
         /^–\s/.test(nl.rawTextNoIcons) &&
         /[.!?:»)]$/.test(prev.rawTextNoIcons)
       ) {
@@ -1139,6 +1203,36 @@ function formatLocationName(rawTitle) {
 }
 
 function extractBannerBounds(firstPage, locId, yMin = 0, yMax = 999) {
+  if (profile.bannerMode === 'rd') {
+    let bMinX = 999,
+      bMinY = 999,
+      bMaxX = -999,
+      bMaxY = -999;
+    for (const im of firstPage.rawImages) {
+      const isParchmentTile =
+        (Math.abs(im.w - 216) < 3 && im.y >= 170) ||
+        (Math.abs(im.w - 180) < 3 && im.y >= 170) ||
+        im.y + im.h > 425 ||
+        im.h > 390;
+      const isDialSquare = im.w <= 95 && im.h <= 95 && im.y > 200;
+      if (
+        !isParchmentTile &&
+        !isDialSquare &&
+        im.x >= 45 &&
+        im.x + im.w <= 327 &&
+        im.y >= 38 &&
+        im.y + im.h <= 425 &&
+        im.w > 25 &&
+        im.h > 25
+      ) {
+        bMinX = Math.min(bMinX, im.x);
+        bMinY = Math.min(bMinY, im.y);
+        bMaxX = Math.max(bMaxX, im.x + im.w);
+        bMaxY = Math.max(bMaxY, im.y + im.h);
+      }
+    }
+    return { bMinX, bMinY, bMaxX, bMaxY };
+  }
   if (profile.bannerMode === 'lk') {
     const isTitleFont = (it) =>
       profile.titleFonts ? profile.titleFonts.has(it.font) : !profile.titleFont || it.font === profile.titleFont;
@@ -1348,6 +1442,7 @@ for (const lg of lieuxGroups) {
     const p = slice.page;
     const pi = pageInfos.get(p);
     const allLinesRaw = buildLines(pi, (tok) => {
+      if (tok.neg) return false;
       if (tok.y < slice.yMin || tok.y > slice.yMax) return false;
       if (si === 0 && insideBox(tok.x, tok.y, bannerBox, 5) && (profile.wideBannerIds.has(lg.id) || tok.x <= 308)) {
         return false;
@@ -1402,6 +1497,13 @@ for (const lg of lieuxGroups) {
 
     for (const r of pi.mergedRects) {
       if (r.y2 < slice.yMin || r.y1 > slice.yMax) continue;
+      if (
+        boxRectsForPage.some(
+          (prev) => r.x1 >= prev.x1 - 5 && r.x2 <= prev.x2 + 5 && r.y1 >= prev.y1 - 5 && r.y2 <= prev.y2 + 5
+        )
+      ) {
+        continue;
+      }
       const insideLines = allLinesRaw.filter((l) => l.x >= r.x1 - 5 && l.x <= r.x2 + 5 && l.y >= r.y1 && l.y <= r.y2);
       const hasSpecialHeader = insideLines.some((l) => l.y <= r.y2 - 15 && specialHdrRe.test(l.rawTextNoIcons));
       if (hasSpecialHeader) {
@@ -1438,6 +1540,78 @@ for (const lg of lieuxGroups) {
         }
         if (curType && curBuf.length > 0) {
           specialBoxes.push({ type: curType, blocks: parseBlocksFromLines(curBuf, pageInfos) });
+        }
+      }
+    }
+
+    // RD upside-down (180°-rotated) "Danse Macabre" boxes
+    if (profile.id === 'rd') {
+      const dmTokens = pi.textItems.filter(
+        (t) => t.neg && t.y >= slice.yMin && t.y <= slice.yMax
+      );
+      if (dmTokens.length > 0) {
+        const dmHdr = dmTokens.find((t) => /^Danse\s+Macabre$/i.test(t.str.trim()));
+        const minTokY = Math.min(...dmTokens.map((t) => t.y));
+        const maxTokX = Math.max(...dmTokens.map((t) => t.x));
+        const dmRect =
+          pi.mergedRects
+            .filter(
+              (r) =>
+                r.x1 > 290 &&
+                r.y2 > 730 &&
+                r.y1 <= minTokY + 12 &&
+                r.x2 >= maxTokX - 6
+            )
+            .sort((a, b) => (b.y2 - b.y1) - (a.y2 - a.y1))[0] || {
+            x1: 304,
+            y1: Math.max(400, minTokY - 110),
+            x2: Math.ceil(maxTokX + 10),
+            y2: 757,
+          };
+
+        const dmLines = [];
+        for (const tok of dmTokens) {
+          if (!tok.str) continue;
+          if (dmHdr && tok === dmHdr) continue;
+          let line = dmLines.find((l) => Math.abs(l.rawY - tok.y) < 3.5);
+          if (!line) {
+            line = { col: 1, rawY: tok.y, tokens: [] };
+            dmLines.push(line);
+          }
+          line.tokens.push({ ...tok, kind: 'text' });
+        }
+        dmLines.sort((a, b) => b.rawY - a.rawY);
+        for (const l of dmLines) {
+          l.tokens.sort((a, b) => b.x - a.x);
+          l.x = dmRect.x2 - (l.tokens[0]?.x || dmRect.x2);
+          l.y = dmRect.y2 - l.rawY;
+          l._dmY = l.rawY;
+          l._page = p;
+          l._isDanseMacabre = true;
+          l._rotateDials = true;
+          l._boxRect = dmRect;
+          l._yMin = dmRect.y1;
+          l._yMax = dmRect.y2;
+          l._allColLines = dmLines;
+          l.maxH = Math.max(
+            ...l.tokens.filter((t) => t.kind === 'text' && t.str.trim()).map((t) => t.h),
+            0
+          );
+          l.plainText = l.tokens
+            .map((t) => (t.kind === 'text' ? t.str : ` [[icon:${t.iconId}]] `))
+            .join('')
+            .replace(/\s+/g, ' ')
+            .trim();
+          l.rawTextNoIcons = l.tokens
+            .filter((t) => t.kind === 'text')
+            .map((t) => t.str)
+            .join('')
+            .replace(/\s+/g, ' ')
+            .trim();
+        }
+        const dmBlocks = parseBlocksFromLines(dmLines, pageInfos);
+        if (dmBlocks.length > 0) {
+          specialBoxes.push({ type: 'DANSE_MACABRE', blocks: dmBlocks });
         }
       }
     }
@@ -1636,6 +1810,8 @@ for (let p = profile.secretsStartPage; p <= profile.secretsEndPage; p++) {
   const allLinesRaw = buildLines(pi, (tok) => {
     if (pi.encounterBoxes.some((eb) => insideBox(tok.x, tok.y, { ...eb, x1: 426 }, 2))) return false;
     if (profile.id === 'lk' && p === 179 && tok.y >= 320 && tok.y <= 505) return false;
+    if (profile.id === 'rd' && p === 90 && tok.x < 305 && tok.y >= 145 && tok.y <= 505) return false;
+    if (profile.id === 'rd' && p === 103 && tok.x < 305 && tok.y >= 588 && tok.y <= 745) return false;
     return true;
   });
   const colsToScan = profile.singleColPages.has(p) ? [0] : [0, 1];
@@ -1743,6 +1919,36 @@ if (profile.id === 'lk' && secrets['671']) {
   });
 }
 
+// Special RD Visual Dial Puzzles (Secret 117 on p90 & Secret 513 on p103)
+if (profile.id === 'rd' && secrets['117']) {
+  const fname = 'dial_rd_secret_117.png';
+  cropPagePng(90, { x1: 48, y1: 148, x2: 310, y2: 500 }, pageInfos.get(90).vp.height, path.join(OUT_ASSETS, 'dials', fname));
+  const dialBlock = {
+    type: 'dial',
+    src: `${ASSET_PREFIX}/dials/${fname}`,
+    alt: 'Indices du prisme et combinaison de cadrans (Secret 117)',
+  };
+  const choiceIdx = secrets['117'].blocks.findIndex(
+    (b) => b.type === 'paragraph' && /Choisissez une option/i.test(b.runs.map((r) => (r.t === 'text' ? r.v : '')).join(''))
+  );
+  if (choiceIdx >= 0) secrets['117'].blocks.splice(choiceIdx, 0, dialBlock);
+  else secrets['117'].blocks.push(dialBlock);
+}
+if (profile.id === 'rd' && secrets['513']) {
+  const fname = 'dial_rd_secret_513.png';
+  cropPagePng(103, { x1: 52, y1: 585, x2: 318, y2: 742 }, pageInfos.get(103).vp.height, path.join(OUT_ASSETS, 'dials', fname));
+  const dialBlock = {
+    type: 'dial',
+    src: `${ASSET_PREFIX}/dials/${fname}`,
+    alt: 'Entailles chiffrées et combinaison de cadrans (Secret 513)',
+  };
+  const choiceIdx = secrets['513'].blocks.findIndex(
+    (b) => b.type === 'paragraph' && /Choisissez une option/i.test(b.runs.map((r) => (r.t === 'text' ? r.v : '')).join(''))
+  );
+  if (choiceIdx >= 0) secrets['513'].blocks.splice(choiceIdx, 0, dialBlock);
+  else secrets['513'].blocks.push(dialBlock);
+}
+
 // Attach encounter cards in Secrets by closest col 1 secret directly above ef.y (or fallback to any-col secret above ef.y)
 for (let p = profile.secretsStartPage; p <= profile.secretsEndPage; p++) {
   if (profile.skipPages.has(p)) continue;
@@ -1842,6 +2048,10 @@ function scanBlocksForStatuses(blocks) {
       }
       for (const m of txt.matchAll(/(\d+)\s+parties(?:\s+différentes)?\s+du\s+statut\s*«\s*([^»]+)\s*»/gi)) {
         recordStatus(m[2], Number(m[1]));
+      }
+      const WORD_NUMS = { deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10 };
+      for (const m of txt.matchAll(/\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\s+parties(?:\s+différentes)?\s+du\s+statut\s*«\s*([^»]+)\s*»/gi)) {
+        recordStatus(m[2], WORD_NUMS[m[1].toLowerCase()] || 1);
       }
     }
   }

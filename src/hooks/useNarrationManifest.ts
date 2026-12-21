@@ -97,7 +97,9 @@ export function boxTrackId(
         ? 'cauchemar'
         : type === 'RÊVE_ET_CAUCHEMAR'
           ? 'reve_et_cauchemar'
-          : 'menhir';
+          : type === 'DANSE_MACABRE'
+            ? 'danse_macabre'
+            : 'menhir';
   return `loc-${locationId}-box-${slug}-${occurrenceIndex}`;
 }
 
