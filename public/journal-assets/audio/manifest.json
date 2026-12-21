@@ -3265,6 +3265,18 @@
       "engine": "gemini",
       "voice": "Kore"
     },
+    "loc-160-box-cauchemar-0": {
+      "file": "loc-160-box-cauchemar-0.opus",
+      "duration": 24.4,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-160-box-reve-0": {
+      "file": "loc-160-box-reve-0.opus",
+      "duration": 36.7,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
     "loc-160-intro": {
       "file": "loc-160-intro.opus",
       "duration": 33.1,
@@ -3307,6 +3319,54 @@
       "engine": "gemini",
       "voice": "Kore"
     },
+    "loc-160-sec-16": {
+      "file": "loc-160-sec-16.opus",
+      "duration": 29.9,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-160-sec-17": {
+      "file": "loc-160-sec-17.opus",
+      "duration": 36.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-160-sec-18": {
+      "file": "loc-160-sec-18.opus",
+      "duration": 8.3,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-160-sec-19": {
+      "file": "loc-160-sec-19.opus",
+      "duration": 61.2,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-160-sec-20": {
+      "file": "loc-160-sec-20.opus",
+      "duration": 11.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-160-sec-22": {
+      "file": "loc-160-sec-22.opus",
+      "duration": 12.4,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-160-sec-23": {
+      "file": "loc-160-sec-23.opus",
+      "duration": 37.4,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-160-sec-25": {
+      "file": "loc-160-sec-25.opus",
+      "duration": 26.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
     "loc-160-sec-3": {
       "file": "loc-160-sec-3.opus",
       "duration": 17.3,
@@ -3340,6 +3400,552 @@
     "loc-160-sec-9": {
       "file": "loc-160-sec-9.opus",
       "duration": 28.1,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-box-cauchemar-0": {
+      "file": "loc-161-box-cauchemar-0.opus",
+      "duration": 25.6,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-161-box-reve-0": {
+      "file": "loc-161-box-reve-0.opus",
+      "duration": 18,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-161-intro": {
+      "file": "loc-161-intro.opus",
+      "duration": 12.3,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-1": {
+      "file": "loc-161-sec-1.opus",
+      "duration": 20.3,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-11": {
+      "file": "loc-161-sec-11.opus",
+      "duration": 17.1,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-12": {
+      "file": "loc-161-sec-12.opus",
+      "duration": 15.5,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-13": {
+      "file": "loc-161-sec-13.opus",
+      "duration": 6.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-14": {
+      "file": "loc-161-sec-14.opus",
+      "duration": 19.8,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-15": {
+      "file": "loc-161-sec-15.opus",
+      "duration": 7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-16": {
+      "file": "loc-161-sec-16.opus",
+      "duration": 32.2,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-2": {
+      "file": "loc-161-sec-2.opus",
+      "duration": 22.3,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-3": {
+      "file": "loc-161-sec-3.opus",
+      "duration": 26.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-4": {
+      "file": "loc-161-sec-4.opus",
+      "duration": 22.8,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-5": {
+      "file": "loc-161-sec-5.opus",
+      "duration": 9.5,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-6": {
+      "file": "loc-161-sec-6.opus",
+      "duration": 1.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-7": {
+      "file": "loc-161-sec-7.opus",
+      "duration": 20,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-8": {
+      "file": "loc-161-sec-8.opus",
+      "duration": 22.9,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-161-sec-9": {
+      "file": "loc-161-sec-9.opus",
+      "duration": 35.5,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-box-reve_et_cauchemar-0": {
+      "file": "loc-162-box-reve_et_cauchemar-0.opus",
+      "duration": 52,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-162-intro": {
+      "file": "loc-162-intro.opus",
+      "duration": 43.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-sec-1": {
+      "file": "loc-162-sec-1.opus",
+      "duration": 28.1,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-sec-10": {
+      "file": "loc-162-sec-10.opus",
+      "duration": 64.2,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-sec-2": {
+      "file": "loc-162-sec-2.opus",
+      "duration": 23,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-sec-3": {
+      "file": "loc-162-sec-3.opus",
+      "duration": 55.4,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-sec-4": {
+      "file": "loc-162-sec-4.opus",
+      "duration": 42.8,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-sec-5": {
+      "file": "loc-162-sec-5.opus",
+      "duration": 22.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-sec-6": {
+      "file": "loc-162-sec-6.opus",
+      "duration": 28.9,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-sec-7": {
+      "file": "loc-162-sec-7.opus",
+      "duration": 7.3,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-sec-8": {
+      "file": "loc-162-sec-8.opus",
+      "duration": 15.4,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-162-sec-9": {
+      "file": "loc-162-sec-9.opus",
+      "duration": 16,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-165-box-cauchemar-0": {
+      "file": "loc-165-box-cauchemar-0.opus",
+      "duration": 37.2,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-165-box-reve-0": {
+      "file": "loc-165-box-reve-0.opus",
+      "duration": 25.8,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-165-intro": {
+      "file": "loc-165-intro.opus",
+      "duration": 31.2,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-165-sec-2": {
+      "file": "loc-165-sec-2.opus",
+      "duration": 18.5,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-165-sec-4": {
+      "file": "loc-165-sec-4.opus",
+      "duration": 11,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-165-sec-5": {
+      "file": "loc-165-sec-5.opus",
+      "duration": 9.9,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-165-sec-8": {
+      "file": "loc-165-sec-8.opus",
+      "duration": 11.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-170-box-cauchemar-0": {
+      "file": "loc-170-box-cauchemar-0.opus",
+      "duration": 24.2,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-170-box-reve-0": {
+      "file": "loc-170-box-reve-0.opus",
+      "duration": 34.8,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-170-intro": {
+      "file": "loc-170-intro.opus",
+      "duration": 27.2,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-170-sec-3": {
+      "file": "loc-170-sec-3.opus",
+      "duration": 13.1,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-170-sec-5": {
+      "file": "loc-170-sec-5.opus",
+      "duration": 11.4,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-170-sec-7": {
+      "file": "loc-170-sec-7.opus",
+      "duration": 9.1,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-180-box-cauchemar-0": {
+      "file": "loc-180-box-cauchemar-0.opus",
+      "duration": 33.4,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-180-box-reve-0": {
+      "file": "loc-180-box-reve-0.opus",
+      "duration": 21.5,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-180-intro": {
+      "file": "loc-180-intro.opus",
+      "duration": 46.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-180-sec-1": {
+      "file": "loc-180-sec-1.opus",
+      "duration": 7.9,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-180-sec-2": {
+      "file": "loc-180-sec-2.opus",
+      "duration": 9.9,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-180-sec-3": {
+      "file": "loc-180-sec-3.opus",
+      "duration": 27,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-180-sec-5": {
+      "file": "loc-180-sec-5.opus",
+      "duration": 66.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-180-sec-6": {
+      "file": "loc-180-sec-6.opus",
+      "duration": 14.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-185-intro": {
+      "file": "loc-185-intro.opus",
+      "duration": 56.8,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-185-sec-1": {
+      "file": "loc-185-sec-1.opus",
+      "duration": 48.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-185-sec-2": {
+      "file": "loc-185-sec-2.opus",
+      "duration": 40.1,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-185-sec-3": {
+      "file": "loc-185-sec-3.opus",
+      "duration": 27.4,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-185-sec-4": {
+      "file": "loc-185-sec-4.opus",
+      "duration": 32.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-185-sec-5": {
+      "file": "loc-185-sec-5.opus",
+      "duration": 15.5,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-185-sec-6": {
+      "file": "loc-185-sec-6.opus",
+      "duration": 52.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-185-sec-7": {
+      "file": "loc-185-sec-7.opus",
+      "duration": 57.8,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-185-sec-8": {
+      "file": "loc-185-sec-8.opus",
+      "duration": 37.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-box-cauchemar-0": {
+      "file": "loc-190-box-cauchemar-0.opus",
+      "duration": 17.3,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-190-box-reve-0": {
+      "file": "loc-190-box-reve-0.opus",
+      "duration": 35.1,
+      "engine": "gemini",
+      "voice": "Erinome"
+    },
+    "loc-190-intro": {
+      "file": "loc-190-intro.opus",
+      "duration": 37.3,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-1": {
+      "file": "loc-190-sec-1.opus",
+      "duration": 6.4,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-10": {
+      "file": "loc-190-sec-10.opus",
+      "duration": 27,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-11": {
+      "file": "loc-190-sec-11.opus",
+      "duration": 45.9,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-12": {
+      "file": "loc-190-sec-12.opus",
+      "duration": 84,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-13": {
+      "file": "loc-190-sec-13.opus",
+      "duration": 18.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-15": {
+      "file": "loc-190-sec-15.opus",
+      "duration": 7.5,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-16": {
+      "file": "loc-190-sec-16.opus",
+      "duration": 57.2,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-17": {
+      "file": "loc-190-sec-17.opus",
+      "duration": 21.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-18": {
+      "file": "loc-190-sec-18.opus",
+      "duration": 53.4,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-19": {
+      "file": "loc-190-sec-19.opus",
+      "duration": 16.5,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-2": {
+      "file": "loc-190-sec-2.opus",
+      "duration": 22.8,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-20": {
+      "file": "loc-190-sec-20.opus",
+      "duration": 7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-21": {
+      "file": "loc-190-sec-21.opus",
+      "duration": 31.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-3": {
+      "file": "loc-190-sec-3.opus",
+      "duration": 22.1,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-4": {
+      "file": "loc-190-sec-4.opus",
+      "duration": 28.3,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-5": {
+      "file": "loc-190-sec-5.opus",
+      "duration": 36.2,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-6": {
+      "file": "loc-190-sec-6.opus",
+      "duration": 21,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-7": {
+      "file": "loc-190-sec-7.opus",
+      "duration": 18.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-8": {
+      "file": "loc-190-sec-8.opus",
+      "duration": 26.3,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-190-sec-9": {
+      "file": "loc-190-sec-9.opus",
+      "duration": 4.9,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-195-intro": {
+      "file": "loc-195-intro.opus",
+      "duration": 37.7,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-195-sec-1": {
+      "file": "loc-195-sec-1.opus",
+      "duration": 45.2,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-195-sec-2": {
+      "file": "loc-195-sec-2.opus",
+      "duration": 1.5,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-195-sec-4": {
+      "file": "loc-195-sec-4.opus",
+      "duration": 19.3,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-195-sec-5": {
+      "file": "loc-195-sec-5.opus",
+      "duration": 14.5,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-195-sec-6": {
+      "file": "loc-195-sec-6.opus",
+      "duration": 30.4,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-195-sec-7": {
+      "file": "loc-195-sec-7.opus",
+      "duration": 41.6,
+      "engine": "gemini",
+      "voice": "Kore"
+    },
+    "loc-195-sec-8": {
+      "file": "loc-195-sec-8.opus",
+      "duration": 10.1,
       "engine": "gemini",
       "voice": "Kore"
     }
