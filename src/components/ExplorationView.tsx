@@ -586,14 +586,18 @@ export function ExplorationView({
                 {current.sectionId === null ? (
                   loc.intro.length > 0 ? (
                     <div className="space-y-4">
-                      <h2 className="font-display text-xl font-semibold text-[#d4a359]">
-                        Introduction
-                      </h2>
-                      <NarrationPlayer
-                        trackId={introTrackId(loc.id)}
-                        track={getTrack(introTrackId(loc.id))}
-                        label={`Narration · ${loc.name}`}
-                      />
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pb-2 border-b border-white/10">
+                        <h2 className="shrink-0 font-display text-xl font-semibold text-[#d4a359] whitespace-nowrap leading-none">
+                          Introduction
+                        </h2>
+                        <NarrationPlayer
+                          trackId={introTrackId(loc.id)}
+                          track={getTrack(introTrackId(loc.id))}
+                          label={`Narration · ${loc.name}`}
+                          className="flex-1 min-w-[240px] sm:ml-2"
+                          borderless
+                        />
+                      </div>
                       <BlockRenderer
                         blocks={loc.intro}
                         context={{ kind: 'location', locationId: loc.id }}
@@ -610,19 +614,21 @@ export function ExplorationView({
                   )
                 ) : activeSection ? (
                   <div className="space-y-4">
-                    <div className="flex items-baseline gap-3 pb-2 border-b border-white/10">
-                      <span className="font-mono-num text-2xl font-semibold text-[#d4a359]">
-                        {activeSection.id}
-                      </span>
-                      <h2 className="font-display text-lg font-semibold text-[#ede7dc]">
-                        Entrée {activeSection.id} — {loc.name}
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pb-2 border-b border-white/10">
+                      <h2
+                        aria-label={`Entrée ${activeSection.id}`}
+                        className="shrink-0 font-display text-xl font-semibold text-[#d4a359] whitespace-nowrap leading-none"
+                      >
+                        # {activeSection.id}
                       </h2>
+                      <NarrationPlayer
+                        trackId={sectionTrackId(loc.id, activeSection.id)}
+                        track={getTrack(sectionTrackId(loc.id, activeSection.id))}
+                        label={`Narration · Entrée ${activeSection.id}`}
+                        className="flex-1 min-w-[240px] sm:ml-2"
+                        borderless
+                      />
                     </div>
-                    <NarrationPlayer
-                      trackId={sectionTrackId(loc.id, activeSection.id)}
-                      track={getTrack(sectionTrackId(loc.id, activeSection.id))}
-                      label={`Narration · Entrée ${activeSection.id}`}
-                    />
                     <BlockRenderer
                       blocks={activeSection.blocks}
                       context={{ kind: 'location', locationId: loc.id }}
